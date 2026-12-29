@@ -142,13 +142,13 @@ export default function TranscriptList({
   };
 
   return (
-    <div className="flex flex-col h-full bg-paper-hi border border-rule overflow-hidden">
+    <div className="flex flex-col h-full rounded-card bg-paper-hi border border-rule shadow-card overflow-hidden">
       {/* Header & Controls Toolbar */}
       <div className="p-4 sm:p-5 border-b border-rule flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <h2 className="font-display font-normal tracking-tight text-sm sm:text-base text-ink">Toàn văn hội thoại theo phân đoạn</h2>
-            <span className="px-2 py-0.5 rounded-card border border-rule bg-paper-2 text-ink-2 text-xs font-body tabular-nums">
+            <span className="px-2.5 py-0.5 rounded-full bg-paper-2 text-ink-2 text-xs font-body tabular-nums">
               {sentences.length} phân đoạn
             </span>
           </div>
@@ -257,7 +257,7 @@ export default function TranscriptList({
 
                 <div className="flex items-center gap-2">
                   {isCompleted && (
-                    <span className="px-2 py-0.5 rounded-card bg-success-bg border border-success-border text-success text-[10px] font-medium tabular-nums">
+                    <span className="px-2 py-0.5 rounded-full bg-success-bg text-success text-[10px] font-medium tabular-nums">
                       100% Khớp
                     </span>
                   )}
@@ -267,7 +267,7 @@ export default function TranscriptList({
                       e.stopPropagation();
                       setGrammarSentenceModal(sentence.text);
                     }}
-                    className="focus-ring p-1 rounded-card text-muted hover:text-ink hover:bg-paper-2 transition-colors cursor-pointer"
+                    className="focus-ring p-1.5 rounded-full text-muted hover:text-ink hover:bg-paper-2 transition-colors cursor-pointer"
                     title="Xem phân tích ngữ pháp câu này"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
@@ -299,7 +299,7 @@ export default function TranscriptList({
               {/* Bilingual Vietnamese Translation Reveal */}
               {(isCompleted || !isBlurScript) && translationVi && (
                 <p className="text-xs text-ink-2 pt-1.5 border-t border-rule leading-normal flex items-start gap-2">
-                  <span className="shrink-0 text-[10px] font-medium px-1.5 py-0.5 rounded-card bg-paper-2 border border-rule text-muted">VI</span>
+                  <span className="shrink-0 text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-paper-2 text-muted">VI</span>
                   <span>{translationVi}</span>
                 </p>
               )}

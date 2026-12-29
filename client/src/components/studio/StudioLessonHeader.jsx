@@ -44,11 +44,11 @@ export default function StudioLessonHeader({
       )}
 
       {/* Video Lesson Bar */}
-      <div className="mb-4 w-full bg-paper-hi border border-rule px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col gap-2.5">
+      <div className="mb-5 w-full rounded-card bg-paper-hi border border-rule shadow-card px-5 py-4 flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 mb-0.5">
-              <span className="text-[11px] px-2 py-0.5 rounded-card border border-rule bg-paper-2 text-ink-2 inline-flex items-center gap-1">
+              <span className="text-[11px] px-2 py-0.5 rounded-full bg-paper-2 text-ink-2 inline-flex items-center gap-1">
                 <span className="font-medium">{currentLanguage === 'de' ? 'DE' : 'EN'}</span>
                 <span>{currentLanguage === 'de' ? 'Deutsch' : 'English'}</span>
               </span>
@@ -98,13 +98,13 @@ export default function StudioLessonHeader({
             </button>
 
             {/* Segmented Mode Switcher */}
-            <div className="flex items-center p-0.5 bg-paper-2 rounded-card">
+            <div className="flex items-center p-1 bg-paper-2 rounded-full">
               <button
                 type="button"
                 onClick={() => onChangeMode('dictation')}
-                className={`focus-ring flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`focus-ring flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   studyMode === 'dictation'
-                    ? 'bg-paper-hi text-ink'
+                    ? 'bg-accent-soft text-ink font-semibold'
                     : 'text-muted hover:text-ink'
                 }`}
               >
@@ -115,9 +115,9 @@ export default function StudioLessonHeader({
               <button
                 type="button"
                 onClick={() => onChangeMode('shadowing')}
-                className={`focus-ring flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`focus-ring flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   studyMode === 'shadowing'
-                    ? 'bg-paper-hi text-ink'
+                    ? 'bg-accent-soft text-ink font-semibold'
                     : 'text-muted hover:text-ink'
                 }`}
               >

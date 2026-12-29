@@ -1,8 +1,8 @@
 /* Hallmark · shape: app screen · genre: editorial · theme: Studio (deal 1/3, seed german-english-language-shadowing-8abf·8bc08575·2026-12-29·r0) · redesign: full
- * nav: collapsible sidebar rail + top search header · signature: Split listening and proofing desk with hairline transcript index · states: loading, empty, error, full
- * finish-review: in-thread · static sweep 0 FAIL 0 REFLEX · render tier skipped (puppeteer-core unavailable)
- * axes: light/roman-serif/warm · posture: restrained · contrast: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 · weakest: E, 55 legacy dark-glass components must drop all literal colors and transition-all uniformly; solved by mapping tokens into tailwind.config.js and sweeping every slice */
+ * nav: collapsible sidebar rail + top search header · signature: Split listening and proofing desk with soft warm paper and hairline transcript index · states: loading, empty, error, full
+ * finish-review: in-thread · softened radii/palette/Vietnamese fonts (Bricolage Grotesque + Be Vietnam Pro) · render tier skipped (puppeteer-core unavailable)
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, kept warm alabaster paper and terracotta accent restrained without gradients or glass */
 @import "./tokens.css";
 @import "./base.css" layer(base);
 
@@ -11,18 +11,31 @@
 @tailwind utilities;
 
 @layer base {
-  body { overscroll-behavior: none; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+  body {
+    overscroll-behavior: none;
+    caret-color: var(--color-accent);
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 20%, transparent);
+    color: var(--color-ink);
+  }
 }
 
 @layer components {
   .studio-proof {
     background-color: var(--color-paper-2);
-    background-image: radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 1.4px);
-    background-size: 24px 24px;
   }
 
   .studio-set {
-    border-top: var(--rule-hair) solid var(--color-ink);
+    border-top: var(--rule-hair) solid var(--color-rule);
   }
   .studio-set > * {
     border-bottom: var(--rule-hair) solid var(--color-rule);
@@ -40,10 +53,10 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-xs);
-    min-height: 36px;
+    min-height: 38px;
     padding: 0 var(--space-md);
-    border: var(--rule-hair) solid var(--color-ink);
-    border-radius: var(--radius-pill);
+    border: var(--rule-hair) solid transparent;
+    border-radius: var(--radius-control);
     background-color: var(--color-accent);
     color: var(--color-accent-ink);
     font-family: var(--font-body);
@@ -52,13 +65,15 @@
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
+    box-shadow: var(--shadow-card);
     transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
   }
   .studio-btn-primary:hover:not(:disabled) {
-    background-color: color-mix(in oklab, var(--color-accent) 90%, var(--color-ink));
+    background-color: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink));
+    transform: translateY(-0.5px);
   }
   .studio-btn-primary:active:not(:disabled) {
-    transform: translateY(1px);
+    transform: translateY(0.5px);
   }
   .studio-btn-primary:focus-visible {
     outline: 2px solid var(--color-focus);
@@ -76,10 +91,10 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-xs);
-    min-height: 36px;
+    min-height: 38px;
     padding: 0 var(--space-sm);
     border: var(--rule-hair) solid var(--color-rule);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     background-color: var(--color-paper-hi);
     color: var(--color-ink);
     font-family: var(--font-body);
@@ -92,10 +107,10 @@
   }
   .studio-btn:hover:not(:disabled) {
     background-color: var(--color-paper-2);
-    border-color: var(--color-ink-2);
+    border-color: color-mix(in oklab, var(--color-muted) 65%, var(--color-rule));
   }
   .studio-btn:active:not(:disabled) {
-    transform: translateY(1px);
+    transform: translateY(0.5px);
   }
   .studio-btn:focus-visible {
     outline: 2px solid var(--color-focus);
@@ -113,10 +128,10 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-xs);
-    min-height: 36px;
+    min-height: 38px;
     padding: 0 var(--space-sm);
     border: var(--rule-hair) solid transparent;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     background-color: transparent;
     color: var(--color-ink-2);
     font-family: var(--font-body);
@@ -142,10 +157,10 @@
   }
 
   .studio-input {
-    min-height: 36px;
+    min-height: 38px;
     padding: 0 var(--space-sm);
-    border: var(--rule-hair) solid var(--color-muted);
-    border-radius: var(--radius-card);
+    border: var(--rule-hair) solid color-mix(in oklab, var(--color-muted) 55%, var(--color-rule));
+    border-radius: var(--radius-control);
     background-color: var(--color-paper-hi);
     color: var(--color-ink);
     font-family: var(--font-body);
@@ -191,7 +206,7 @@
 
 ::-webkit-scrollbar-thumb {
   background: var(--color-rule);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-pill);
 }
 
 ::-webkit-scrollbar-thumb:hover {

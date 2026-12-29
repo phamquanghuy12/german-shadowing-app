@@ -43,9 +43,9 @@ export default function AppSidebar({
   const isSkillsActive = activeTab === 'speaking_coach' || activeTab === 'lessons' || activeTab === 'playlist' ||
     (activeTab === 'studio' && (studyMode === 'shadowing' || studyMode === 'dictation'));
 
-  const navClass = (active) => `w-full flex items-center gap-3 py-2.5 rounded-card text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-ring border-l-2 ${isCollapsed ? 'justify-center px-0' : 'px-3'} ${active ? 'border-accent bg-paper-hi text-ink' : 'border-transparent text-ink-2 hover:bg-paper-3 hover:text-ink'}`;
-  const subClass = (active) => `w-full flex items-center gap-2.5 py-2 rounded-card text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-ring border-l-2 ${isCollapsed ? 'justify-center px-0' : 'pl-3 pr-2'} ${active ? 'border-accent bg-paper-hi text-ink' : 'border-transparent text-ink-2 hover:bg-paper-3 hover:text-ink'}`;
-  const badgeClass = 'text-[10px] font-medium px-1.5 py-0.5 rounded-card bg-paper-3 text-ink-2 tabular-nums shrink-0';
+  const navClass = (active) => `w-full flex items-center gap-3 py-2.5 rounded-lg text-xs whitespace-nowrap transition-colors cursor-pointer focus-ring ${isCollapsed ? 'justify-center px-0' : 'px-3'} ${active ? 'bg-accent-soft text-ink font-semibold' : 'font-medium text-ink-2 hover:bg-paper-3 hover:text-ink'}`;
+  const subClass = (active) => `w-full flex items-center gap-2.5 py-2 rounded-lg text-xs whitespace-nowrap transition-colors cursor-pointer focus-ring ${isCollapsed ? 'justify-center px-0' : 'pl-3 pr-2'} ${active ? 'bg-accent-soft text-ink font-semibold' : 'font-medium text-ink-2 hover:bg-paper-3 hover:text-ink'}`;
+  const badgeClass = 'text-[10px] font-medium px-2 py-0.5 rounded-full bg-paper-3 text-ink-2 tabular-nums shrink-0';
 
   return (
     <>
@@ -73,12 +73,12 @@ export default function AppSidebar({
             className={`flex items-center gap-2.5 cursor-pointer ${isCollapsed ? 'justify-center w-full' : ''}`}
             title="PolyGlot Studio"
           >
-            <div className="w-9 h-9 rounded-card border border-rule bg-paper-hi flex items-center justify-center shrink-0">
-              <Headphones className="w-4 h-4 text-ink" />
+            <div className="w-9 h-9 rounded-xl bg-accent-soft flex items-center justify-center shrink-0">
+              <Headphones className="w-4 h-4 text-accent" />
             </div>
             {!isCollapsed && (
               <div className="flex flex-col min-w-0">
-                <span className="font-display font-normal tracking-tight text-[15px] text-ink truncate">
+                <span className="font-display font-semibold tracking-tight text-[15px] text-ink truncate">
                   PolyGlot Studio
                 </span>
                 <span className="text-[10px] text-muted font-medium">

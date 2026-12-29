@@ -9,15 +9,15 @@ export default function StudioStarterView({
   onLoadVideo,
   onOpenHistory
 }) {
-  const starterRow = 'w-full flex items-start justify-between gap-4 p-4 text-left hover:bg-paper-2 transition-colors cursor-pointer focus-ring disabled:opacity-55 disabled:cursor-not-allowed';
+  const starterRow = 'w-full flex items-start justify-between gap-4 p-4 sm:p-5 text-left hover:bg-paper-2 transition-colors cursor-pointer focus-ring disabled:opacity-55 disabled:cursor-not-allowed';
 
   return (
-    <div className="studio-proof border border-rule bg-paper-2">
+    <div className="rounded-card overflow-hidden shadow-card border border-rule bg-paper-hi">
       {/* Hero Header Strip */}
       <div className="px-6 sm:px-8 py-6 bg-paper-hi border-b border-rule">
-        <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-card border border-rule bg-paper-2 flex items-center justify-center shrink-0">
-            <GraduationCap className="w-5 h-5 text-ink" />
+        <div className="flex items-start gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-accent-soft flex items-center justify-center shrink-0">
+            <GraduationCap className="w-5 h-5 text-accent" />
           </div>
           <div className="min-w-0">
             <h2 className="font-display font-normal tracking-tight text-xl sm:text-2xl text-ink">
@@ -33,7 +33,7 @@ export default function StudioStarterView({
         <div className="mt-5 pt-4 border-t border-rule flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="space-y-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2 py-0.5 rounded-card text-[10px] font-medium border border-rule bg-paper-2 text-ink-2">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-paper-2 text-ink-2">
                 Trọn bộ 80 tập
               </span>
               <span className="text-xs font-medium text-ink flex items-center gap-1">
@@ -57,8 +57,8 @@ export default function StudioStarterView({
       </div>
 
       {/* Quick Starter Lessons */}
-      <div className="p-5 sm:p-6">
-        <div className="mb-2">
+      <div className="p-5 sm:p-6 bg-paper-2">
+        <div className="mb-2.5">
           <span className="text-xs font-medium text-muted">Bài học khởi đầu nhanh</span>
         </div>
         <div className="studio-set bg-paper-hi">
@@ -70,7 +70,7 @@ export default function StudioStarterView({
           >
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="px-1.5 py-0.5 rounded-card border border-rule bg-paper-2 text-[10px] font-medium text-ink-2">DE A1</span>
+                <span className="px-2 py-0.5 rounded-full bg-paper-2 text-[10px] font-medium text-ink-2">DE A1</span>
                 <span className="text-[11px] text-muted">Khởi đầu</span>
               </div>
               <p className="text-sm font-medium text-ink mt-1.5">Nicos Weg: Folge 1</p>
@@ -91,7 +91,7 @@ export default function StudioStarterView({
           >
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="px-1.5 py-0.5 rounded-card border border-rule bg-paper-2 text-[10px] font-medium text-ink-2">DE B1</span>
+                <span className="px-2 py-0.5 rounded-full bg-paper-2 text-[10px] font-medium text-ink-2">DE B1</span>
                 <span className="text-[11px] text-muted">Giao tiếp</span>
               </div>
               <p className="text-sm font-medium text-ink mt-1.5">Easy German: Berlin</p>
@@ -111,7 +111,7 @@ export default function StudioStarterView({
           >
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="px-1.5 py-0.5 rounded-card border border-rule bg-paper-2 text-[10px] font-medium text-ink-2">EN</span>
+                <span className="px-2 py-0.5 rounded-full bg-paper-2 text-[10px] font-medium text-ink-2">EN</span>
                 <span className="text-[11px] text-muted">Daily</span>
               </div>
               <p className="text-sm font-medium text-ink mt-1.5">Ordering at a Café</p>

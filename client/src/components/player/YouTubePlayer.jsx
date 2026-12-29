@@ -202,7 +202,7 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
   };
 
   return (
-    <div className="flex flex-col rounded-card overflow-hidden bg-paper-hi border border-rule">
+    <div className="flex flex-col rounded-card overflow-hidden bg-paper-hi border border-rule shadow-card">
       {/* 16:9 Video Frame / Audio-Only Focus Card */}
       <div className="relative w-full overflow-hidden bg-ink">
         {/* Real YouTube player container - ALWAYS kept in DOM for audio playback & API control */}
@@ -213,8 +213,8 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
         {/* Audio-only Focus Card */}
         {isHideVideo && (
           <div className="relative w-full py-10 px-6 sm:py-12 studio-proof border-b border-rule flex flex-col items-center justify-center text-center gap-3 overflow-hidden">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-paper-hi flex items-center justify-center">
-              <Headphones className={`w-7 h-7 sm:w-8 sm:h-8 text-ink ${isPlaying ? 'motion-safe:animate-pulse' : ''}`} />
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-paper-hi flex items-center justify-center">
+              <Headphones className={`w-7 h-7 sm:w-8 sm:h-8 text-accent ${isPlaying ? 'motion-safe:animate-pulse' : ''}`} />
             </div>
             {isPlaying && (
               <span className="inline-flex items-center gap-2 text-[11px] text-muted">

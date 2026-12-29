@@ -42,10 +42,10 @@ export default function Header({
   const streakCount = gamificationData?.streak?.currentStreak || 0;
 
   return (
-    <header className="sticky top-0 z-30 h-14 bg-paper-2 border-b border-rule">
-      <div className="w-full px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-30 h-16 bg-paper-hi border-b border-rule">
+      <div className="w-full px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         {/* Left: Mobile Hamburger & Language Selector */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onOpenMobileMenu}
@@ -55,12 +55,12 @@ export default function Header({
             <Menu className="w-5 h-5" />
           </button>
 
-          <div className="flex items-center p-0.5 bg-paper-3 rounded-card">
+          <div className="flex items-center p-1 bg-paper-2 rounded-pill">
             <button
               type="button"
               onClick={() => onChangeLanguage('de')}
-              className={`focus-ring px-2.5 py-1 rounded-sm text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                currentLanguage === 'de' ? 'bg-paper-hi text-ink' : 'text-muted hover:text-ink'
+              className={`focus-ring px-3 py-1 rounded-pill text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                currentLanguage === 'de' ? 'bg-paper-hi text-ink shadow-card' : 'text-muted hover:text-ink'
               }`}
               title="Tiếng Đức (Deutsch)"
             >
@@ -69,8 +69,8 @@ export default function Header({
             <button
               type="button"
               onClick={() => onChangeLanguage('en')}
-              className={`focus-ring px-2.5 py-1 rounded-sm text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                currentLanguage === 'en' ? 'bg-paper-hi text-ink' : 'text-muted hover:text-ink'
+              className={`focus-ring px-3 py-1 rounded-pill text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                currentLanguage === 'en' ? 'bg-paper-hi text-ink shadow-card' : 'text-muted hover:text-ink'
               }`}
               title="Tiếng Anh (English)"
             >
