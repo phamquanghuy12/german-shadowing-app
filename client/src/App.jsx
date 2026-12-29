@@ -1,9 +1,12 @@
-import React, { useState, useEffect, lazy, Suspense, useMemo } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
+import Dashboard from './components/learning/Dashboard';
+import { getDueCards } from './utils/flashcards';
+import { getMistakes, recordAttempt } from './utils/mistakes';
 import Header from './components/common/Header';
 import AppSidebar from './components/navigation/AppSidebar';
 import StudioWorkspace from './components/studio/StudioWorkspace';
 import AppModals from './components/common/AppModals';
-import { useUserSession } from './hooks/useUserSession';
+import { useLessonProgress, useUserSession } from './hooks/useUserSession';
 import { useGamificationSession } from './hooks/useGamificationSession';
 import { useVideoSession } from './hooks/useVideoSession';
 import {
@@ -14,38 +17,38 @@ import {
 } from './utils/userStorage';
 import { AlertCircle } from 'lucide-react';
 import { readDeepLinkParams, syncActiveVideoToHub } from './utils/hubBridge';
-
-// Lazy-load secondary tabs to minimize initial bundle size and speed up page load
+const Lab = lazy(()=>import('./components/lab/Lab'));
+const Daily = lazy(() => import('./components/adventure/Daily'));
+const Coach = lazy(() => import('./components/coach/Coach'));
+const Journey = lazy(() => import('./components/adventure/Journey'));
+const Flashcards = lazy(() => import('./components/learning/Flashcards'));
+const Mistakes = lazy(() => import('./components/learning/Mistakes'));
+const Roadmap = lazy(() => import('./components/learning/Roadmap'));
 const StudyHistoryTab = lazy(() => import('./components/history/StudyHistoryTab'));
 const LessonsTab = lazy(() => import('./components/lessons/LessonsTab'));
 const AlphabetTab = lazy(() => import('./components/alphabet/AlphabetTab'));
 const SpeakingCoachTab = lazy(() => import('./components/speaking/SpeakingCoachTab'));
-
 const TabLoadingFallback = () => (
   <div className="flex flex-col items-center justify-center py-24 gap-3 text-muted">
     <div className="w-8 h-8 border-2 border-rule border-t-accent rounded-full motion-safe:animate-spin" />
     <span className="text-xs font-medium">Đang tải dữ liệu…</span>
   </div>
 );
-
 export default function App() {
-  const [mainTab, setMainTab] = useState('studio');
+  const [mainTab, setMainTab] = useState('home');
   const [activeCurriculum, setActiveCurriculum] = useState('nicos_weg');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(() => localStorage.getItem('polyglot_sidebar_collapsed') === 'true');
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
-
   const handleToggleSidebarCollapse = () => setIsSidebarCollapsed(prev => {
     const next = !prev;
     try { localStorage.setItem('polyglot_sidebar_collapsed', String(next)); } catch (e) {}
     return next;
   });
-
   const handleNavigate = (tabId, modeOrCurriculum) => {
     setMainTab(tabId);
     if (modeOrCurriculum === 'shadowing' || modeOrCurriculum === 'dictation') setStudyMode(modeOrCurriculum);
     else if (modeOrCurriculum === 'nicos_weg' || modeOrCurriculum === 'easy_german') setActiveCurriculum(modeOrCurriculum);
   };
-
   const {
     currentUser, setCurrentUser, isUserModalOpen, setIsUserModalOpen,
     userSettings, setUserSettings, savedWords, setSavedWords,
@@ -58,14 +61,14 @@ export default function App() {
 
   const {
     isGamificationOpen, setIsGamificationOpen, activeReward, setActiveReward,
-    gamificationData, setGamificationData, reloadGamification,
+    gamificationData, setGamificationData, reloadGamification, profile, award, day,
     handleCompleteSentenceReward, handleCompleteDailyReview,
     handleCompleteDaily5Checkoff, handleSaveWordReward,
     handleCompleteSpeakingCoachPractice
   } = useGamificationSession(currentUser);
 
   const {
-    currentVideo, activeSegmentIndex, studyMode, setStudyMode,
+    currentVideo, setCurrentVideo, cancelLoad, activeSegmentIndex, setActiveSegmentIndex, studyMode, setStudyMode,
     currentLanguage, setCurrentLanguage, playbackSpeed, setPlaybackSpeed,
     isLooping, setIsLooping, isLoading, errorMessage, setErrorMessage,
     resetTrigger, playerRef, activeSegment, handleSelectEpisode,
@@ -81,47 +84,45 @@ export default function App() {
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
   const [isCustomTranscriptOpen, setIsCustomTranscriptOpen] = useState(false);
 
-  // Completed video IDs and practice counts calculation across study history & active video
-  const { completedVideoIds, practiceCounts } = useMemo(() => {
-    const ids = new Set();
-    const counts = {};
-    (studyHistory || []).forEach((h) => {
-      const total = h.totalSentences || h.sentenceCount || 0;
-      const isDone = (typeof h.practiceCount === 'number' && h.practiceCount > 0) ||
-        (total > 0 && (h.completedCount || 0) >= total);
-      if (isDone) ids.add(h.videoId);
-      const count = typeof h.practiceCount === 'number' && h.practiceCount > 0 ? h.practiceCount : (isDone ? 1 : 0);
-      if (count > 0) counts[h.videoId] = count;
-    });
-    if (currentVideo?.videoId && currentVideo?.sentences?.length > 0) {
-      if (completedSentenceIds.size >= currentVideo.sentences.length) {
-        ids.add(currentVideo.videoId);
-        counts[currentVideo.videoId] = Math.max(counts[currentVideo.videoId] || 0, 1);
-      }
-    }
-    return { completedVideoIds: Array.from(ids), practiceCounts: counts };
-  }, [studyHistory, currentVideo?.videoId, currentVideo?.sentences?.length, completedSentenceIds.size]);
+  const { completedVideoIds, practiceCounts } = useLessonProgress(studyHistory, currentVideo, completedSentenceIds);
+  const username = currentUser?.username;
+  const goHome = () => setMainTab('home');
+  const resume = (item) => {
+    const saved = studyHistory.find(h => h.videoId === item.videoId);
+    if (item.mode || saved?.mode) setStudyMode(item.mode || saved.mode);
+    const sync = (video) => syncProgressOnLoad(video, false, item.position ?? saved?.position);
+    if (saved?.customLesson) handleApplyCustomLesson(saved.customLesson, sync);
+    else handleLoadVideo(item.videoId, item.language, false, sync);
+    setMainTab('studio');
+  };
+
+  useEffect(() => {
+    if (!currentVideo || mainTab !== 'studio' || !username) return;
+    setStudyHistory(prev => prev.map(h => h.videoId === currentVideo.videoId
+      ? { ...h, position: activeSegmentIndex, mode: studyMode } : h));
+  }, [activeSegmentIndex, currentVideo, mainTab, studyMode, username]);
 
   const onCompleteLesson = (stats) => {
     if (currentVideo) recordLessonCompletion(currentVideo);
-    handleCompleteSentenceReward(100, studyMode);
     handleCompleteLesson(stats);
   };
 
-  // Sync completed sentences per video & user
   useEffect(() => {
     if (currentUser?.username && currentVideo?.videoId) {
       saveUserCompletedSentences(currentUser.username, currentVideo.videoId, completedSentenceIds);
     }
   }, [completedSentenceIds, currentVideo?.videoId, currentUser?.username]);
 
-  const syncProgressOnLoad = (videoData, resetProgress) => {
+  const syncProgressOnLoad = (videoData, resetProgress, position) => {
     if (resetProgress) {
       setCompletedSentenceIds(new Set());
       if (currentUser?.username) deleteUserCompletedSentences(currentUser.username, videoData.videoId);
       updateStudyHistory(videoData, 0);
     } else {
       const userCompleted = currentUser?.username ? getUserCompletedSentences(currentUser.username, videoData.videoId) : new Set();
+      const firstPending = videoData.sentences.findIndex(s => !userCompleted.has(s.id) && !userCompleted.has(String(s.id)));
+      const index = Number.isInteger(position) ? position : firstPending;
+      setActiveSegmentIndex(Math.max(0, Math.min(index, videoData.sentences.length - 1)));
       setCompletedSentenceIds(userCompleted);
       updateStudyHistory(videoData, userCompleted.size);
     }
@@ -133,12 +134,11 @@ export default function App() {
     updateStudyHistory(video, 0);
   };
 
-  // Auto-resume from Hub deep-link query params or last studied video
   useEffect(() => {
     const { videoId, mode } = readDeepLinkParams();
     if (mode) setStudyMode(mode);
-    if (videoId) { setMainTab('studio'); handleLoadVideo(videoId, userSettings.selectedLang || 'de', false, syncProgressOnLoad); return; }
-    if (!currentVideo && studyHistory?.length > 0) handleLoadVideo(studyHistory[0].videoId, studyHistory[0].language, false, syncProgressOnLoad);
+    if (mode && !videoId) setMainTab('studio');
+    if (videoId) resume({ videoId, language: userSettings.selectedLang || 'de', mode });
   }, []);
   useEffect(() => { syncActiveVideoToHub(currentVideo, studyMode, completedSentenceIds.size, gamificationData?.streak?.currentStreak); }, [currentVideo?.videoId, currentVideo?.title, currentVideo?.sentences?.length, studyMode, completedSentenceIds.size, gamificationData?.streak?.currentStreak]);
 
@@ -157,14 +157,12 @@ export default function App() {
     const userHistory = getUserStudyHistory(user.username);
     setStudyHistory(userHistory);
 
-    if (currentVideo?.videoId) {
-      const userCompleted = getUserCompletedSentences(user.username, currentVideo.videoId);
-      setCompletedSentenceIds(userCompleted);
-      updateStudyHistory(currentVideo, userCompleted.size, user.username);
-    } else {
+    if (username && username !== user.username) {
+      cancelLoad();
+      setCurrentVideo(null);
       setCompletedSentenceIds(new Set());
+      goHome();
     }
-
     reloadGamification(user.username);
     setHardLetters(getUserHardLetters(user.username));
     setAlphabetReviewProgress(getUserAlphabetReviewProgress(user.username));
@@ -179,23 +177,23 @@ export default function App() {
 
   const handleChangeMode = (mode) => {
     setStudyMode(mode);
-    setUserSettings((prev) => {
-      const next = { ...prev, activeMode: mode };
-      if (currentUser?.username) {
-        saveUserSettings(currentUser.username, { activeMode: mode });
-      }
-      return next;
+    setUserSettings(prev => ({ ...prev, activeMode: mode }));
+    if (username) saveUserSettings(username, { activeMode: mode });
+  };
+
+  const submitAttempt = (answer, score) => {
+    award({ type: 'answer', correct: score >= 80 });
+    recordAttempt(username, {
+      videoId: currentVideo.videoId, language: currentLanguage, title: currentVideo.title,
+      position: activeSegmentIndex, expected: activeSegment.text, answer, score
     });
   };
 
   const handleCompleteSentence = (sentenceId, score, mode = studyMode) => {
-    setCompletedSentenceIds((prev) => {
-      const next = new Set([...prev, sentenceId]);
-      if (currentVideo) {
-        updateStudyHistory(currentVideo, next.size);
-      }
-      return next;
-    });
+    if (completedSentenceIds.has(sentenceId) || completedSentenceIds.has(String(sentenceId))) return;
+    const next = new Set([...completedSentenceIds, sentenceId]);
+    setCompletedSentenceIds(next);
+    if (currentVideo) updateStudyHistory(currentVideo, next.size);
     handleCompleteSentenceReward(score, mode);
   };
 
@@ -220,10 +218,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-paper text-ink font-body flex flex-col relative overflow-x-clip">
-
-      {/* Persistent Left Sidebar Navigation */}
       <AppSidebar
-        activeTab={mainTab} studyMode={studyMode} activeCurriculum={activeCurriculum} onChangeTab={handleNavigate}
+        activeTab={mainTab} studyMode={currentVideo && mainTab !== 'home' ? studyMode : null} activeCurriculum={activeCurriculum} onChangeTab={handleNavigate}
         savedVocabCount={savedWords.length} historyCount={studyHistory.length}
         isCollapsed={isSidebarCollapsed} onToggleCollapse={handleToggleSidebarCollapse}
         isMobileOpen={isMobileSidebarOpen} onCloseMobile={() => setIsMobileSidebarOpen(false)}
@@ -231,12 +227,11 @@ export default function App() {
         onOpenUserProfile={() => setIsUserModalOpen(true)} currentUser={currentUser}
       />
 
-      {/* Main Content Area (offset by Sidebar width on desktop) */}
       <div className={`flex-1 flex flex-col min-w-0 transition-[padding] duration-300 ${
         isSidebarCollapsed ? 'lg:pl-20' : 'lg:pl-64'
       }`}>
         <Header
-          onOpenMobileMenu={() => setIsMobileSidebarOpen(true)}
+          isMobileMenuOpen={isMobileSidebarOpen} onOpenMobileMenu={() => setIsMobileSidebarOpen(true)}
           onLoadVideo={(urlOrId, lang) => { handleLoadVideo(urlOrId, lang, false, syncProgressOnLoad); setMainTab('studio'); }}
           isLoading={isLoading} currentLanguage={currentLanguage}
           onChangeLanguage={(lang) => {
@@ -250,7 +245,7 @@ export default function App() {
           onOpenUserProfile={() => setIsUserModalOpen(true)}
         />
 
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 relative z-10">
+        <main className="studio-main flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 relative z-10">
         {errorMessage && (
           <div className="mb-4 p-3.5 rounded-card bg-error-bg border border-error-border flex flex-wrap items-center justify-between gap-3 text-error text-xs">
             <div className="flex items-center gap-2 flex-1 min-w-0">
@@ -276,18 +271,25 @@ export default function App() {
           </div>
         )}
 
+        {(mainTab === 'overview') && (
+          <Dashboard profile={profile} award={award} navigate={setMainTab} username={username} history={studyHistory} savedWords={savedWords} streak={gamificationData?.streak?.currentStreak || 0}
+            dueCount={getDueCards(username, savedWords).length} errorCount={getMistakes(username).length}
+            onResume={resume} onReview={() => setMainTab('review')} onErrors={() => setMainTab('errors')}
+            onRoadmap={() => setMainTab('roadmap')} onHistory={() => setMainTab('history')} />
+        )}
         <Suspense fallback={<TabLoadingFallback />}>
+          <Lab key={username+day} {...{username,day,award,savedWords,studyHistory}} tab={mainTab} go={setMainTab} />
+          {mainTab === 'daily' && <Daily key={username + day} username={username} savedWords={savedWords} profile={profile} award={award} onBack={goHome} />}
+          {mainTab === 'coach' && <Coach key={username} username={username} award={award} resume={resume} navigate={setMainTab} />}
+          {mainTab === 'journey' && <Journey key={username} profile={profile} award={award} onBack={goHome} />}
+          {mainTab === 'review' && <Flashcards award={award} key={username} username={username} savedWords={savedWords} onBack={goHome} />}
+          {mainTab === 'errors' && <Mistakes award={award} key={username} username={username} onResume={resume} onBack={goHome} />}
+          {mainTab === 'roadmap' && <Roadmap award={award} key={username} username={username} history={studyHistory} onResume={resume} onBack={goHome} />}
           {mainTab === 'history' && (
             <StudyHistoryTab
               history={studyHistory}
-              onSelectLesson={(lesson) => {
-                handleLoadVideo(lesson.videoId, lesson.language, false, syncProgressOnLoad);
-                setMainTab('studio');
-              }}
-              onSelectEpisode={(ep, reset) => {
-                handleSelectEpisode(ep, reset, syncProgressOnLoad);
-                setMainTab('studio');
-              }}
+              onSelectLesson={resume}
+              onSelectEpisode={(ep, reset) => reset ? handleResetLessonFromHistory(ep) : resume(ep)}
               onResetLesson={handleResetLessonFromHistory}
               onRemoveLesson={(id) => setStudyHistory((prev) => prev.filter((h) => h.videoId !== id))}
               onClearHistory={() => setStudyHistory([])}
@@ -331,9 +333,10 @@ export default function App() {
           )}
         </Suspense>
 
-        {mainTab === 'studio' && (
-          <StudioWorkspace
+        {(mainTab === 'studio') && (
+          <StudioWorkspace key={username} username={username}
             currentVideo={currentVideo}
+            onAttempt={submitAttempt}
             currentLanguage={currentLanguage}
             activeSegmentIndex={activeSegmentIndex}
             completedSentenceIds={completedSentenceIds}
@@ -360,7 +363,7 @@ export default function App() {
             isLoading={isLoading}
             studyHistory={studyHistory}
             onOpenLessons={() => setMainTab('lessons')}
-            handleLoadVideo={(id, lang) => handleLoadVideo(id, lang, false, syncProgressOnLoad)}
+            handleLoadVideo={(videoId, language) => resume({ videoId, language })}
             onOpenHistory={() => setMainTab('history')}
             handleSelectSegment={handleSelectSegment}
             setSelectedWord={setSelectedWord}

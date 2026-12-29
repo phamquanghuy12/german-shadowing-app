@@ -1,3 +1,4 @@
+import { useAdaptive } from '../coach/Adaptive';
 import React from 'react';
 import { Target } from 'lucide-react';
 import StudioLessonHeader from './StudioLessonHeader';
@@ -7,7 +8,9 @@ import DictationWorkspace from '../dictation/DictationWorkspace';
 import ShadowingWorkspace from '../shadowing/ShadowingWorkspace';
 import TranscriptList from '../transcript/TranscriptList';
 
-export default function StudioWorkspace({
+export default function StudioWorkspace(props) {
+  const adaptive = useAdaptive(props);
+  const {
   currentVideo,
   currentLanguage,
   activeSegmentIndex,
@@ -32,6 +35,7 @@ export default function StudioWorkspace({
   handleToggleStrictGerman,
   handleToggleLiveCheck,
   handleCompleteSentence,
+  username,
   isLoading,
   studyHistory,
   onOpenLessons,
@@ -44,7 +48,20 @@ export default function StudioWorkspace({
   isFocusMode = false,
   onToggleFocusMode,
   onCompleteLesson
-}) {
+} = props;
+  if (!currentVideo) {
+    return (
+      <StudioStarterView
+        isLoading={isLoading}
+        hasHistory={studyHistory.length > 0}
+        historyCount={studyHistory.length}
+        onOpenLessons={onOpenLessons}
+        onLoadVideo={handleLoadVideo}
+        onOpenHistory={onOpenHistory}
+      />
+    );
+  }
+
   return (
     <>
       <StudioLessonHeader
@@ -69,65 +86,55 @@ export default function StudioWorkspace({
 
       <div className={`grid grid-cols-1 ${isFocusMode ? 'max-w-4xl mx-auto' : 'lg:grid-cols-12'} gap-6`}>
         <div className={`${isFocusMode ? 'w-full' : 'lg:col-span-7'} space-y-4`}>
-          {currentVideo ? (
-            <>
-              <YouTubePlayer
-                ref={playerRef}
-                videoId={currentVideo.videoId}
-                activeSegment={activeSegment}
-                isLooping={isLooping}
-                playbackSpeed={playbackSpeed}
-                onChangeSpeed={setPlaybackSpeed}
-                autoPauseAtSegmentEnd={!isLooping}
-                onNextSegment={handleNextSegment}
-                onPrevSegment={handlePrevSegment}
-                language={currentLanguage}
-              />
+          <YouTubePlayer
+            ref={playerRef}
+            videoId={currentVideo.videoId}
+            activeSegment={activeSegment}
+            isLooping={isLooping}
+            playbackSpeed={playbackSpeed}
+            onChangeSpeed={setPlaybackSpeed}
+            autoPauseAtSegmentEnd={!isLooping}
+            onNextSegment={handleNextSegment}
+            onPrevSegment={handlePrevSegment}
+            language={currentLanguage}
+          />
 
-              {studyMode === 'dictation' ? (
-                <DictationWorkspace
-                  key={`dict-${currentVideo?.videoId || 'vid'}-${activeSegment?.id || activeSegmentIndex}-${resetTrigger}`}
-                  activeSegment={activeSegment}
-                  segmentIndex={activeSegmentIndex}
-                  totalSegments={currentVideo.sentences?.length || 0}
-                  onNextSegment={handleNextSegment}
-                  onPrevSegment={handlePrevSegment}
-                  onReplaySegment={handleReplaySegment}
-                  onReplaySlow={handleReplaySlow}
-                  isLooping={isLooping}
-                  onToggleLoop={() => setIsLooping(!isLooping)}
-                  language={currentLanguage}
-                  onCompleteSentence={handleCompleteSentence}
-                  strictGerman={userSettings.strictNounCapitalization !== undefined ? userSettings.strictNounCapitalization : true}
-                  onToggleStrictGerman={handleToggleStrictGerman}
-                  isLiveCheck={userSettings.isLiveCheck !== undefined ? userSettings.isLiveCheck : true}
-                  onToggleLiveCheck={handleToggleLiveCheck}
-                  soundEffectsEnabled={userSettings?.soundEffectsEnabled !== false}
-                  onCompleteLesson={onCompleteLesson}
-                />
-              ) : (
-                <ShadowingWorkspace
-                  key={`shad-${currentVideo?.videoId || 'vid'}-${activeSegment?.id || activeSegmentIndex}-${resetTrigger}`}
-                  activeSegment={activeSegment}
-                  segmentIndex={activeSegmentIndex}
-                  totalSegments={currentVideo.sentences?.length || 0}
-                  onNextSegment={handleNextSegment}
-                  onPrevSegment={handlePrevSegment}
-                  onReplaySegment={handleReplaySegment}
-                  language={currentLanguage}
-                  onCompleteSentence={handleCompleteSentence}
-                  onCompleteLesson={onCompleteLesson}
-                />
-              )}
-            </>
+          {adaptive.controls}
+          {studyMode === 'dictation' ? (
+            <DictationWorkspace
+              key={`dict-${currentVideo?.videoId || 'vid'}-${activeSegment?.id || activeSegmentIndex}-${resetTrigger}`}
+              activeSegment={activeSegment}
+              segmentIndex={activeSegmentIndex}
+              totalSegments={currentVideo.sentences?.length || 0}
+              onNextSegment={handleNextSegment}
+              onPrevSegment={handlePrevSegment}
+              onReplaySegment={handleReplaySegment}
+              onReplaySlow={handleReplaySlow}
+              isLooping={isLooping}
+              onToggleLoop={() => setIsLooping(!isLooping)}
+              language={currentLanguage}
+              onAttempt={adaptive.submit}
+              onCompleteSentence={handleCompleteSentence}
+              strictGerman={userSettings.strictNounCapitalization !== undefined ? userSettings.strictNounCapitalization : true}
+              onToggleStrictGerman={handleToggleStrictGerman}
+              isLiveCheck={userSettings.isLiveCheck !== undefined ? userSettings.isLiveCheck : true}
+              onToggleLiveCheck={handleToggleLiveCheck}
+              soundEffectsEnabled={userSettings?.soundEffectsEnabled !== false}
+              onCompleteLesson={onCompleteLesson}
+            />
           ) : (
-            <StudioStarterView
-              isLoading={isLoading}
-              hasHistory={studyHistory.length > 0}
-              historyCount={studyHistory.length}
-              onOpenLessons={onOpenLessons}
-              onLoadVideo={handleLoadVideo}
-              onOpenHistory={onOpenHistory}
+            <ShadowingWorkspace username={username} videoId={currentVideo.videoId}
+              key={`shad-${currentVideo?.videoId || 'vid'}-${activeSegment?.id || activeSegmentIndex}-${resetTrigger}`}
+              activeSegment={activeSegment}
+              segmentIndex={activeSegmentIndex}
+              totalSegments={currentVideo.sentences?.length || 0}
+              onNextSegment={handleNextSegment}
+              onPrevSegment={handlePrevSegment}
+              onReplaySegment={handleReplaySegment}
+              language={currentLanguage}
+              onAttempt={adaptive.submit}
+              onCompleteSentence={handleCompleteSentence}
+              onCompleteLesson={onCompleteLesson}
             />
           )}
         </div>

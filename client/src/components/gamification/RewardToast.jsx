@@ -13,7 +13,7 @@ export default function RewardToast({ reward, onDismiss }) {
   if (!reward) return null;
 
   return (
-    <div className="fixed top-20 right-5 z-50 studio-sheet border-l-2 border-accent flex items-center gap-3 px-4 py-3 max-w-sm text-xs text-ink">
+    <div role="status" className="pointer-events-none fixed top-20 right-5 ml-5 z-50 studio-sheet border-l-2 border-accent flex items-center gap-3 px-4 py-3 max-w-sm text-xs text-ink">
       <div className="w-9 h-9 rounded-card bg-accent-soft flex items-center justify-center text-ink shrink-0">
         <Award className="w-5 h-5" />
       </div>

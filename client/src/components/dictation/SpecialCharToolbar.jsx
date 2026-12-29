@@ -41,22 +41,21 @@ export default function SpecialCharToolbar({
       {/* German Special Characters Virtual Keyboard & Toggles */}
       <div className="flex flex-wrap items-center gap-1.5">
         {language === 'de' && (
-          <>
-            <span className="mr-0.5 font-body text-xs text-muted">Ký tự Đức:</span>
+          <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Ký tự tiếng Đức">
+            <span className="mr-1 w-full text-xs text-muted sm:w-auto">Ký tự Đức</span>
             {GERMAN_SPECIAL_CHARS.map(({ char, label }) => (
               <button
                 key={char}
                 type="button"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => onInsertChar && onInsertChar(char)}
-                className="studio-btn focus-ring px-0 font-body text-xs"
+                className="studio-btn focus-ring min-w-8 px-0 font-body text-sm"
                 title={`Chèn ký tự ${char}`}
               >
                 {label}
               </button>
             ))}
-            <span className="mx-1 h-4 w-px bg-rule" />
-          </>
+          </div>
         )}
 
         <div className="ml-auto flex flex-wrap items-center gap-3">

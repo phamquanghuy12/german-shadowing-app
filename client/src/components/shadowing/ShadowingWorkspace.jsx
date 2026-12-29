@@ -1,3 +1,4 @@
+import RecordingCompare from '../coach/RecordingCompare';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   ChevronRight,
@@ -15,7 +16,7 @@ import ShadowingScoreCard from './ShadowingScoreCard';
 import WordPronunciationDrawer from './WordPronunciationDrawer';
 
 export default function ShadowingWorkspace({
-  activeSegment,
+  username, videoId, activeSegment,
   segmentIndex,
   totalSegments,
   onNextSegment,
@@ -23,6 +24,7 @@ export default function ShadowingWorkspace({
   onReplaySegment,
   language = 'de',
   onCompleteSentence,
+  onAttempt,
   onCompleteLesson
 }) {
   const [speechScore, setSpeechScore] = useState(null);
@@ -40,13 +42,13 @@ export default function ShadowingWorkspace({
 
   const {
     isRecording,
-    audioUrl,
+    audioBlob, audioUrl,
     recordSeconds,
     recognizedText,
     startRecording,
     stopRecording,
     resetAudio
-  } = useShadowingRecorder(language);
+  } = useShadowingRecorder(language,username);
 
   const isSpeechStandardMet = Boolean(speechScore && speechScore.score >= 80);
 
@@ -98,12 +100,7 @@ export default function ShadowingWorkspace({
     if (!activeSegment) return;
     const recognized = (spokenText || recognizedText).trim();
     if (!recognized) {
-      setSpeechScore({
-        score: 65,
-        tokens: [],
-        note: 'Đã ghi âm giọng nói thành công!'
-      });
-      if (onCompleteSentence) onCompleteSentence(activeSegment.id, 65);
+      setSpeechScore(null);
       return;
     }
 
@@ -113,8 +110,9 @@ export default function ShadowingWorkspace({
     });
 
     setSpeechScore(diff);
-    if (onCompleteSentence) {
-      onCompleteSentence(activeSegment.id, Math.max(diff.score, 60));
+    onAttempt?.(recognized, diff.score);
+    if (onCompleteSentence && diff.score >= 80) {
+      onCompleteSentence(activeSegment.id, diff.score);
     }
   };
 
@@ -317,7 +315,7 @@ export default function ShadowingWorkspace({
         onReplaySegment={onReplaySegment}
         isRecording={isRecording}
         recordSeconds={recordSeconds}
-        startRecording={startRecording}
+        startRecording={() => { setSpeechScore(null); return startRecording(); }}
         stopRecording={handleStopRecording}
         audioUrl={audioUrl}
         isPlayingDual={isPlayingDual}
@@ -325,6 +323,11 @@ export default function ShadowingWorkspace({
       />
 
       {/* Speech-to-Text Recognition Feedback & Overall Score */}
+      {!isRecording && <button className="studio-btn" onClick={async () => {
+        setSpeechScore(null);
+        if (await startRecording()) onReplaySegment();
+      }}>Ghi âm cùng câu mẫu · nên dùng tai nghe</button>}
+      <RecordingCompare {...{username,videoId,language,audioBlob,recognizedText}} sentence={activeSegment.text}/>
       <ShadowingScoreCard
         recognizedText={recognizedText}
         speechScore={speechScore}

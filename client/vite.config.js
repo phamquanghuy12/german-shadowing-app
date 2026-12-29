@@ -1,9 +1,11 @@
+import offline from './offline.js';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(),offline()],
+  preview:{proxy:{'/api':'http://localhost:5001'}},
   server: {
     port: 3000,
     proxy: {
@@ -26,6 +28,7 @@ export default defineConfig({
             }
             return 'vendor-utils';
           }
+          if (id.includes('easyGermanPlaylist')) return 'data-easy-german';
           if (id.includes('nicosWegPlaylist')) {
             return 'data-nicos-weg';
           }

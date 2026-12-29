@@ -15,7 +15,7 @@ export default function DictationWorkspace({
   isLooping, onToggleLoop, language = 'de', onCompleteSentence,
   strictGerman: propStrictGerman, onToggleStrictGerman,
   isLiveCheck: propIsLiveCheck, onToggleLiveCheck,
-  soundEffectsEnabled = true, onCompleteLesson
+  soundEffectsEnabled = true, onCompleteLesson, onAttempt
 }) {
   const [userInput, setUserInput] = useState('');
   const [diffResult, setDiffResult] = useState(null);
@@ -112,7 +112,7 @@ export default function DictationWorkspace({
     });
 
     setDiffResult(result);
-
+    onAttempt?.(userInput, result.score);
     if (result.score >= 80) {
       if (onCompleteSentence) {
         onCompleteSentence(currentSentenceId, result.score);
@@ -129,7 +129,8 @@ export default function DictationWorkspace({
   };
 
   const handleAdvance = () => {
-    const finalScore = diffResult?.score || liveStream?.score || 100;
+    const finalScore = diffResult?.score ?? liveStream?.score ?? 100;
+    if (!diffResult) onAttempt?.(userInput, finalScore);
     if (onCompleteSentence) {
       onCompleteSentence(currentSentenceId, finalScore);
     }
@@ -167,7 +168,6 @@ export default function DictationWorkspace({
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
   }, [onReplaySegment, onReplaySlow, onNextSegment, onPrevSegment]);
 
-  // Handle Enter key inside textarea
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
@@ -286,16 +286,16 @@ export default function DictationWorkspace({
         onToggleStrict={handleToggleStrict}
       />
 
-      {/* Transcription Textarea */}
       <div className="flex flex-col gap-2.5">
-        <div className="flex items-center justify-between text-xs text-muted">
-          <span className="font-medium text-ink-2">
-            Khung chép chính tả (Nghe và gõ tiếng {language === 'de' ? 'Đức' : 'Anh'})
-          </span>
-          <span className="font-body tabular-nums">{userInput.length} ký tự</span>
+        <div className="flex items-center justify-between gap-2 text-xs text-muted">
+          <label htmlFor="dictation-answer" className="font-medium text-ink-2">
+            Chép chính tả tiếng {language === 'de' ? 'Đức' : 'Anh'}
+          </label>
+          <span className="shrink-0 tabular-nums">{userInput.length} ký tự</span>
         </div>
 
         <textarea
+          id="dictation-answer"
           ref={inputRef}
           rows={3}
           value={userInput}
@@ -306,8 +306,8 @@ export default function DictationWorkspace({
           onKeyDown={handleKeyDown}
           placeholder={
             language === 'de'
-              ? 'Nghe và gõ lại câu bạn nghe được… (Tab: nghe lại, Shift+Tab: nghe chậm, Enter: nộp bài)'
-              : 'Type the exact English sentence you heard… (Tab: replay, Shift+Tab: slow, Enter: submit)'
+              ? 'Gõ lại câu tiếng Đức bạn nghe được…'
+              : 'Gõ lại câu tiếng Anh bạn nghe được…'
           }
           className="studio-input w-full min-h-[110px] resize-none py-3 font-body text-base leading-relaxed"
         />

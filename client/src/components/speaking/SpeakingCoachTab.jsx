@@ -1,3 +1,5 @@
+import { logScore } from '../../utils/coaching';
+import { recordAttempt } from '../../utils/mistakes';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Mic,
@@ -38,7 +40,7 @@ export default function SpeakingCoachTab({
     startRecording,
     stopRecording,
     resetAudio
-  } = useShadowingRecorder('de');
+  } = useShadowingRecorder('de',currentUser?.username);
 
   // Build active sentence list based on category
   const activeSentences = useMemo(() => {
@@ -79,6 +81,10 @@ export default function SpeakingCoachTab({
       const textToEval = (spoken || recognizedText || '').trim();
       const result = analyzeSpeechPhonetics(target, textToEval);
       setDiagnosticResult(result);
+      if (textToEval) logScore(currentUser?.username, 'pronunciation', result.score);
+      if (textToEval) recordAttempt(currentUser?.username, {
+        expected: target, answer: textToEval, score: result.score, title: 'Luyện nói', language: 'de'
+      });
 
       if (onRecordSpeakingReward) {
         onRecordSpeakingReward({

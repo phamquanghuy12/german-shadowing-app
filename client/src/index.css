@@ -140,7 +140,7 @@
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
   }
   .studio-btn-ghost:hover:not(:disabled) {
     background-color: var(--color-paper-2);
@@ -158,7 +158,8 @@
 
   .studio-input {
     min-height: 38px;
-    padding: 0 var(--space-sm);
+    padding-block: 0;
+    padding-inline: var(--space-sm);
     border: var(--rule-hair) solid color-mix(in oklab, var(--color-muted) 55%, var(--color-rule));
     border-radius: var(--radius-control);
     background-color: var(--color-paper-hi);
@@ -219,5 +220,78 @@
   .studio-btn-ghost,
   .studio-input {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Studio hero artwork, motion and responsive refinements */
+.studio-input--icon {
+  padding-left: 2rem;
+}
+
+@keyframes studio-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes studio-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes studio-sidebar-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes studio-eq-rise {
+  from { opacity: 0; transform: scaleY(0.15); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+.studio-hero {
+  background:
+    radial-gradient(120% 130% at 100% 0%, color-mix(in oklab, var(--color-accent-soft) 85%, transparent) 0%, transparent 58%),
+    linear-gradient(180deg, var(--color-paper-hi) 0%, var(--color-paper) 100%);
+}
+.studio-hero-enter {
+  animation: studio-rise var(--dur-long) var(--ease-out) backwards;
+}
+.studio-eq-panel {
+  background-image: radial-gradient(circle at 50% 100%, color-mix(in oklab, var(--color-accent) 14%, transparent), transparent 72%);
+}
+.studio-eq-bar {
+  display: block;
+  width: 8px;
+  height: var(--eq-h, 50%);
+  min-height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to top, var(--color-accent), color-mix(in oklab, var(--color-accent) 45%, var(--color-accent-soft)));
+  transform-origin: bottom;
+  animation: studio-eq-rise 520ms var(--ease-out) backwards;
+  animation-delay: calc(160ms + var(--eq-index, 0) * 55ms);
+}
+.studio-card-enter {
+  animation: studio-rise 360ms var(--ease-out) backwards;
+  animation-delay: calc(110ms + var(--stagger, 0) * 70ms);
+}
+.studio-main > * {
+  animation: studio-fade var(--dur-short) var(--ease-out) backwards;
+}
+.studio-backdrop-enter {
+  animation: studio-fade var(--dur-short) var(--ease-out) both;
+}
+.studio-sidebar-enter {
+  animation: studio-sidebar-in var(--dur-short) var(--ease-out) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-hero-enter,
+  .studio-card-enter,
+  .studio-eq-bar,
+  .studio-main > *,
+  .studio-backdrop-enter,
+  .studio-sidebar-enter {
+    animation: none !important;
+  }
+  .studio-eq-bar {
+    opacity: 1;
+    transform: none;
   }
 }

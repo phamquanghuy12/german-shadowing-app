@@ -1,7 +1,11 @@
+import { tutor } from './tutor.js';
+import { roleplay } from './roleplay.js';
 import express from 'express';
 import { translateSentenceWithGemini, explainGrammarWithGemini } from '../services/gemini.service.js';
 
 const router = express.Router();
+router.post('/roleplay', roleplay);
+router.post('/tutor', tutor);
 
 /**
  * POST /api/ai/translate

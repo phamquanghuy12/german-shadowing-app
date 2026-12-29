@@ -1,6 +1,9 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 
-export function useShadowingRecorder(language = 'de') {
+import {measure} from '../utils/measure';
+import {track,activeWords} from '../utils/insights';
+
+export function useShadowingRecorder(language = 'de', username, free=false) {
   const [isRecording, setIsRecording] = useState(false);
   const [audioUrl, setAudioUrl] = useState(null);
   const [recordSeconds, setRecordSeconds] = useState(0);
@@ -8,7 +11,9 @@ export function useShadowingRecorder(language = 'de') {
   const [isSpeechSupported, setIsSpeechSupported] = useState(true);
 
   const mediaRecorderRef = useRef(null);
-  const audioChunksRef = useRef([]);
+  const url = useRef(null);
+  const generation = useRef(0);
+  const [audioBlob, setBlob] = useState(null);
   const timerRef = useRef(null);
   const recognitionRef = useRef(null);
   const isRecordingRef = useRef(false);
@@ -30,6 +35,8 @@ export function useShadowingRecorder(language = 'de') {
     recognition.maxAlternatives = 1;
     recognition.lang = language === 'de' ? 'de-DE' : 'en-US';
 
+    let prefix = '';
+    recognition.onstart = () => {prefix=accumulatedTranscriptRef.current};
     recognition.onresult = (event) => {
       let finalTranscript = '';
       let interimTranscript = '';
@@ -42,7 +49,7 @@ export function useShadowingRecorder(language = 'de') {
         }
       }
 
-      const combined = (finalTranscript + interimTranscript).trim();
+      const combined = (prefix + ' ' + finalTranscript + interimTranscript).trim();
       if (combined) {
         retryCountRef.current = 0;
         accumulatedTranscriptRef.current = combined;
@@ -53,8 +60,7 @@ export function useShadowingRecorder(language = 'de') {
     recognition.onerror = (event) => {
       console.warn('Speech recognition status:', event.error);
       if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-        setIsRecording(false);
-        isRecordingRef.current = false;
+        retryCountRef.current = 3;
         return;
       }
       if (event.error === 'no-speech' && isRecordingRef.current && retryCountRef.current < 3) {
@@ -62,7 +68,9 @@ export function useShadowingRecorder(language = 'de') {
         clearTimeout(retryTimeoutRef.current);
         retryTimeoutRef.current = setTimeout(() => {
           if (isRecordingRef.current && recognitionRef.current) {
-            try { recognitionRef.current.start(); } catch (e) {}
+            try {
+              recognitionRef.current.start();
+            } catch (e) {}
           }
         }, 500);
       }
@@ -74,7 +82,9 @@ export function useShadowingRecorder(language = 'de') {
         clearTimeout(retryTimeoutRef.current);
         retryTimeoutRef.current = setTimeout(() => {
           if (isRecordingRef.current && recognitionRef.current) {
-            try { recognitionRef.current.start(); } catch (e) {}
+            try {
+              recognitionRef.current.start();
+            } catch (e) {}
           }
         }, 500);
       }
@@ -83,94 +93,90 @@ export function useShadowingRecorder(language = 'de') {
     recognitionRef.current = recognition;
   }, [language]);
 
-  const startRecording = useCallback(async () => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      audioChunksRef.current = [];
-      const mediaRecorder = new MediaRecorder(stream);
-
-      mediaRecorder.ondataavailable = (event) => {
-        if (event.data.size > 0) {
-          audioChunksRef.current.push(event.data);
-        }
-      };
-
-      mediaRecorder.onstop = () => {
-        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
-        const url = URL.createObjectURL(audioBlob);
-        setAudioUrl(url);
-
-        stream.getTracks().forEach((track) => track.stop());
-      };
-
-      mediaRecorderRef.current = mediaRecorder;
-      mediaRecorder.start();
-
-      setIsRecording(true);
-      isRecordingRef.current = true;
-      accumulatedTranscriptRef.current = '';
-      setRecognizedText('');
-      setRecordSeconds(0);
-
-      timerRef.current = setInterval(() => {
-        setRecordSeconds((prev) => prev + 1);
-      }, 1000);
-
-      if (recognitionRef.current) {
-        try { recognitionRef.current.start(); } catch (e) {}
-      }
-    } catch (err) {
-      alert('Không thể truy cập Microphone! Vui lòng kiểm tra quyền truy cập micro trong trình duyệt.');
-      console.error(err);
-    }
-  }, []);
-
-  const stopRecording = useCallback((onSettled) => {
+  const resetAudio = useCallback(() => {
+    generation.current++;
     isRecordingRef.current = false;
     clearTimeout(retryTimeoutRef.current);
+    clearInterval(timerRef.current);
     retryCountRef.current = 0;
-    if (mediaRecorderRef.current && isRecording) {
-      mediaRecorderRef.current.stop();
-      setIsRecording(false);
-      if (timerRef.current) clearInterval(timerRef.current);
-
-      if (recognitionRef.current) {
-        try { recognitionRef.current.stop(); } catch (e) {}
-      }
-
-      setTimeout(() => {
-        const currentSpoken = (accumulatedTranscriptRef.current || recognizedText).trim();
-        if (onSettled) onSettled(currentSpoken);
-      }, 400);
-    }
-  }, [isRecording, recognizedText]);
-
-  const resetAudio = useCallback(() => {
-    if (audioUrl) {
-      URL.revokeObjectURL(audioUrl);
-    }
+    const recorder = mediaRecorderRef.current;
+    if (recorder?.state === 'recording') recorder.stop();
+    recorder?.stream.getTracks().forEach((track) => track.stop());
+    recognitionRef.current?.abort();
+    if (url.current) URL.revokeObjectURL(url.current);
+    url.current = null;
     setAudioUrl(null);
+    setBlob(null);
     setRecognizedText('');
-    setIsRecording(false);
-    isRecordingRef.current = false;
     accumulatedTranscriptRef.current = '';
     setRecordSeconds(0);
-    if (timerRef.current) clearInterval(timerRef.current);
-  }, [audioUrl]);
+    setIsRecording(false);
+  }, []);
 
-  useEffect(() => {
-    return () => {
-      isRecordingRef.current = false;
-      clearTimeout(retryTimeoutRef.current);
-      if (timerRef.current) clearInterval(timerRef.current);
-      if (audioUrl) URL.revokeObjectURL(audioUrl);
-      if (recognitionRef.current) {
-        try { recognitionRef.current.abort(); } catch (e) {}
+  useEffect(() => resetAudio, [resetAudio, language]);
+
+  const startRecording = useCallback(async () => {
+    resetAudio();
+    const id = generation.current;
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (id !== generation.current) {
+        stream.getTracks().forEach((t) => t.stop());
+        return false;
       }
-    };
-  }, [audioUrl]);
+      const chunks = [];
+      const recorder = new MediaRecorder(stream);
+      recorder.ondataavailable = (e) => {
+        if (e.data.size) chunks.push(e.data);
+      };
+      recorder.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        if (id !== generation.current || !chunks.length) return;
+        const blob = new Blob(chunks, { type: chunks[0].type || recorder.mimeType });
+        if(username && language==='de')measure(blob).then(({voiced})=>{
+          if(voiced>0)track(username,{voiced});
+        }).catch(()=>{});
+        setBlob(blob);
+        url.current = URL.createObjectURL(blob);
+        setAudioUrl(url.current);
+      };
+      mediaRecorderRef.current = recorder;
+      recorder.start();
+      setIsRecording(true);
+      isRecordingRef.current = true;
+      timerRef.current = setInterval(() => setRecordSeconds((n) => n + 1), 1000);
+      try {
+        recognitionRef.current?.start();
+      } catch {}
+      return true;
+    } catch {
+      stream?.getTracks().forEach((t) => t.stop());
+      if (id === generation.current) alert('Không thể ghi âm. Hãy kiểm tra quyền micro và trình duyệt.');
+      return false;
+    }
+  }, [resetAudio,username,language]);
+
+  const stopRecording = useCallback((onSettled) => {
+    if (!isRecordingRef.current) return;
+    const id = generation.current;
+    isRecordingRef.current = false;
+    clearTimeout(retryTimeoutRef.current);
+    clearInterval(timerRef.current);
+    if (mediaRecorderRef.current?.state === 'recording') mediaRecorderRef.current.stop();
+    setIsRecording(false);
+    try {
+      recognitionRef.current?.stop();
+    } catch {}
+    setTimeout(() => {
+      if(id===generation.current && free) activeWords(username, accumulatedTranscriptRef.current);
+      if (id === generation.current && typeof onSettled === 'function')
+        onSettled(accumulatedTranscriptRef.current.trim());
+    }, 400);
+  }, [free,username]);
 
   return {
+    audioBlob,
     isRecording,
     audioUrl,
     recordSeconds,
@@ -179,6 +185,6 @@ export function useShadowingRecorder(language = 'de') {
     startRecording,
     stopRecording,
     resetAudio,
-    accumulatedTranscriptRef
+    accumulatedTranscriptRef,
   };
 }

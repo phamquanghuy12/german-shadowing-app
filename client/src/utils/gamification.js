@@ -121,10 +121,10 @@ function getDayDifference(dateStr1, dateStr2) {
 function getDefaultGamificationState() {
   const today = getTodayString();
   return {
-    streak: { currentStreak: 1, bestStreak: 1, lastStudyDate: today, activityDates: [today] },
+    streak: { currentStreak: 0, bestStreak: 0, lastStudyDate: null, activityDates: [] },
     dailyGoal: { targetSentences: 10, completedToday: 0, lastDate: today },
     xp: { totalXp: 20, level: 1, levelTitle: 'Khởi đầu mới' },
-    unlockedBadges: ['first_sentence'],
+    unlockedBadges: [],
     recentReward: null
   };
 }
@@ -149,12 +149,13 @@ export function getGamificationData(username) {
     // Check if daily goal needs reset for today
     if (data.dailyGoal.lastDate !== today) {
       data.dailyGoal.completedToday = 0;
+      data.dailyGoal.achievedToday = false;
       data.dailyGoal.lastDate = today;
     }
 
     // Check streak decay if missed > 1 day
     const dayDiff = getDayDifference(data.streak.lastStudyDate, today);
-    if (dayDiff > 1) {
+    if (dayDiff > 1 && !(dayDiff === 2 && data.streak.freeze)) {
       data.streak.currentStreak = 0; // Streak broken
     }
 
@@ -242,6 +243,10 @@ export function recordLearningAction(action, payload = {}, username) {
 
   // 1. Process XP according to action
   switch (actionName) {
+    case 'ADVENTURE':
+      data.adventure = actionPayload.profile;
+      xpGained = actionPayload.xp;
+      break;
     case 'COMPLETE_DICTATION':
       xpGained = 15;
       data.dailyGoal.completedToday += 1;
@@ -298,6 +303,7 @@ export function recordLearningAction(action, payload = {}, username) {
       xpGained = 10;
   }
 
+  if (data.dailyGoal.completedToday > 0 && !data.unlockedBadges.includes('first_sentence')) newBadges.push('first_sentence');
   // 2. Update Streak
   const lastDate = data.streak.lastStudyDate;
   if (!data.streak.activityDates.includes(today)) {
@@ -306,7 +312,11 @@ export function recordLearningAction(action, payload = {}, username) {
 
   if (lastDate !== today) {
     const diff = getDayDifference(lastDate, today);
-    if (diff === 1) {
+    if (diff === 2 && data.streak.freeze) {
+      data.streak.freeze = false;
+      data.streak.protectedOn = today;
+      data.streak.currentStreak += 1;
+    } else if (diff === 1) {
       // Consecutive day!
       data.streak.currentStreak += 1;
     } else if (diff > 1) {

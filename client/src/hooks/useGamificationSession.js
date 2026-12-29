@@ -1,5 +1,8 @@
-import { useState, useCallback } from 'react';
-import { getGamificationData, recordLearningAction } from '../utils/gamification';
+import { logScore } from '../utils/coaching';
+import { advanceProfile } from '../utils/adventure.js';
+import { getLocalDateString } from '../utils/timeFormat.js';
+import { useState, useCallback, useEffect } from 'react';
+import { getGamificationData, recordLearningAction, saveGamificationData } from '../utils/gamification';
 import { calculateReviewProgressUpdate } from '../utils/alphabetReviewEngine';
 
 export function useGamificationSession(currentUser) {
@@ -8,6 +11,46 @@ export function useGamificationSession(currentUser) {
   const [gamificationData, setGamificationData] = useState(
     () => getGamificationData(currentUser?.username)
   );
+
+  const [day, setDay] = useState(getLocalDateString);
+  useEffect(() => {
+    const refresh = () => setDay(getLocalDateString());
+    const timer = setInterval(refresh, 30000);
+    window.addEventListener('focus', refresh);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('focus', refresh);
+    };
+  }, []);
+
+  const profile = advanceProfile(gamificationData.adventure, { type: 'read' }, day).profile;
+  const award = useCallback((event) => {
+    const username = currentUser?.username;
+    if (!username) return;
+    if (event.type === 'game' && event.total) logScore(username, event.id.split('-').pop(), 100 * event.correct / event.total);
+    const data = getGamificationData(username);
+    const change = advanceProfile(data.adventure, event, getLocalDateString());
+    let updatedData = { ...data, adventure: change.profile };
+    if (event.type==='freeze' && !data.streak.freeze && change.profile.coins>=25) {
+      change.profile.coins-=25;
+      updatedData.streak={...data.streak,freeze:true};
+      change.message='Đã trang bị bảo vệ chuỗi';
+    }
+    if (change.xp > 0 || event.type==='answer' || event.type==='game') {
+      updatedData = recordLearningAction('ADVENTURE', change, username).updatedData;
+    } else {
+      saveGamificationData(updatedData, username);
+    }
+    setGamificationData(updatedData);
+    if (change.message || change.xp > 0) {
+      setActiveReward({
+        title: change.message || 'Tiến độ học tập',
+        message: event.type === 'answer' ? 'Luyện tập mỗi ngày' : '',
+        xpGained: change.xp || undefined
+      });
+    }
+    return change;
+  }, [currentUser?.username]);
 
   const reloadGamification = useCallback((username) => {
     setGamificationData(getGamificationData(username));
@@ -148,6 +191,7 @@ export function useGamificationSession(currentUser) {
   );
 
   return {
+    profile, award, day,
     isGamificationOpen,
     setIsGamificationOpen,
     activeReward,

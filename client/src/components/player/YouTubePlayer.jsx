@@ -52,12 +52,24 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
   // Interval ticker for tracking time
   const timeTickerRef = useRef(null);
 
+  const excerptEnd = useRef(null);
+  useEffect(() => { excerptEnd.current = null; }, [videoId, activeSegment]);
+
   // Expose methods to parent components via ref
   useImperativeHandle(ref, () => ({
-    seekTo: (sec) => playerRef.current?.seekTo?.(sec, true),
+    playRange: ({start, end}) => {
+      excerptEnd.current = end;
+      playerRef.current?.seekTo?.(start, true);
+      playerRef.current?.playVideo?.();
+    },
+    seekTo: (sec) => {
+      excerptEnd.current = null;
+      playerRef.current?.seekTo?.(sec, true);
+    },
     play: () => playerRef.current?.playVideo?.(),
     pause: () => playerRef.current?.pauseVideo?.(),
     replaySegment: () => {
+      excerptEnd.current = null;
       if (activeSegment && playerRef.current) {
         playerRef.current.seekTo(activeSegment.start, true);
         playerRef.current.playVideo();
@@ -100,6 +112,7 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
         events: {
           onReady: (event) => {
             if (destroyed) return;
+            if (activeSegment?.start > 0) event.target.seekTo(activeSegment.start, true);
             setIsReady(true);
             setDuration(event.target.getDuration() || 0);
             event.target.setPlaybackRate(playbackSpeed);
@@ -152,7 +165,11 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
       if (onTimeUpdate) onTimeUpdate(curr);
 
       if (activeSegment && isPlaying) {
-        if (curr >= activeSegment.end) {
+        if (excerptEnd.current != null && curr >= excerptEnd.current) {
+          excerptEnd.current = null;
+          playerRef.current.pauseVideo();
+          setIsPlaying(false);
+        } else if (curr >= activeSegment.end) {
           if (isLooping) {
             playerRef.current.seekTo(activeSegment.start, true);
           } else if (autoPauseAtSegmentEnd) {

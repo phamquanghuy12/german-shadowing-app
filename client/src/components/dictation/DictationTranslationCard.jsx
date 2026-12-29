@@ -81,11 +81,11 @@ export default function DictationTranslationCard({
   return (
     <div className="w-full overflow-hidden border-t border-rule bg-paper-2 text-xs">
       {/* Header bar / Toggle Button */}
-      <div className="flex items-center justify-between gap-2 border-b border-rule px-3.5 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule px-3.5 py-2.5">
         <div className="flex items-center gap-2">
           <Sparkles className="h-3.5 w-3.5 text-muted" />
           <div className="flex items-center gap-1.5 font-display text-sm text-ink">
-            <span>Dịch nghĩa AI</span>
+            <span className="whitespace-nowrap">Dịch nghĩa AI</span>
             {translationData?.provider === 'gemini' && (
               <span className="rounded bg-paper-hi px-1.5 py-0.5 font-body text-[10px] text-muted">Gemini</span>
             )}

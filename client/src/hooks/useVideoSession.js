@@ -24,12 +24,19 @@ export function useVideoSession(initialSettings = {}) {
   const [resetTrigger, setResetTrigger] = useState(0);
 
   const playerRef = useRef(null);
+  const loadVersion = useRef(0);
+  const cancelLoad = useCallback(() => {
+    loadVersion.current += 1;
+    setIsLoading(false);
+    setErrorMessage(null);
+  }, []);
   const activeSegment = currentVideo?.sentences?.[activeSegmentIndex] || null;
 
   // Load episode directly from pre-indexed Nicos Weg curriculum
   const handleSelectEpisode = useCallback(
     (episode, resetProgress = false, onProgressSync) => {
       if (!episode) return;
+      cancelLoad();
       const lessonData = {
         videoId: episode.videoId,
         title: episode.fullTitle || episode.title,
@@ -69,10 +76,12 @@ export function useVideoSession(initialSettings = {}) {
         return;
       }
 
+      const version = ++loadVersion.current;
       setIsLoading(true);
       setErrorMessage(null);
       try {
         const data = await loadVideoApi(urlOrId, lang);
+        if (version !== loadVersion.current) return;
         setCurrentVideo(data);
         setCurrentLanguage(data.language || lang);
         setActiveSegmentIndex(0);
@@ -83,9 +92,10 @@ export function useVideoSession(initialSettings = {}) {
           onProgressSync(data, resetProgress);
         }
       } catch (err) {
+        if (version !== loadVersion.current) return;
         setErrorMessage(err.message || 'Không thể tải video hoặc phụ đề');
       } finally {
-        setIsLoading(false);
+        if (version === loadVersion.current) setIsLoading(false);
       }
     },
     [currentLanguage, handleSelectEpisode]
@@ -93,6 +103,7 @@ export function useVideoSession(initialSettings = {}) {
 
   // Load custom transcript lesson created manually
   const handleApplyCustomLesson = useCallback((lessonData, onProgressSync) => {
+    cancelLoad();
     setCurrentVideo(lessonData);
     setCurrentLanguage(lessonData.language || 'de');
     setActiveSegmentIndex(0);
@@ -224,6 +235,7 @@ export function useVideoSession(initialSettings = {}) {
   return {
     currentVideo,
     setCurrentVideo,
+    cancelLoad,
     activeSegmentIndex,
     setActiveSegmentIndex,
     studyMode,

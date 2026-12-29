@@ -2,12 +2,25 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/app-192.png" />
+    <meta name="theme-color" content="#101828" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23101828'/%3E%3Crect x='7' y='7' width='8' height='18' fill='%23e86f2d'/%3E%3Crect x='17' y='13' width='8' height='12' fill='%23f4f7f9'/%3E%3C/svg%3E" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="PolyGlot Studio: phòng luyện nghe chép chính tả và nói đuổi tiếng Đức, tiếng Anh qua video YouTube với giáo trình Nicos Weg và Easy German." />
     <title>PolyGlot Studio · Luyện nghe chép và nói đuổi tiếng Đức, tiếng Anh</title>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var media = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        var stored = null;
+        try { stored = localStorage.getItem('polyglot-theme'); } catch (e) {}
+        var system = media && media.matches ? 'dark' : 'light';
+        root.dataset.theme = stored === 'light' || stored === 'dark' ? stored : system;
+      })();
+    </script>
     <!-- YouTube IFrame API (deferred to prevent render blocking) -->
-    <script src="https://www.youtube.com/iframe_api" defer></script>
+    <script src="https://www.youtube.com/iframe_api" async></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">

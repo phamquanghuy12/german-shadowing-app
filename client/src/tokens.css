@@ -31,9 +31,9 @@
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
   --color-paper: oklch(97.8% 0.005 80); --color-paper-2: oklch(95.2% 0.007 80); --color-paper-3: oklch(91.8% 0.009 80); --color-paper-hi: oklch(99.5% 0.002 80);
-  --color-ink: oklch(22% 0.014 255); --color-ink-2: oklch(40% 0.012 250); --color-muted: oklch(52% 0.012 245);
+  --color-ink: oklch(22% 0.014 255); --color-ink-2: oklch(40% 0.012 250); --color-muted: oklch(50% 0.012 245);
   --color-rule: oklch(89.5% 0.008 80);
-  --color-accent: oklch(56% 0.165 36); --color-accent-ink: oklch(99.2% 0.003 80); --color-focus: oklch(50% 0.16 36);
+  --color-accent: oklch(54.5% 0.165 36); --color-accent-ink: oklch(99.2% 0.003 80); --color-focus: oklch(50% 0.16 36);
   --color-dot: color-mix(in oklab, var(--color-ink) 12%, transparent); --color-mark: color-mix(in oklab, var(--color-ink) 55%, transparent);
   --font-display: "Bricolage Grotesque", "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
@@ -42,4 +42,51 @@
   --shadow-card: 0 1px 2px oklch(24% 0.012 75 / 0.04), 0 4px 12px -4px oklch(24% 0.012 75 / 0.06);
   --shadow-sheet: 0 12px 32px -8px oklch(22% 0.015 75 / 0.14), 0 2px 8px -2px oklch(22% 0.015 75 / 0.06);
   --tracking-display: -0.02em; --display-weight: 600;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(15.5% 0.018 255);
+  --color-paper-2: oklch(18.5% 0.02 255);
+  --color-paper-3: oklch(22.5% 0.022 255);
+  --color-paper-hi: oklch(20% 0.018 255);
+  --color-ink: oklch(93% 0.008 250);
+  --color-ink-2: oklch(79% 0.012 250);
+  --color-muted: oklch(66% 0.015 250);
+  --color-rule: oklch(31% 0.02 255);
+  --color-accent: oklch(72% 0.12 48);
+  --color-accent-ink: oklch(18% 0.02 255);
+  --color-accent-soft: oklch(26% 0.045 48);
+  --color-focus: oklch(78% 0.13 48);
+  --color-error: oklch(74% 0.14 24);
+  --color-error-bg: oklch(25% 0.05 24);
+  --color-error-border: oklch(42% 0.09 24);
+  --color-success: oklch(76% 0.12 152);
+  --color-success-bg: oklch(24% 0.04 152);
+  --color-success-border: oklch(40% 0.07 152);
+  --color-warning: oklch(80% 0.12 82);
+  --color-warning-bg: oklch(25% 0.045 82);
+  --color-warning-border: oklch(42% 0.08 82);
+  --color-scrim: oklch(5% 0.01 255 / 0.62);
+  --color-gender-der: oklch(76% 0.11 248);
+  --color-gender-der-bg: oklch(25% 0.045 245);
+  --color-gender-der-border: oklch(42% 0.08 245);
+  --color-gender-die: oklch(76% 0.13 8);
+  --color-gender-die-bg: oklch(25% 0.05 10);
+  --color-gender-die-border: oklch(42% 0.09 10);
+  --color-gender-das: oklch(76% 0.11 156);
+  --color-gender-das-bg: oklch(24% 0.04 156);
+  --color-gender-das-border: oklch(41% 0.07 156);
+  --color-gender-plural: oklch(76% 0.11 300);
+  --color-gender-plural-bg: oklch(25% 0.045 300);
+  --color-gender-plural-border: oklch(42% 0.08 300);
+  --color-dot: color-mix(in oklab, var(--color-ink) 16%, transparent);
+  --color-mark: color-mix(in oklab, var(--color-ink) 60%, transparent);
+  --shadow-card: 0 1px 2px oklch(4% 0.01 255 / 0.45), 0 4px 12px -4px oklch(4% 0.01 255 / 0.5);
+  --shadow-sheet: 0 12px 32px -8px oklch(4% 0.01 255 / 0.65), 0 2px 8px -2px oklch(4% 0.01 255 / 0.45);
+}
+
+@keyframes theme-icon-swap {
+  from { opacity: 0; transform: rotate(-35deg) scale(0.6); }
+  to { opacity: 1; transform: rotate(0deg) scale(1); }
 }

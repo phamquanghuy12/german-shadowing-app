@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   getCurrentUser,
   setCurrentUser as persistCurrentUser,
@@ -73,6 +73,9 @@ export function useUserSession() {
         : (totalSentences > 0 && count >= totalSentences ? 1 : 0);
 
       const updatedItem = {
+        position: existing?.position ?? 0,
+        mode: existing?.mode,
+        ...(videoData.isCustom ? { customLesson: videoData } : {}),
         videoId: videoData.videoId,
         title: videoData.title || existing?.title,
         author: videoData.author || existing?.author,
@@ -186,14 +189,14 @@ export function useUserSession() {
     );
   }, []);
 
-  const handleSaveWord = useCallback(({ word, language, context, nounInfo }, onReward) => {
+  const handleSaveWord = useCallback(({ word, language, context, nounInfo, data }, onReward) => {
     const exists = savedWords.some((w) => w.word.toLowerCase() === word.toLowerCase());
     let nextWords = [];
     if (exists) {
       nextWords = savedWords.filter((w) => w.word.toLowerCase() !== word.toLowerCase());
     } else {
       nextWords = [
-        { word, language, context, nounInfo, savedAt: new Date().toISOString() },
+        { word, language, context, nounInfo, definition: data?.meanings?.[0]?.definitions?.[0]?.definition, savedAt: new Date().toISOString() },
         ...savedWords
       ];
       if (onReward) {
@@ -236,4 +239,27 @@ export function useUserSession() {
     handleSaveWord,
     handleRemoveWord
   };
+}
+
+export function useLessonProgress(studyHistory, currentVideo, completedSentenceIds) {
+  // Completed video IDs and practice counts calculation across study history & active video
+  return useMemo(() => {
+    const ids = new Set();
+    const counts = {};
+    (studyHistory || []).forEach((h) => {
+      const total = h.totalSentences || h.sentenceCount || 0;
+      const isDone = (typeof h.practiceCount === 'number' && h.practiceCount > 0) ||
+        (total > 0 && (h.completedCount || 0) >= total);
+      if (isDone) ids.add(h.videoId);
+      const count = typeof h.practiceCount === 'number' && h.practiceCount > 0 ? h.practiceCount : (isDone ? 1 : 0);
+      if (count > 0) counts[h.videoId] = count;
+    });
+    if (currentVideo?.videoId && currentVideo?.sentences?.length > 0) {
+      if (completedSentenceIds.size >= currentVideo.sentences.length) {
+        ids.add(currentVideo.videoId);
+        counts[currentVideo.videoId] = Math.max(counts[currentVideo.videoId] || 0, 1);
+      }
+    }
+    return { completedVideoIds: Array.from(ids), practiceCounts: counts };
+  }, [studyHistory, currentVideo?.videoId, currentVideo?.sentences?.length, completedSentenceIds.size]);
 }
