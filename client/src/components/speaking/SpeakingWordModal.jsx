@@ -1,5 +1,5 @@
 import React from 'react';
-import { Volume2, X, Sparkles, AlertTriangle, CheckCircle, Info } from 'lucide-react';
+import { Volume2, Volume1, X, Sparkles, AlertTriangle, CheckCircle, Info, Mic } from 'lucide-react';
 import { speakWord } from '../../utils/pronunciationGuide';
 
 export default function SpeakingWordModal({ wordEval, onClose }) {
@@ -17,19 +17,19 @@ export default function SpeakingWordModal({ wordEval, onClose }) {
         return {
           icon: CheckCircle,
           label: 'Phát âm chuẩn xác (100%)',
-          color: 'text-secondary bg-secondary/15 border-secondary/30'
+          color: 'text-success bg-success-bg'
         };
       case 'partial':
         return {
           icon: AlertTriangle,
           label: `Gần đúng (${score}%)`,
-          color: 'text-tertiary bg-tertiary/15 border-tertiary/30'
+          color: 'text-warning bg-warning-bg'
         };
       default:
         return {
           icon: Info,
           label: 'Cần luyện thêm (0%)',
-          color: 'text-error bg-error/15 border-error/30'
+          color: 'text-error bg-error-bg'
         };
     }
   };
@@ -38,38 +38,38 @@ export default function SpeakingWordModal({ wordEval, onClose }) {
   const BadgeIcon = badge.icon;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
-      <div 
-        className="w-full max-w-md bg-surface-container-high/95 backdrop-blur-xl border border-outline-variant/50 rounded-2xl p-5 shadow-2xl flex flex-col gap-4 text-on-surface"
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4">
+      <div
+        className="studio-sheet flex w-full max-w-md flex-col gap-4 p-5 text-ink"
         role="dialog"
         aria-modal="true"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-outline-variant/30 pb-3">
+        <div className="flex items-center justify-between border-b border-rule pb-3">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-secondary" />
-            <span className="text-xs font-bold uppercase tracking-wider text-outline">
+            <Sparkles className="h-4 w-4 text-muted" />
+            <span className="font-body text-xs font-medium text-muted">
               Chi tiết âm vị từng từ
             </span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-highest transition-colors cursor-pointer"
+            className="studio-btn-ghost focus-ring px-2"
             aria-label="Đóng cửa sổ"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Word Display & Audio */}
-        <div className="flex items-center justify-between p-3.5 rounded-xl bg-surface-container border border-outline-variant/30">
+        <div className="flex items-center justify-between gap-3 rounded bg-paper-2 p-3.5">
           <div>
-            <div className="text-2xl font-bold tracking-tight text-on-surface">
+            <div className="font-display text-2xl tracking-tight text-ink">
               {original}
             </div>
             {phoneticTip?.sound && (
-              <span className="text-xs font-mono text-secondary mt-0.5 block">
+              <span className="mt-0.5 block font-body text-xs text-muted">
                 IPA: {phoneticTip.sound}
               </span>
             )}
@@ -78,42 +78,42 @@ export default function SpeakingWordModal({ wordEval, onClose }) {
             <button
               type="button"
               onClick={() => handleSpeak(0.85)}
-              className="p-2.5 rounded-xl bg-primary text-on-primary hover:bg-primary/90 active:scale-95 transition-all flex items-center gap-1.5 text-xs font-bold cursor-pointer shadow-md"
+              className="studio-btn-primary focus-ring"
               title="Nghe từ này"
             >
-              <Volume2 className="w-4 h-4" />
+              <Volume2 className="h-4 w-4" />
               <span>Nghe</span>
             </button>
             <button
               type="button"
               onClick={() => handleSpeak(0.65)}
-              className="p-2 rounded-xl bg-surface-container-highest text-on-surface-variant hover:text-on-surface text-xs font-bold cursor-pointer transition-colors"
+              className="studio-btn focus-ring"
               title="Nghe tốc độ chậm"
             >
-              🐢
+              <Volume1 className="h-4 w-4 text-muted" />
             </button>
           </div>
         </div>
 
         {/* Status & Feedback */}
         <div className="flex flex-col gap-2">
-          <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-bold w-fit ${badge.color}`}>
-            <BadgeIcon className="w-3.5 h-3.5 shrink-0" />
+          <div className={`inline-flex w-fit items-center gap-2 rounded px-2.5 py-1 text-xs font-medium ${badge.color}`}>
+            <BadgeIcon className="h-3.5 w-3.5 shrink-0" />
             <span>{badge.label}</span>
           </div>
-          <p className="text-xs text-on-surface-variant leading-relaxed">
+          <p className="text-xs leading-relaxed text-ink-2">
             {feedback}
           </p>
         </div>
 
         {/* Mouth Posture & Phonetic Tip */}
         {phoneticTip && (
-          <div className="p-3.5 rounded-xl bg-secondary-container/15 border border-secondary/30 flex flex-col gap-2">
-            <div className="flex items-center gap-2 text-xs font-bold text-secondary">
-              <span>👄</span>
+          <div className="flex flex-col gap-2 rounded bg-accent-soft p-3.5">
+            <div className="flex items-center gap-2 text-xs font-medium text-ink">
+              <Mic className="h-3.5 w-3.5 shrink-0" />
               <span>Hướng dẫn khẩu hình & vị trí lưỡi ({phoneticTip.label})</span>
             </div>
-            <p className="text-xs text-on-surface leading-relaxed font-medium">
+            <p className="text-xs font-medium leading-relaxed text-ink-2">
               {phoneticTip.mouthTip}
             </p>
           </div>
@@ -123,7 +123,7 @@ export default function SpeakingWordModal({ wordEval, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          className="w-full py-2.5 rounded-xl bg-surface-container-highest hover:bg-surface-bright text-xs font-bold text-on-surface transition-colors cursor-pointer"
+          className="studio-btn w-full focus-ring"
         >
           Đã hiểu, quay lại
         </button>

@@ -15,42 +15,49 @@ export default function LessonLevelSelector({
             key={lvl.id}
             type="button"
             onClick={() => onSelectLevel && onSelectLevel(lvl.id)}
-            className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-3 relative overflow-hidden group shadow-xs ${
+            className={`group flex flex-col justify-between gap-3 rounded border p-4 text-left transition-colors focus-ring cursor-pointer ${
               isActive
-                ? 'bg-secondary-container/25 border-secondary ring-1 ring-secondary shadow-md'
-                : 'bg-surface-container-low hover:bg-surface-container border-outline-variant/30 hover:border-secondary/40'
+                ? 'border-ink bg-paper-hi'
+                : 'border-rule bg-paper-hi hover:border-ink'
             }`}
           >
-            <div className="space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="text-base font-bold font-headline text-on-surface group-hover:text-primary transition-colors">
+            <div className="space-y-1 w-full">
+              <div className="flex items-start justify-between gap-2">
+                <span className="font-display font-normal tracking-tight text-ink text-lg leading-tight">
                   {lvl.title}
                 </span>
-                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                  isActive
-                    ? 'bg-secondary text-on-secondary'
-                    : 'bg-surface-container-high text-secondary border border-secondary/20'
-                }`}>
+                <span
+                  className={`shrink-0 rounded px-2 py-0.5 text-[11px] font-medium ${
+                    isActive
+                      ? 'bg-accent-soft text-ink'
+                      : 'bg-paper-2 text-ink-2'
+                  }`}
+                >
                   {lvl.badge}
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 text-xs text-outline font-medium">
+              <div className="flex items-center gap-1.5 text-xs text-muted font-medium">
                 <span>{lvl.lang}</span>
-                <span>•</span>
+                <span>,</span>
                 <span>{lvl.subtitle}</span>
               </div>
-              <p className="text-[11px] text-on-surface-variant line-clamp-1 pt-0.5">
+              <p className="text-xs text-ink-2 line-clamp-1 pt-0.5">
                 {lvl.desc}
               </p>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] pt-2 border-t border-outline-variant/20">
-              <span className="text-outline font-medium">{lvl.episodesCount}</span>
-              <span className={`font-bold flex items-center gap-1 ${
-                isActive ? 'text-secondary' : 'text-outline group-hover:text-on-surface'
-              }`}>
+            <div className="flex w-full items-center justify-between border-t border-rule pt-2 text-xs">
+              <span className="text-muted font-medium tabular-nums">{lvl.episodesCount}</span>
+              <span
+                className={`flex items-center gap-1 font-medium transition-colors ${
+                  isActive ? 'text-ink' : 'text-muted group-hover:text-ink'
+                }`}
+              >
                 {isActive ? 'Đang chọn' : 'Xem bài'}
-                <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight
+                  className="w-3 h-3 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
               </span>
             </div>
           </button>

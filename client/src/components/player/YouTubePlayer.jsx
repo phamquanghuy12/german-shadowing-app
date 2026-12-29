@@ -202,9 +202,9 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
   };
 
   return (
-    <div className="flex flex-col rounded-2xl overflow-hidden bg-surface-container border border-outline-variant/30 shadow-xl transition-all">
+    <div className="flex flex-col rounded-card overflow-hidden bg-paper-hi border border-rule">
       {/* 16:9 Video Frame / Audio-Only Focus Card */}
-      <div className="relative w-full overflow-hidden bg-black transition-all">
+      <div className="relative w-full overflow-hidden bg-ink">
         {/* Real YouTube player container - ALWAYS kept in DOM for audio playback & API control */}
         <div className={isHideVideo ? 'absolute -top-[9999px] -left-[9999px] w-1 h-1 opacity-0 pointer-events-none' : 'relative w-full pb-[56.25%]'}>
           <div ref={containerRef} className="absolute inset-0 w-full h-full" />
@@ -212,29 +212,26 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
 
         {/* Audio-only Focus Card */}
         {isHideVideo && (
-          <div className="relative w-full py-10 px-6 sm:py-12 bg-gradient-to-br from-[#0b101e] via-[#0f172a] to-[#090d16] border-b border-outline-variant/30 flex flex-col items-center justify-center text-center gap-3 overflow-hidden animate-fade-in">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-secondary/10 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="relative z-10">
-              <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-secondary/25 to-primary/20 flex items-center justify-center border border-secondary/30 shadow-lg ${isPlaying ? 'scale-105 shadow-secondary/25' : ''} transition-all`}>
-                <Headphones className={`w-7 h-7 sm:w-8 sm:h-8 text-secondary ${isPlaying ? 'animate-pulse' : ''}`} />
-              </div>
-              {isPlaying && (
-                <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-secondary"></span>
-                </span>
-              )}
+          <div className="relative w-full py-10 px-6 sm:py-12 studio-proof border-b border-rule flex flex-col items-center justify-center text-center gap-3 overflow-hidden">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-paper-hi flex items-center justify-center">
+              <Headphones className={`w-7 h-7 sm:w-8 sm:h-8 text-ink ${isPlaying ? 'motion-safe:animate-pulse' : ''}`} />
             </div>
-
-            <div className="space-y-1 max-w-md z-10">
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-secondary/15 text-secondary border border-secondary/20">
-                🎧 Chế độ Nghe thuần âm thanh (Audio-Only)
+            {isPlaying && (
+              <span className="inline-flex items-center gap-2 text-[11px] text-muted">
+                <span className="w-1.5 h-1.5 rounded-full bg-success motion-safe:animate-pulse" />
+                <span>Đang phát</span>
               </span>
-              <h3 className="text-sm sm:text-base font-headline font-bold text-on-surface">
+            )}
+
+            <div className="space-y-1 max-w-md">
+              <span className="px-2 py-0.5 text-[11px] font-medium bg-paper-hi text-ink-2 inline-flex items-center gap-1">
+                <Headphones className="w-3 h-3" />
+                Chế độ nghe thuần âm thanh (Audio-Only)
+              </span>
+              <h3 className="font-display font-normal tracking-tight text-sm sm:text-base text-ink">
                 Đã ẩn video để tập trung nghe chép
               </h3>
-              <p className="text-xs text-outline leading-relaxed max-w-sm mx-auto">
+              <p className="text-xs text-ink-2 leading-relaxed max-w-sm mx-auto">
                 Tránh nhìn phụ đề in sẵn trên video. Hãy chỉ dùng đôi tai để cảm nhận và ghi chép!
               </p>
             </div>
@@ -242,10 +239,10 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
             <button
               type="button"
               onClick={handleToggleHideVideo}
-              className="mt-1 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline-variant/40 text-xs font-semibold transition-all cursor-pointer shadow-xs hover:scale-105 z-10"
+              className="studio-btn focus-ring mt-1"
               title="Bấm để hiển thị lại khung hình video"
             >
-              <Eye className="w-3.5 h-3.5 text-secondary" />
+              <Eye className="w-3.5 h-3.5" />
               <span>Hiện lại video</span>
             </button>
           </div>
@@ -253,20 +250,19 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
       </div>
 
       {/* Clean Control Bar */}
-      <div className="p-3 sm:p-4 bg-surface-container-high/90 border-t border-outline-variant/30 flex flex-wrap items-center justify-between gap-2.5">
-        
+      <div className="p-3 sm:p-4 bg-paper-2 border-t border-rule flex flex-wrap items-center justify-between gap-2.5">
         {/* Left: Playback controls */}
         <div className="flex items-center gap-2 flex-wrap">
           {/* Play/Pause Button */}
           <button
             type="button"
             onClick={handleTogglePlay}
-            className="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container hover:brightness-110 active:scale-95 transition-all flex items-center gap-1.5 text-xs font-bold shadow-xs cursor-pointer"
+            className="studio-btn focus-ring text-xs"
             title="Phát / Dừng (Space)"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
             <span>{isPlaying ? 'Tạm dừng' : 'Phát'}</span>
-            <kbd className="hidden sm:inline px-1 py-0.2 rounded bg-black/20 text-[10px] font-mono">Space</kbd>
+            <kbd className="hidden sm:inline px-1 py-0.5 bg-paper-3 text-[10px] text-muted">Space</kbd>
           </button>
 
           {/* Replay Segment Button */}
@@ -274,7 +270,7 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
             <button
               type="button"
               onClick={handleReplaySegment}
-              className="px-3 py-1.5 rounded-full bg-surface-container text-secondary hover:text-on-surface hover:bg-surface-bright active:scale-95 transition-all flex items-center gap-1.5 text-xs font-semibold cursor-pointer border border-outline-variant/30"
+              className="studio-btn-ghost focus-ring text-xs"
               title="Nghe lại câu hiện tại"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -286,15 +282,13 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
           <button
             type="button"
             onClick={() => onChangeSpeed(playbackSpeed === 0.75 ? 1 : 0.75)}
-            className={`px-2.5 py-1.5 rounded-full transition-all flex items-center gap-1 text-xs font-semibold cursor-pointer border ${
-              playbackSpeed === 0.75
-                ? 'bg-secondary-container text-on-secondary-container border-secondary/50 shadow-xs'
-                : 'bg-surface-container text-on-surface-variant hover:text-on-surface border-outline-variant/30'
+            className={`studio-btn focus-ring text-xs ${
+              playbackSpeed === 0.75 ? 'border-accent bg-accent-soft text-ink' : ''
             }`}
             title="Đổi tốc độ phát: 0.75x / 1.0x"
           >
             <Gauge className="w-3.5 h-3.5" />
-            <span>{playbackSpeed}x</span>
+            <span className="tabular-nums">{playbackSpeed}x</span>
           </button>
 
           {/* Loop Segment Button */}
@@ -306,10 +300,8 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
                 window.dispatchEvent(evt);
               }
             }}
-            className={`px-2.5 py-1.5 rounded-full transition-all flex items-center gap-1 text-xs font-semibold cursor-pointer border ${
-              isLooping
-                ? 'bg-primary-container text-on-primary-container border-primary/50 shadow-xs'
-                : 'bg-surface-container text-outline hover:text-on-surface border-outline-variant/30'
+            className={`studio-btn focus-ring text-xs ${
+              isLooping ? 'border-accent bg-accent-soft text-ink' : ''
             }`}
             title="Lặp câu liên tục (Phím L)"
           >
@@ -321,14 +313,12 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
           <button
             type="button"
             onClick={handleToggleHideVideo}
-            className={`px-2.5 py-1.5 rounded-full transition-all flex items-center gap-1 text-xs font-semibold cursor-pointer border ${
-              isHideVideo
-                ? 'bg-secondary-container text-on-secondary-container border-secondary/50 shadow-xs'
-                : 'bg-surface-container text-outline hover:text-on-surface border-outline-variant/30'
+            className={`studio-btn focus-ring text-xs ${
+              isHideVideo ? 'border-accent bg-accent-soft text-ink' : ''
             }`}
             title={isHideVideo ? 'Hiện lại video' : 'Ẩn video để chỉ tập trung nghe chép (Audio-only)'}
           >
-            {isHideVideo ? <Eye className="w-3.5 h-3.5 text-secondary" /> : <EyeOff className="w-3.5 h-3.5" />}
+            {isHideVideo ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
             <span>{isHideVideo ? 'Hiện video' : 'Ẩn video'}</span>
           </button>
         </div>
@@ -336,8 +326,8 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
         {/* Right: Navigation & Mute & Segment Time */}
         <div className="flex items-center gap-2">
           {activeSegment && (
-            <span className="text-[11px] font-mono text-outline px-2 py-0.5 rounded-md bg-surface-container border border-outline-variant/20 hidden sm:inline">
-              {formatTime(activeSegment.start)} - {formatTime(activeSegment.end)}
+            <span className="text-[11px] text-muted px-2 py-0.5 bg-paper-hi hidden sm:inline tabular-nums">
+              {formatTime(activeSegment.start)} / {formatTime(activeSegment.end)}
             </span>
           )}
 
@@ -345,7 +335,7 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
             <button
               type="button"
               onClick={onPrevSegment}
-              className="w-8 h-8 rounded-full bg-surface-container text-outline hover:text-on-surface hover:bg-surface-bright flex items-center justify-center transition-all cursor-pointer border border-outline-variant/30"
+              className="studio-btn focus-ring w-9 h-9 p-0"
               title="Câu trước (J)"
             >
               <SkipBack className="w-3.5 h-3.5" />
@@ -356,7 +346,7 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
             <button
               type="button"
               onClick={onNextSegment}
-              className="w-8 h-8 rounded-full bg-surface-container text-outline hover:text-on-surface hover:bg-surface-bright flex items-center justify-center transition-all cursor-pointer border border-outline-variant/30"
+              className="studio-btn focus-ring w-9 h-9 p-0"
               title="Câu tiếp theo (K)"
             >
               <SkipForward className="w-3.5 h-3.5" />
@@ -366,13 +356,12 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
           <button
             type="button"
             onClick={handleToggleMute}
-            className="w-8 h-8 rounded-full bg-surface-container text-outline hover:text-on-surface hover:bg-surface-bright flex items-center justify-center transition-all cursor-pointer border border-outline-variant/30"
+            className="studio-btn focus-ring w-9 h-9 p-0"
             title={isMuted ? 'Bật âm thanh' : 'Tắt tiếng'}
           >
             {isMuted ? <VolumeX className="w-3.5 h-3.5 text-error" /> : <Volume2 className="w-3.5 h-3.5" />}
           </button>
         </div>
-
       </div>
     </div>
   );

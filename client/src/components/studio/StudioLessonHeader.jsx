@@ -44,26 +44,26 @@ export default function StudioLessonHeader({
       )}
 
       {/* Video Lesson Bar */}
-      <div className="mb-4 w-full rounded-2xl bg-surface-container/70 backdrop-blur-xl border border-outline-variant/30 px-4 py-3 sm:px-5 sm:py-3.5 shadow-lg flex flex-col gap-2.5">
+      <div className="mb-4 w-full bg-paper-hi border border-rule px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col gap-2.5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 mb-0.5">
-              <span className="text-[11px] px-2 py-0.2 rounded-md font-bold bg-secondary-container/20 text-secondary border border-secondary/30">
-                {currentLanguage === 'de' ? '🇩🇪 Deutsch' : '🇬🇧 English'}
+              <span className="text-[11px] px-2 py-0.5 rounded-card border border-rule bg-paper-2 text-ink-2 inline-flex items-center gap-1">
+                <span className="font-medium">{currentLanguage === 'de' ? 'DE' : 'EN'}</span>
+                <span>{currentLanguage === 'de' ? 'Deutsch' : 'English'}</span>
               </span>
-              <span className="text-xs text-outline font-medium truncate">
+              <span className="text-xs text-muted font-medium truncate">
                 {currentVideo.author}
               </span>
             </div>
-            <h1 className="text-sm sm:text-base font-headline font-semibold text-on-surface truncate" title={currentVideo.title}>
+            <h1 className="font-display font-normal tracking-tight text-sm sm:text-base text-ink truncate" title={currentVideo.title}>
               {currentVideo.title}
             </h1>
-            <div className="flex items-center gap-2 text-xs text-outline mt-1 font-medium">
-              <span>Câu <strong className="text-on-surface">{activeSegmentIndex + 1}</strong> / {totalSentences}</span>
-              <span className="text-outline-variant">•</span>
-              <span>Đã học: <strong className="text-secondary font-semibold">{effectiveCompletedCount}</strong></span>
+            <div className="flex items-center flex-wrap gap-3 text-xs text-muted mt-1 font-medium">
+              <span>Câu <strong className="text-ink tabular-nums">{activeSegmentIndex + 1}</strong> / {totalSentences}</span>
+              <span>Đã học: <strong className="text-success tabular-nums">{effectiveCompletedCount}</strong></span>
               {totalSentences > 0 && (
-                <span className="text-[11px] font-mono text-outline">
+                <span className="text-[11px] text-muted tabular-nums">
                   ({progressPercent}%)
                 </span>
               )}
@@ -77,10 +77,8 @@ export default function StudioLessonHeader({
               <button
                 type="button"
                 onClick={onToggleFocusMode}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer shadow-xs ${
-                  isFocusMode
-                    ? 'bg-secondary/20 text-secondary border-secondary/50 ring-1 ring-secondary/30'
-                    : 'bg-surface-container text-outline hover:text-on-surface border-outline-variant/30 hover:bg-surface-bright'
+                className={`studio-btn focus-ring text-xs ${
+                  isFocusMode ? 'border-accent bg-accent-soft text-ink' : ''
                 }`}
                 title={isFocusMode ? "Thoát chế độ tập trung" : "Bật chế độ tập trung (thu gọn video, ưu tiên khung học)"}
               >
@@ -92,7 +90,7 @@ export default function StudioLessonHeader({
             <button
               type="button"
               onClick={onResetLesson}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-surface-container hover:bg-error-container/20 text-outline hover:text-error border border-outline-variant/30 hover:border-error/40 rounded-full text-xs font-medium transition-all cursor-pointer shadow-xs"
+              className="studio-btn-ghost focus-ring text-xs hover:text-error"
               title="Làm lại bài học này từ đầu"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -100,14 +98,14 @@ export default function StudioLessonHeader({
             </button>
 
             {/* Segmented Mode Switcher */}
-            <div className="flex items-center p-0.5 bg-surface-container-low border border-outline-variant/40 rounded-full shadow-inner">
+            <div className="flex items-center p-0.5 bg-paper-2 rounded-card">
               <button
                 type="button"
                 onClick={() => onChangeMode('dictation')}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                className={`focus-ring flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   studyMode === 'dictation'
-                    ? 'bg-primary-container text-on-primary-container shadow-xs'
-                    : 'text-on-surface-variant hover:text-on-surface'
+                    ? 'bg-paper-hi text-ink'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 <PenTool className="w-3.5 h-3.5" />
@@ -117,10 +115,10 @@ export default function StudioLessonHeader({
               <button
                 type="button"
                 onClick={() => onChangeMode('shadowing')}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                className={`focus-ring flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   studyMode === 'shadowing'
-                    ? 'bg-secondary-container text-on-secondary-container shadow-xs'
-                    : 'text-on-surface-variant hover:text-on-surface'
+                    ? 'bg-paper-hi text-ink'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 <Mic className="w-3.5 h-3.5" />
@@ -133,7 +131,7 @@ export default function StudioLessonHeader({
         {/* Visual Segmented Progress Tracker (Click to scrub to segment) */}
         {totalSentences > 0 && (
           <div
-            className="w-full flex items-center gap-1 pt-2 border-t border-outline-variant/20 overflow-x-auto"
+            className="w-full flex items-center gap-1 pt-2 border-t border-rule overflow-x-auto"
             title="Thanh tiến độ câu học (Click mẩu vạch để chuyển nhanh đến câu tương ứng)"
           >
             {currentVideo.sentences?.map((s, idx) => {
@@ -147,12 +145,12 @@ export default function StudioLessonHeader({
                   key={s.id || idx}
                   type="button"
                   onClick={() => onSelectSegmentIndex && onSelectSegmentIndex(idx)}
-                  className={`h-2 flex-1 min-w-[5px] max-w-[28px] rounded-full transition-all cursor-pointer ${
+                  className={`h-2 flex-1 min-w-[5px] max-w-[28px] rounded-card transition-colors cursor-pointer focus-ring ${
                     isActive
-                      ? 'bg-secondary ring-2 ring-secondary/60 scale-y-125'
+                      ? 'bg-accent'
                       : isCompleted
-                      ? 'bg-emerald-400 hover:bg-emerald-300'
-                      : 'bg-surface-container-highest hover:bg-outline'
+                      ? 'bg-success'
+                      : 'bg-paper-3 hover:bg-ink-2'
                   }`}
                   aria-label={`Câu ${idx + 1}`}
                   title={`Câu ${idx + 1}: ${s.text || ''}`}

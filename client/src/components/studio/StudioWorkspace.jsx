@@ -1,4 +1,5 @@
 import React from 'react';
+import { Target } from 'lucide-react';
 import StudioLessonHeader from './StudioLessonHeader';
 import StudioStarterView from './StudioStarterView';
 import YouTubePlayer from '../player/YouTubePlayer';
@@ -66,7 +67,7 @@ export default function StudioWorkspace({
         onToggleFocusMode={onToggleFocusMode}
       />
 
-      <div className={`grid grid-cols-1 ${isFocusMode ? 'max-w-4xl mx-auto' : 'lg:grid-cols-12'} gap-6 transition-all duration-300`}>
+      <div className={`grid grid-cols-1 ${isFocusMode ? 'max-w-4xl mx-auto' : 'lg:grid-cols-12'} gap-6`}>
         <div className={`${isFocusMode ? 'w-full' : 'lg:col-span-7'} space-y-4`}>
           {currentVideo ? (
             <>
@@ -136,9 +137,10 @@ export default function StudioWorkspace({
             <button
               type="button"
               onClick={onToggleFocusMode}
-              className="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-bright text-xs text-outline hover:text-on-surface border border-outline-variant/30 transition-all cursor-pointer inline-flex items-center gap-1.5 focus-ring"
+              className="studio-btn focus-ring"
             >
-              <span>🎯 Đang bật Chế độ Tập trung (Focus Mode). Nhấn để mở lại danh sách phụ đề</span>
+              <Target className="w-3.5 h-3.5 text-muted" />
+              <span>Đang bật Chế độ Tập trung (Focus Mode). Nhấn để mở lại danh sách phụ đề</span>
             </button>
           </div>
         ) : (

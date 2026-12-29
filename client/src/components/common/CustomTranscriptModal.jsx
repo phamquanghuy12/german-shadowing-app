@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, FileText, Check, AlertCircle, Sparkles, Youtube } from 'lucide-react';
+import { X, FileText, AlertCircle, Sparkles, Youtube } from 'lucide-react';
 
 function extractVideoId(urlOrId) {
   if (!urlOrId) return null;
@@ -154,22 +154,19 @@ export default function CustomTranscriptModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-surface-container-lowest/80 backdrop-blur-2xl animate-fade-in font-sans overflow-y-auto">
-      <div 
-        className="w-full max-w-xl rounded-3xl bg-surface-container-low/95 border border-outline-variant/40 shadow-2xl overflow-hidden flex flex-col my-auto transition-all"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <div onClick={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-scrim font-body overflow-y-auto">
+      <div className="w-full max-w-xl studio-sheet overflow-hidden flex flex-col my-auto" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
         {/* Header */}
-        <div className="p-5 sm:p-6 border-b border-outline-variant/30 flex items-center justify-between">
+        <div className="p-5 sm:p-6 border-b border-rule flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-secondary-container to-primary flex items-center justify-center text-on-primary shadow-md">
+            <div className="w-10 h-10 rounded-card bg-paper-2 border border-rule flex items-center justify-center text-ink-2">
               <FileText className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-headline font-bold text-base sm:text-lg text-on-surface">
+              <h2 className="font-display font-normal tracking-tight text-base sm:text-lg text-ink">
                 Nhập phụ đề thủ công
               </h2>
-              <p className="text-xs text-outline mt-0.5">
+              <p className="text-xs text-muted mt-0.5">
                 Dán link YouTube + bản chép lời để học ngay mọi video 100% không lo bị chặn
               </p>
             </div>
@@ -178,7 +175,8 @@ export default function CustomTranscriptModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-surface-container-high hover:bg-surface-bright text-outline hover:text-on-surface flex items-center justify-center transition-all cursor-pointer border border-outline-variant/30"
+            className="focus-ring w-8 h-8 rounded-card border border-rule bg-paper-hi hover:bg-paper-2 text-muted hover:text-ink flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            title="Đóng"
           >
             <X className="w-4 h-4" />
           </button>
@@ -187,49 +185,49 @@ export default function CustomTranscriptModal({
         {/* Form Body */}
         <form onSubmit={handleProcess} className="p-5 sm:p-6 space-y-4">
           {error && (
-            <div className="p-3 rounded-xl bg-error-container/30 border border-error/50 flex items-center gap-2 text-error text-xs">
+            <div className="p-3 rounded-card bg-error-bg border border-error-border flex items-center gap-2 text-error text-xs">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-on-surface mb-1.5">
+            <label className="block text-xs font-medium text-ink mb-1.5">
               1. Link video YouTube:
             </label>
-            <div className="flex items-center bg-surface-container-lowest rounded-xl px-3 py-2 border border-outline-variant/40 focus-within:border-secondary transition-all">
-              <Youtube className="w-4 h-4 text-error mr-2 shrink-0" />
+            <div className="flex items-center gap-2">
+              <Youtube className="w-4 h-4 text-error shrink-0" />
               <input
                 type="text"
                 required
                 value={videoUrl}
                 onChange={(e) => setVideoUrl(e.target.value)}
                 placeholder="VD: https://www.youtube.com/watch?v=dC6ZGLzdaTs"
-                className="w-full bg-transparent text-xs text-on-surface placeholder:text-outline focus:outline-none"
+                className="studio-input w-full text-xs"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-on-surface mb-1.5">
+            <label className="block text-xs font-medium text-ink mb-1.5">
               2. Tiêu đề bài học (tùy chọn):
             </label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="VD: Nicos Weg Folge 1..."
-              className="w-full bg-surface-container-lowest rounded-xl px-3 py-2 border border-outline-variant/40 focus-within:border-secondary transition-all text-xs text-on-surface placeholder:text-outline focus:outline-none"
+              placeholder="VD: Nicos Weg Folge 1…"
+              className="studio-input w-full text-xs"
             />
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-semibold text-on-surface">
+            <div className="flex items-center justify-between gap-3 mb-1.5">
+              <label className="text-xs font-medium text-ink">
                 3. Dán bản chép lời (Transcript hoặc file SRT):
               </label>
-              <span className="text-[11px] text-secondary font-medium">
-                Mở YouTube ➔ "Hiện bản chép lời" ➔ Copy & Dán vào đây
+              <span className="text-[11px] text-muted font-medium text-right">
+                Mở YouTube → Hiện bản chép lời → Sao chép và dán vào đây
               </span>
             </div>
             <textarea
@@ -238,7 +236,7 @@ export default function CustomTranscriptModal({
               value={transcriptText}
               onChange={(e) => setTranscriptText(e.target.value)}
               placeholder="Ví dụ dạng copy từ YouTube:&#10;0:10&#10;Guten Morgen, Herr Müller&#10;0:13&#10;Wie geht es Ihnen?&#10;&#10;Hoặc dạng 1 dòng:&#10;0:10 Guten Morgen, Herr Müller&#10;0:13 Wie geht es Ihnen?"
-              className="w-full bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 focus-within:border-secondary transition-all text-xs text-on-surface placeholder:text-outline focus:outline-none font-mono"
+              className="studio-input w-full p-3 text-xs leading-relaxed resize-y"
             />
           </div>
 
@@ -246,13 +244,13 @@ export default function CustomTranscriptModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-semibold text-outline hover:text-on-surface transition-all cursor-pointer"
+              className="studio-btn-ghost focus-ring"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-on-primary text-xs font-bold shadow-md shadow-primary-container/20 hover:opacity-95 transition-all cursor-pointer flex items-center gap-1.5"
+              className="studio-btn-primary focus-ring"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Tạo bài học ngay</span>

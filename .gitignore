@@ -12,6 +12,9 @@ dist/
 tmp/
 .DS_Store
 
+# Tooling
+.hallmark/
+
 # Environment variables
 .env
 .env.local

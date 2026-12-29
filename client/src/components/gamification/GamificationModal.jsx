@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Flame, Target, Trophy, Award, Calendar, CheckCircle2, Zap, Sparkles, ChevronRight, ShieldCheck } from 'lucide-react';
+import { X, Flame, Target, Trophy, Award, CheckCircle2, Sparkles, ShieldCheck } from 'lucide-react';
 import { calculateLevel, ALL_BADGES, updateDailyGoalTarget } from '../../utils/gamification';
 
 export default function GamificationModal({
@@ -20,7 +20,7 @@ export default function GamificationModal({
   const today = new Date();
   const currentDayIndex = (today.getDay() + 6) % 7; // 0: Mon, 6: Sun
   const weekDayNames = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
-  
+
   const weekDays = weekDayNames.map((name, idx) => {
     const isToday = idx === currentDayIndex;
     const isPast = idx < currentDayIndex;
@@ -45,27 +45,28 @@ export default function GamificationModal({
 
   const goalProgressPct = Math.min(100, Math.round((dailyGoal.completedToday / dailyGoal.targetSentences) * 100));
 
+  const tabClass = (tab) => `focus-ring flex-1 py-2 px-3 rounded-card text-xs font-medium flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer ${
+    activeTab === tab ? 'bg-paper-hi text-ink' : 'text-muted hover:text-ink'
+  }`;
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-surface-container-lowest/80 backdrop-blur-2xl animate-fade-in font-sans overflow-y-auto">
-      <div className="relative w-full max-w-3xl rounded-3xl bg-surface-container-low/95 border border-outline-variant/40 shadow-2xl overflow-hidden flex flex-col my-auto transition-all">
-        
-        {/* Ambient Glow Behind Modal Header */}
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-gradient-to-b from-tertiary-container/30 via-secondary-container/15 to-transparent blur-3xl pointer-events-none" />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-scrim overflow-y-auto">
+      <div className="studio-sheet relative w-full max-w-3xl overflow-hidden flex flex-col my-auto">
 
         {/* Modal Top Bar */}
-        <div className="relative z-10 px-6 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-outline-variant/30">
+        <div className="px-6 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-rule">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-surface-container-high flex items-center justify-center text-tertiary shadow-inner border border-outline-variant/30">
-              <Trophy className="w-5 h-5 text-tertiary" />
+            <div className="w-10 h-10 rounded-card bg-paper-2 flex items-center justify-center shrink-0">
+              <Trophy className="w-5 h-5 text-ink-2" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-headline font-bold uppercase tracking-wider text-outline">Gamification Center</span>
-                <span className="px-2 py-0.2 rounded-full bg-tertiary/10 text-tertiary text-[11px] font-bold border border-tertiary/20">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-[11px] font-medium text-muted">Trung tâm thành tích</span>
+                <span className="px-2 py-0.5 rounded-card bg-paper-2 text-ink-2 text-[11px] font-medium tabular-nums">
                   Level {levelInfo.level} ({levelInfo.title})
                 </span>
               </div>
-              <h2 className="font-headline font-bold text-base sm:text-lg text-on-surface tracking-tight">
+              <h2 className="font-display font-normal tracking-tight text-ink text-base sm:text-lg">
                 Trung tâm Thói quen & Thành tích
               </h2>
             </div>
@@ -74,136 +75,113 @@ export default function GamificationModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-surface-container-high hover:bg-surface-bright text-outline hover:text-on-surface flex items-center justify-center transition-all cursor-pointer border border-outline-variant/30"
+            className="focus-ring w-9 h-9 rounded-card bg-paper-2 hover:bg-paper-3 text-muted hover:text-ink flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            title="Đóng"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Hero Highlight Strip: Streak, XP & Goals (Google Stitch Spec) */}
-        <div className="relative z-10 px-6 sm:px-8 py-4 mx-6 sm:mx-8 mt-5 rounded-2xl bg-surface-container/90 border border-outline-variant/30 shadow-md flex flex-wrap items-center justify-between gap-4">
+        {/* Hero Highlight Strip: Streak, XP & Goals */}
+        <div className="px-6 sm:px-8 py-4 mx-6 sm:mx-8 mt-5 rounded-card bg-paper-2 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="relative flex items-center justify-center w-12 h-12 rounded-2xl bg-tertiary-container/20 border border-tertiary-container/40 shadow-[0_0_24px_rgba(236,106,6,0.35)]">
-              <Flame className="w-6 h-6 text-tertiary fill-tertiary animate-pulse" />
+            <div className="flex items-center justify-center w-12 h-12 bg-paper-hi shrink-0">
+              <Flame className="w-6 h-6 text-accent" />
             </div>
             <div className="flex flex-col">
-              <div className="flex items-center gap-2">
-                <span className="font-headline font-bold text-base sm:text-lg text-tertiary">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="font-display font-normal text-base sm:text-lg text-ink tabular-nums">
                   {streak.currentStreak} Ngày liên tiếp
                 </span>
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-highest text-secondary text-[11px] font-bold border border-outline-variant/30">
-                  <ShieldCheck className="w-3 h-3 mr-1 text-secondary" /> Chuỗi đang cháy
+                <span className="inline-flex items-center px-2 py-0.5 bg-paper-hi text-ink-2 text-[11px] font-medium">
+                  <ShieldCheck className="w-3 h-3 mr-1 text-ink-2" /> Chuỗi đang cháy
                 </span>
               </div>
-              <span className="text-xs text-on-surface-variant">
+              <span className="text-xs text-ink-2">
                 Học ít nhất 5 câu mỗi ngày để duy trì ngọn lửa phản xạ!
               </span>
             </div>
           </div>
 
           <div className="flex items-center gap-3 ml-auto">
-            <div className="px-4 py-2 rounded-xl bg-surface-container-low/90 border border-outline-variant/30 flex flex-col items-end">
-              <span className="text-[10px] text-outline uppercase font-bold tracking-wider">Tổng điểm tích lũy</span>
-              <div className="flex items-center gap-1 text-primary">
-                <Sparkles className="w-3.5 h-3.5 text-primary" />
-                <span className="font-headline font-bold text-sm sm:text-base">{xp.totalXp} XP</span>
+            <div className="pl-4 border-l border-rule flex flex-col items-end">
+              <span className="text-[10px] text-muted font-medium">Tổng điểm tích lũy</span>
+              <div className="flex items-center gap-1 text-ink">
+                <Sparkles className="w-3.5 h-3.5 text-accent" />
+                <span className="font-medium text-sm sm:text-base tabular-nums">{xp.totalXp} XP</span>
               </div>
             </div>
 
-            <div className="px-4 py-2 rounded-xl bg-surface-container-low/90 border border-outline-variant/30 flex flex-col items-end">
-              <span className="text-[10px] text-outline uppercase font-bold tracking-wider">Mục tiêu hôm nay</span>
-              <div className="flex items-center gap-1 text-secondary">
-                <Target className="w-3.5 h-3.5" />
-                <span className="font-headline font-bold text-sm sm:text-base">{goalProgressPct}%</span>
+            <div className="pl-4 border-l border-rule flex flex-col items-end">
+              <span className="text-[10px] text-muted font-medium">Mục tiêu hôm nay</span>
+              <div className="flex items-center gap-1 text-ink">
+                <Target className="w-3.5 h-3.5 text-ink-2" />
+                <span className="font-medium text-sm sm:text-base tabular-nums">{goalProgressPct}%</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Navigation Tabs (Google Stitch Segmented Bar) */}
-        <div className="relative z-10 px-6 sm:px-8 mt-6">
-          <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-surface-container-lowest/80 border border-outline-variant/30 shadow-inner">
-            <button
-              type="button"
-              onClick={() => setActiveTab('streak')}
-              className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                activeTab === 'streak'
-                  ? 'bg-primary-container text-on-primary-container shadow-md'
-                  : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
-              }`}
-            >
+        {/* Navigation Tabs */}
+        <div className="px-6 sm:px-8 mt-6">
+          <div className="flex items-center gap-1 p-1 rounded-card bg-paper-2">
+            <button type="button" onClick={() => setActiveTab('streak')} className={tabClass('streak')}>
               <Flame className="w-3.5 h-3.5" />
-              <span>1. Chuỗi học tập (Streak)</span>
+              <span>1. Chuỗi học tập</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setActiveTab('goals')}
-              className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                activeTab === 'goals'
-                  ? 'bg-primary-container text-on-primary-container shadow-md'
-                  : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
-              }`}
-            >
+            <button type="button" onClick={() => setActiveTab('goals')} className={tabClass('goals')}>
               <Target className="w-3.5 h-3.5" />
-              <span>2. Mục tiêu câu / ngày</span>
+              <span>2. Mục tiêu mỗi ngày</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setActiveTab('badges')}
-              className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                activeTab === 'badges'
-                  ? 'bg-primary-container text-on-primary-container shadow-md'
-                  : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
-              }`}
-            >
+            <button type="button" onClick={() => setActiveTab('badges')} className={tabClass('badges')}>
               <Award className="w-3.5 h-3.5" />
-              <span>3. Bộ sưu tập Huy hiệu</span>
+              <span>3. Bộ sưu tập huy hiệu</span>
             </button>
           </div>
         </div>
 
         {/* Content Body */}
-        <div className="relative z-10 px-6 sm:px-8 py-6 overflow-y-auto max-h-[50vh]">
-          
+        <div className="px-6 sm:px-8 py-6 overflow-y-auto max-h-[50vh]">
+
           {/* TAB 1: STREAK CALENDAR */}
           {activeTab === 'streak' && (
             <div className="flex flex-col gap-5">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3 flex-wrap">
                 <div>
-                  <h3 className="font-headline font-bold text-sm text-on-surface">Lịch hoạt động tuần này</h3>
-                  <p className="text-xs text-outline">Mỗi ngày hoàn thành ít nhất 5 câu để đánh dấu tích xanh</p>
+                  <h3 className="font-display font-normal text-base text-ink">Lịch hoạt động tuần này</h3>
+                  <p className="text-xs text-muted">Mỗi ngày hoàn thành ít nhất 5 câu để đánh dấu tích xanh</p>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-surface-container text-xs font-semibold text-secondary border border-outline-variant/30">
+                <span className="px-3 py-1 rounded-card bg-paper-2 text-xs font-medium text-ink-2 tabular-nums">
                   Kỷ lục: {streak.longestStreak || 1} ngày
                 </span>
               </div>
 
-              {/* 7-Day Visual Calendar Cards */}
+              {/* 7-Day Visual Calendar */}
               <div className="grid grid-cols-7 gap-2">
                 {weekDays.map((day, idx) => (
                   <div
                     key={idx}
-                    className={`flex flex-col items-center justify-between p-3 rounded-2xl border transition-all ${
+                    className={`flex flex-col items-center justify-between p-3 rounded-card transition-colors ${
                       day.isCompleted
-                        ? 'bg-tertiary-container/15 border-tertiary/40 shadow-[0_0_12px_rgba(236,106,6,0.2)]'
+                        ? 'bg-success-bg'
                         : day.isToday
-                        ? 'bg-surface-container-high border-secondary/50 ring-2 ring-secondary/30'
-                        : 'bg-surface-container/60 border-outline-variant/20 opacity-70'
+                        ? 'bg-accent-soft'
+                        : 'bg-paper-2 opacity-70'
                     }`}
                   >
-                    <span className="text-xs font-bold text-on-surface-variant">{day.name}</span>
+                    <span className="text-xs font-medium text-ink-2">{day.name}</span>
                     <div className="my-2">
                       {day.isCompleted ? (
-                        <CheckCircle2 className="w-6 h-6 text-tertiary" />
+                        <CheckCircle2 className="w-6 h-6 text-success" />
                       ) : day.isToday ? (
-                        <Flame className="w-6 h-6 text-secondary animate-pulse" />
+                        <Flame className="w-6 h-6 text-accent" />
                       ) : (
-                        <div className="w-5 h-5 rounded-full border border-dashed border-outline-variant/60" />
+                        <div className="w-5 h-5 rounded-full border border-dashed border-rule" />
                       )}
                     </div>
-                    <span className="text-[10px] font-mono text-outline">
+                    <span className="text-[10px] font-body text-muted tabular-nums">
                       {day.isCompleted ? 'Hoàn thành' : day.isToday ? 'Hôm nay' : '—'}
                     </span>
                   </div>
@@ -216,8 +194,8 @@ export default function GamificationModal({
           {activeTab === 'goals' && (
             <div className="flex flex-col gap-5">
               <div>
-                <h3 className="font-headline font-bold text-sm text-on-surface">Chọn mục tiêu câu mỗi ngày</h3>
-                <p className="text-xs text-outline">Tùy biến nhịp độ học tập phù hợp với quỹ thời gian của bạn</p>
+                <h3 className="font-display font-normal text-base text-ink">Chọn mục tiêu câu mỗi ngày</h3>
+                <p className="text-xs text-muted">Tùy biến nhịp độ học tập phù hợp với quỹ thời gian của bạn</p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -232,32 +210,32 @@ export default function GamificationModal({
                       key={target}
                       type="button"
                       onClick={() => handleSelectGoal(target)}
-                      className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+                      className={`focus-ring p-4 rounded-card text-left transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-secondary-container/20 border-secondary shadow-lg shadow-secondary/10'
-                          : 'bg-surface-container/60 border-outline-variant/30 hover:bg-surface-container-high'
+                          ? 'bg-accent-soft'
+                          : 'bg-paper-2 hover:bg-paper-3'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className="font-headline font-bold text-xs text-on-surface">{label}</span>
-                        {isSelected && <CheckCircle2 className="w-4 h-4 text-secondary" />}
+                        <span className="font-medium text-xs text-ink">{label}</span>
+                        {isSelected && <CheckCircle2 className="w-4 h-4 text-ink" />}
                       </div>
-                      <p className="text-xs text-outline">{desc}</p>
+                      <p className="text-xs text-muted tabular-nums">{desc}</p>
                     </button>
                   );
                 })}
               </div>
 
               {/* Progress bar */}
-              <div className="p-4 rounded-2xl bg-surface-container border border-outline-variant/30 flex flex-col gap-2">
-                <div className="flex items-center justify-between text-xs font-semibold">
-                  <span className="text-on-surface-variant">Tiến độ hôm nay ({dailyGoal.completedToday} / {dailyGoal.targetSentences} câu)</span>
-                  <span className="text-secondary font-bold">{goalProgressPct}%</span>
+              <div className="p-4 rounded-card bg-paper-2 flex flex-col gap-2">
+                <div className="flex items-center justify-between text-xs font-medium">
+                  <span className="text-ink-2 tabular-nums">Tiến độ hôm nay ({dailyGoal.completedToday} / {dailyGoal.targetSentences} câu)</span>
+                  <span className="text-ink font-medium tabular-nums">{goalProgressPct}%</span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
+                <div className="w-full h-2 rounded-pill bg-paper-3 overflow-hidden">
                   <div
                     style={{ width: `${goalProgressPct}%` }}
-                    className="h-full bg-gradient-to-r from-secondary to-primary rounded-full transition-all duration-500"
+                    className="h-full bg-accent rounded-pill transition-colors"
                   />
                 </div>
               </div>
@@ -268,8 +246,8 @@ export default function GamificationModal({
           {activeTab === 'badges' && (
             <div className="flex flex-col gap-4">
               <div>
-                <h3 className="font-headline font-bold text-sm text-on-surface">Bộ sưu tập 8 Huy hiệu Thành tích</h3>
-                <p className="text-xs text-outline">Đã mở khóa: {unlockedBadges.length} / {ALL_BADGES.length} huy hiệu</p>
+                <h3 className="font-display font-normal text-base text-ink">Bộ sưu tập 8 Huy hiệu Thành tích</h3>
+                <p className="text-xs text-muted tabular-nums">Đã mở khóa: {unlockedBadges.length} / {ALL_BADGES.length} huy hiệu</p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -278,23 +256,21 @@ export default function GamificationModal({
                   return (
                     <div
                       key={badge.id}
-                      className={`p-3.5 rounded-2xl border flex items-start gap-3 transition-all ${
-                        isUnlocked
-                          ? 'bg-surface-container/90 border-secondary/40 shadow-sm'
-                          : 'bg-surface-container/40 border-outline-variant/20 opacity-60'
+                      className={`p-3.5 rounded-card flex items-start gap-3 transition-colors ${
+                        isUnlocked ? 'bg-paper-2' : 'bg-paper-2 opacity-60'
                       }`}
                     >
-                      <div className="text-2xl shrink-0 p-2 rounded-xl bg-surface-container-lowest border border-outline-variant/20 shadow-inner">
-                        {badge.icon}
+                      <div className="w-10 h-10 shrink-0 bg-paper-hi flex items-center justify-center">
+                        <Award className={`w-5 h-5 ${isUnlocked ? 'text-ink' : 'text-muted'}`} />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <h4 className="font-headline font-bold text-xs text-on-surface truncate">{badge.title}</h4>
-                          {isUnlocked && <CheckCircle2 className="w-3.5 h-3.5 text-secondary shrink-0" />}
+                          <h4 className="font-medium text-xs text-ink truncate">{badge.title}</h4>
+                          {isUnlocked && <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0" />}
                         </div>
-                        <p className="text-[11px] text-outline mt-0.5 leading-snug">{badge.description}</p>
-                        <span className="text-[10px] text-tertiary font-bold mt-1 block">
-                          {isUnlocked ? '✓ Đã đạt được' : `+${badge.xpReward || 50} XP khi mở khóa`}
+                        <p className="text-[11px] text-muted mt-0.5 leading-snug">{badge.description}</p>
+                        <span className={`text-[10px] font-medium mt-1 block tabular-nums ${isUnlocked ? 'text-success' : 'text-ink-2'}`}>
+                          {isUnlocked ? 'Đã đạt được' : `+${badge.xpReward || 50} XP khi mở khóa`}
                         </span>
                       </div>
                     </div>

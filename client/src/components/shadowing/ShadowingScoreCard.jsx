@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Award, AlertTriangle, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
+import { Award, AlertTriangle, Sparkles, ChevronDown, ChevronUp, Mic } from 'lucide-react';
 import { analyzeSpeechPhonetics } from '../../utils/speakingCoachEngine';
 
 export default function ShadowingScoreCard({
@@ -21,23 +21,23 @@ export default function ShadowingScoreCard({
   if (!recognizedText && !speechScore) return null;
 
   return (
-    <div className="p-3.5 rounded-xl bg-surface-container-high border border-outline-variant/40 shadow-md flex flex-col gap-2.5 animate-fade-in">
-      <div className="flex items-center justify-between">
+    <div className="flex flex-col gap-2.5 border-t border-rule pt-3">
+      <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
-          <Award className="w-4 h-4 text-tertiary" />
-          <span className="font-headline font-bold text-xs text-on-surface">Đánh giá độ khớp toàn câu:</span>
+          <Award className="h-4 w-4 text-muted" />
+          <span className="font-body text-xs font-medium text-ink">Đánh giá độ khớp toàn câu:</span>
         </div>
         {speechScore && (
-          <span className="px-2.5 py-0.5 rounded-full bg-secondary-container/20 text-secondary border border-secondary/30 font-headline font-bold text-xs">
+          <span className="rounded bg-paper-2 px-2.5 py-0.5 font-body text-xs font-medium tabular-nums text-ink">
             Độ khớp: {speechScore.score}%
           </span>
         )}
       </div>
 
       {recognizedText && (
-        <div className="p-2.5 rounded-lg bg-surface-container-lowest text-xs text-on-surface font-transcription border border-outline-variant/20">
-          <span className="text-outline block text-[10px] mb-0.5">Văn bản AI ghi nhận được từ giọng bạn:</span>
-          <p className="text-xs sm:text-sm text-secondary font-medium">„{recognizedText}“</p>
+        <div className="rounded bg-paper-2 p-2.5 text-xs text-ink-2">
+          <span className="mb-0.5 block text-[11px] text-muted">Văn bản AI ghi nhận được từ giọng bạn:</span>
+          <p className="font-body text-sm font-medium text-ink">„{recognizedText}“</p>
         </div>
       )}
 
@@ -46,12 +46,12 @@ export default function ShadowingScoreCard({
           {speechScore.tokens.map((token, tIdx) => (
             <span
               key={tIdx}
-              className={`px-2 py-0.5 rounded-md text-xs font-semibold border ${
+              className={`rounded px-2 py-0.5 text-xs font-medium ${
                 token.status === 'correct'
-                  ? 'bg-secondary/15 text-secondary border-secondary/30'
+                  ? 'bg-success-bg text-success'
                   : token.status === 'typo'
-                  ? 'bg-tertiary-container/30 text-tertiary border-tertiary/40'
-                  : 'bg-error/20 text-error border-error/30'
+                  ? 'bg-warning-bg text-warning'
+                  : 'bg-error-bg text-error'
               }`}
             >
               {token.word}
@@ -62,28 +62,28 @@ export default function ShadowingScoreCard({
 
       {/* Phonetic Diagnostic from Speaking Coach */}
       {phoneticAnalysis && (phoneticAnalysis.alerts.length > 0 || phoneticAnalysis.words.length > 0) && (
-        <div className="mt-1 pt-2 border-t border-outline-variant/30 flex flex-col gap-2">
+        <div className="flex flex-col gap-2 border-t border-rule pt-2">
           <button
             type="button"
             onClick={() => setShowCoachDetails(!showCoachDetails)}
-            className="flex items-center justify-between text-xs font-bold text-secondary hover:underline cursor-pointer"
+            className="focus-ring flex items-center justify-between gap-2 rounded text-left text-xs font-medium text-ink-2 transition-colors hover:text-ink"
           >
             <div className="flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className="h-3.5 w-3.5 text-muted" />
               <span>Chẩn đoán âm vị & khẩu hình AI (Speaking Coach)</span>
               {phoneticAnalysis.alerts.length > 0 && (
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-tertiary/20 text-tertiary border border-tertiary/30">
+                <span className="rounded bg-warning-bg px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-warning">
                   {phoneticAnalysis.alerts.length} lưu ý
                 </span>
               )}
             </div>
-            {showCoachDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            {showCoachDetails ? <ChevronUp className="h-3.5 w-3.5 shrink-0" /> : <ChevronDown className="h-3.5 w-3.5 shrink-0" />}
           </button>
 
           {showCoachDetails && (
-            <div className="flex flex-col gap-2.5 p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-xs animate-in fade-in duration-150">
+            <div className="flex flex-col gap-2.5 pt-1 text-xs">
               {/* Encouragement tip */}
-              <p className="text-[11px] text-on-surface-variant font-medium">
+              <p className="text-[11px] font-medium text-ink-2">
                 {phoneticAnalysis.generalTip}
               </p>
 
@@ -91,8 +91,8 @@ export default function ShadowingScoreCard({
               {phoneticAnalysis.alerts.length > 0 && (
                 <div className="flex flex-col gap-1.5">
                   {phoneticAnalysis.alerts.map((alt, aIdx) => (
-                    <div key={aIdx} className="p-2 rounded-lg bg-tertiary/10 border border-tertiary/25 text-[11px] text-on-surface flex items-start gap-1.5">
-                      <AlertTriangle className="w-3.5 h-3.5 text-tertiary shrink-0 mt-0.5" />
+                    <div key={aIdx} className="flex items-start gap-1.5 rounded bg-warning-bg px-2 py-1.5 text-[11px] text-ink">
+                      <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" />
                       <span>{alt.message}</span>
                     </div>
                   ))}
@@ -101,7 +101,7 @@ export default function ShadowingScoreCard({
 
               {/* Clickable word evaluations for mouth tips */}
               <div className="flex flex-col gap-1">
-                <span className="text-[10px] font-bold text-outline uppercase tracking-wider">
+                <span className="text-[11px] font-medium text-muted">
                   Mẹo khẩu hình từng từ (nhấn để xem):
                 </span>
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -110,12 +110,12 @@ export default function ShadowingScoreCard({
                       key={wIdx}
                       type="button"
                       onClick={() => setSelectedWord(selectedWord?.clean === w.clean ? null : w)}
-                      className={`px-2 py-0.5 rounded-md text-[11px] font-bold border transition-colors cursor-pointer ${
+                      className={`focus-ring rounded px-2 py-0.5 text-[11px] font-medium transition-colors ${
                         w.status === 'correct'
-                          ? 'bg-secondary/15 text-secondary border-secondary/30'
+                          ? 'bg-success-bg text-success'
                           : w.status === 'partial'
-                          ? 'bg-tertiary/20 text-tertiary border-tertiary/40'
-                          : 'bg-error/20 text-error border-error/30'
+                          ? 'bg-warning-bg text-warning'
+                          : 'bg-error-bg text-error'
                       }`}
                     >
                       {w.original}
@@ -126,16 +126,19 @@ export default function ShadowingScoreCard({
 
               {/* Selected Word Popover */}
               {selectedWord && (
-                <div className="p-2.5 rounded-lg bg-surface-container-high border border-outline-variant/40 flex flex-col gap-1 text-[11px]">
-                  <div className="flex items-center justify-between font-bold text-on-surface">
+                <div className="flex flex-col gap-1 rounded bg-paper-2 p-2.5 text-[11px]">
+                  <div className="flex items-center justify-between gap-2 font-medium text-ink">
                     <span>Từ: „{selectedWord.original}“</span>
-                    <span className="text-secondary">{selectedWord.score}%</span>
+                    <span className="tabular-nums text-ink-2">{selectedWord.score}%</span>
                   </div>
-                  <p className="text-on-surface-variant">{selectedWord.feedback}</p>
+                  <p className="text-ink-2">{selectedWord.feedback}</p>
                   {selectedWord.phoneticTip && (
-                    <div className="mt-1 pt-1 border-t border-outline-variant/30 text-secondary">
-                      <span className="font-bold">👄 Khẩu hình ({selectedWord.phoneticTip.label}): </span>
-                      <span className="text-on-surface">{selectedWord.phoneticTip.mouthTip}</span>
+                    <div className="mt-1 border-t border-rule pt-1 text-ink-2">
+                      <span className="inline-flex items-center gap-1 font-medium text-ink">
+                        <Mic className="h-3 w-3" />
+                        Khẩu hình ({selectedWord.phoneticTip.label}):
+                      </span>
+                      <span> {selectedWord.phoneticTip.mouthTip}</span>
                     </div>
                   )}
                 </div>

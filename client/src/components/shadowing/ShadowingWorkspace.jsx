@@ -168,7 +168,7 @@ export default function ShadowingWorkspace({
     recognition.onresult = (event) => {
       const results = Array.from(event.results[0]).map((r) => r.transcript.trim());
       const spoken = results[0] || '';
-      
+
       const cleanTarget = targetWord.toLowerCase().replace(/^[.,!?;:"'„“”»«()]+|[.,!?;:"'„“”»«()]+$/g, '');
       const isMatch = results.some((trans) => {
         const cleanSpoken = trans.toLowerCase().replace(/^[.,!?;:"'„“”»«()]+|[.,!?;:"'„“”»«()]+$/g, '');
@@ -208,10 +208,10 @@ export default function ShadowingWorkspace({
 
   if (!activeSegment) {
     return (
-      <div className="flex flex-col items-center justify-center p-10 bg-surface-container/70 border border-outline-variant/30 rounded-2xl text-center text-outline">
-        <Sparkles className="w-8 h-8 text-secondary mb-2 animate-pulse" />
-        <h3 className="text-base font-headline font-semibold text-on-surface">Chưa chọn câu học</h3>
-        <p className="text-xs mt-1">Chọn một câu từ danh sách phụ đề để bắt đầu luyện nói đuổi (Shadowing).</p>
+      <div className="studio-proof flex flex-col items-center justify-center gap-2 rounded border border-rule p-10 text-center">
+        <Sparkles className="mb-1 h-8 w-8 text-muted" />
+        <h3 className="font-display text-lg text-ink">Chưa chọn câu học</h3>
+        <p className="text-sm text-muted">Chọn một câu từ danh sách phụ đề để bắt đầu luyện nói đuổi (Shadowing).</p>
       </div>
     );
   }
@@ -237,27 +237,27 @@ export default function ShadowingWorkspace({
     : mispronouncedTokens;
 
   return (
-    <div className="flex flex-col rounded-2xl bg-surface-container/80 backdrop-blur-xl border border-outline-variant/30 p-4 sm:p-5 shadow-xl transition-all gap-4">
+    <div className="flex flex-col gap-4 rounded border border-rule bg-paper-hi p-4 sm:p-5">
       {/* Top Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-outline-variant/30 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-rule pb-3">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-secondary-container/20 text-secondary border border-secondary/30 font-headline font-bold text-xs shadow-xs flex items-center gap-1.5">
-            <Radio className="w-3.5 h-3.5 animate-pulse" />
+          <span className="flex items-center gap-1.5 rounded bg-paper-2 px-2.5 py-1 font-body text-xs font-medium text-ink-2">
+            <Radio className="h-3.5 w-3.5 text-muted" />
             <span>Nói đuổi: Câu {segmentIndex + 1} / {totalSegments}</span>
           </span>
-          <span className="text-xs text-outline font-mono">
+          <span className="font-body text-xs tabular-nums text-muted">
             {activeSegment.start.toFixed(1)}s - {activeSegment.end.toFixed(1)}s
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setShowGrammarModal(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-container text-primary border border-outline-variant/30 hover:bg-surface-bright transition-all cursor-pointer"
+            className="studio-btn focus-ring"
             title="Xem phân tích ngữ pháp câu này"
           >
-            <BookOpen className="w-3.5 h-3.5 text-primary" />
+            <BookOpen className="h-3.5 w-3.5 text-muted" />
             <span>Ngữ pháp</span>
           </button>
 
@@ -266,19 +266,20 @@ export default function ShadowingWorkspace({
               type="button"
               disabled={segmentIndex === 0}
               onClick={onPrevSegment}
-              className="p-1.5 rounded-full bg-surface-container text-outline hover:text-on-surface hover:bg-surface-bright disabled:opacity-30 transition-all border border-outline-variant/30 cursor-pointer"
+              className="studio-btn focus-ring px-2"
               title="Câu trước"
+              aria-label="Câu trước"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="h-4 w-4" />
             </button>
             {segmentIndex === totalSegments - 1 && onCompleteLesson ? (
               <button
                 type="button"
                 onClick={() => onCompleteLesson()}
-                className="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1 shadow-xs cursor-pointer transition-all"
+                className="studio-btn focus-ring"
                 title="Hoàn thành bài học"
               >
-                <CheckCircle2 className="w-3.5 h-3.5" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-success" />
                 <span>Hoàn thành bài</span>
               </button>
             ) : (
@@ -286,25 +287,27 @@ export default function ShadowingWorkspace({
                 type="button"
                 disabled={segmentIndex === totalSegments - 1}
                 onClick={onNextSegment}
-                className="p-1.5 rounded-full bg-surface-container text-outline hover:text-on-surface hover:bg-surface-bright disabled:opacity-30 transition-all border border-outline-variant/30 cursor-pointer"
+                className="studio-btn focus-ring px-2"
                 title="Câu tiếp theo"
+                aria-label="Câu tiếp theo"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="h-4 w-4" />
               </button>
             )}
           </div>
         </div>
       </div>
 
-      {/* Target Sentence Display Banner */}
-      <div className="p-4 sm:p-5 rounded-xl bg-surface-container-lowest/90 border border-outline-variant/40 shadow-inner flex flex-col gap-1.5">
-        <div className="flex items-center justify-between text-xs text-outline">
-          <span className="font-semibold text-secondary text-xs">
-            Câu mẫu luyện nói:
+      {/* Target Sentence Display */}
+      <div className="flex flex-col gap-1.5 rounded bg-paper-2 p-4 sm:p-5">
+        <div className="flex items-center justify-between gap-2 text-xs text-muted">
+          <span className="font-medium text-ink-2">Câu mẫu luyện nói:</span>
+          <span className="flex items-center gap-1 text-[11px]">
+            <kbd className="rounded border border-rule bg-paper-hi px-1 font-body text-[10px] text-ink-2">Tab</kbd>
+            nghe lại
           </span>
-          <span className="text-[11px] font-mono text-outline">Tab: nghe lại</span>
         </div>
-        <p className="text-base sm:text-xl font-headline font-bold text-on-surface leading-relaxed tracking-wide">
+        <p className="font-display text-xl leading-snug tracking-tight text-ink sm:text-2xl">
           „{activeSegment.text}“
         </p>
       </div>

@@ -8,41 +8,35 @@ export default function CurriculumTrackSwitcher({
   easyGermanCount = 10
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-surface-container/80 backdrop-blur-md border border-outline-variant/30 shadow-xs">
-      {/* Track 1: Nicos Weg */}
+    <div className="flex flex-wrap items-center gap-1 border-b border-rule">
       <button
         type="button"
         onClick={() => onChangeTrack('nicos_weg')}
-        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+        className={`-mb-px inline-flex items-center gap-2 border-b-2 px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors focus-ring cursor-pointer ${
           activeTrack === 'nicos_weg'
-            ? 'bg-secondary text-on-secondary shadow-md scale-[1.02]'
-            : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
+            ? 'border-accent text-ink'
+            : 'border-transparent text-muted hover:text-ink'
         }`}
       >
-        <Film className="w-3.5 h-3.5" />
+        <Film className="w-3.5 h-3.5" aria-hidden="true" />
         <span>Nicos Weg (DW)</span>
-        <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-          activeTrack === 'nicos_weg' ? 'bg-black/25 text-white' : 'bg-surface-container text-outline'
-        }`}>
+        <span className="text-xs font-medium tabular-nums text-muted">
           {nicosCount} tập
         </span>
       </button>
 
-      {/* Track 2: Easy German */}
       <button
         type="button"
         onClick={() => onChangeTrack('easy_german')}
-        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+        className={`-mb-px inline-flex items-center gap-2 border-b-2 px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors focus-ring cursor-pointer ${
           activeTrack === 'easy_german'
-            ? 'bg-secondary text-on-secondary shadow-md scale-[1.02]'
-            : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
+            ? 'border-accent text-ink'
+            : 'border-transparent text-muted hover:text-ink'
         }`}
       >
-        <Radio className="w-3.5 h-3.5" />
+        <Radio className="w-3.5 h-3.5" aria-hidden="true" />
         <span>Easy German (Slow German)</span>
-        <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-          activeTrack === 'easy_german' ? 'bg-black/25 text-white' : 'bg-secondary/15 text-secondary'
-        }`}>
+        <span className="text-xs font-medium tabular-nums text-muted">
           {easyGermanCount} tập
         </span>
       </button>

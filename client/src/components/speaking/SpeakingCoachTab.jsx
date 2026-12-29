@@ -1,6 +1,14 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  Mic, MicOff, Volume2, ArrowLeft, CheckCircle2, Award
+  Mic,
+  MicOff,
+  Volume2,
+  Volume1,
+  ArrowLeft,
+  CheckCircle2,
+  Award,
+  Tv,
+  PenLine
 } from 'lucide-react';
 import {
   GERMAN_SPEAKING_DRILLS,
@@ -85,7 +93,7 @@ export default function SpeakingCoachTab({
   const handleSelfValidate = () => {
     if (!currentSentence?.de) return;
     const result = analyzeSpeechPhonetics(currentSentence.de, currentSentence.de);
-    setDiagnosticResult({ ...result, score: 92, generalTip: '⭐ Tự xác nhận phát âm to, rõ ràng và chuẩn xác!' });
+    setDiagnosticResult({ ...result, score: 92, generalTip: 'Tự xác nhận phát âm to, rõ ràng và chuẩn xác!' });
     if (onRecordSpeakingReward) {
       onRecordSpeakingReward({
         score: 92,
@@ -103,41 +111,49 @@ export default function SpeakingCoachTab({
     }
   };
 
+  const categoryTabClass = (isActive) =>
+    `-mb-px flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-2 font-body text-xs font-medium transition-colors ${
+      isActive
+        ? 'border-accent text-ink'
+        : 'border-transparent text-muted hover:text-ink'
+    }`;
+
   return (
-    <div className="flex flex-col gap-5 pb-16 max-w-4xl mx-auto">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-5 pb-16">
       {/* Header bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-4">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onBackToStudio}
-            className="p-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+            className="studio-btn-ghost focus-ring px-2"
             title="Quay lại Studio"
+            aria-label="Quay lại Studio"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="h-4 w-4" />
           </button>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-base font-bold text-on-surface font-headline">
+              <h1 className="font-display text-xl tracking-tight text-ink">
                 AI Huấn luyện Phát âm chuyên sâu
-              </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-secondary/20 text-secondary border border-secondary/30">
+              </h1>
+              <span className="rounded bg-paper-2 px-2 py-0.5 font-body text-[10px] font-medium text-muted">
                 Coach
               </span>
             </div>
-            <p className="text-xs text-on-surface-variant">
+            <p className="text-xs text-muted">
               Phân tích từng âm vị, phát hiện thiếu Umlaut (Ö/Ä/Ü) và hướng dẫn khẩu hình chuẩn Đức
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-secondary-container/20 border border-secondary/30 text-secondary text-xs font-semibold">
-          <Award className="w-4 h-4 text-secondary shrink-0" />
-          <span>Điểm ≥90% nhận huy hiệu &apos;Giọng nói bản xứ&apos; 🗣️</span>
+        <div className="flex items-center gap-2 text-xs font-medium text-ink-2">
+          <Award className="h-4 w-4 shrink-0 text-muted" />
+          <span>Điểm ≥90% nhận huy hiệu “Giọng nói bản xứ”</span>
         </div>
       </div>
 
       {/* Drill Categories selector */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
+      <div className="flex items-center gap-1 overflow-x-auto border-b border-rule">
         {GERMAN_SPEAKING_DRILLS.map((cat) => (
           <button
             key={cat.categoryId}
@@ -146,13 +162,8 @@ export default function SpeakingCoachTab({
               setActiveCategoryId(cat.categoryId);
               setSelectedSentenceIndex(0);
             }}
-            className={`px-3 py-2 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer flex items-center gap-1.5 border ${
-              activeCategoryId === cat.categoryId
-                ? 'bg-secondary-container text-on-secondary-container border-secondary/50 shadow-xs'
-                : 'bg-surface-container-low text-on-surface-variant border-outline-variant/30 hover:bg-surface-container'
-            }`}
+            className={`focus-ring ${categoryTabClass(activeCategoryId === cat.categoryId)}`}
           >
-            <span>{cat.categoryIcon}</span>
             <span>{cat.categoryTitle}</span>
           </button>
         ))}
@@ -164,13 +175,9 @@ export default function SpeakingCoachTab({
               setActiveCategoryId('synced_video');
               setSelectedSentenceIndex(0);
             }}
-            className={`px-3 py-2 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer flex items-center gap-1.5 border ${
-              activeCategoryId === 'synced_video'
-                ? 'bg-secondary-container text-on-secondary-container border-secondary/50 shadow-xs'
-                : 'bg-surface-container-low text-on-surface-variant border-outline-variant/30 hover:bg-surface-container'
-            }`}
+            className={`focus-ring ${categoryTabClass(activeCategoryId === 'synced_video')}`}
           >
-            <span>📺</span>
+            <Tv className="h-3.5 w-3.5" />
             <span>Từ video đang học ({currentVideo.segments.length})</span>
           </button>
         )}
@@ -181,34 +188,33 @@ export default function SpeakingCoachTab({
             setActiveCategoryId('custom');
             setSelectedSentenceIndex(0);
           }}
-          className={`px-3 py-2 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer flex items-center gap-1.5 border ${
-            activeCategoryId === 'custom'
-              ? 'bg-secondary-container text-on-secondary-container border-secondary/50 shadow-xs'
-              : 'bg-surface-container-low text-on-surface-variant border-outline-variant/30 hover:bg-surface-container'
-          }`}
+          className={`focus-ring ${categoryTabClass(activeCategoryId === 'custom')}`}
         >
-          <span>✍️</span>
+          <PenLine className="h-3.5 w-3.5" />
           <span>Tự nhập câu</span>
         </button>
       </div>
 
       {/* Custom Sentence Input Form */}
       {activeCategoryId === 'custom' && (
-        <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/30 flex flex-col gap-2.5">
-          <label className="text-xs font-bold text-on-surface">Nhập câu tiếng Đức bạn muốn luyện:</label>
-          <div className="flex gap-2">
+        <div className="flex flex-col gap-2.5 rounded bg-paper-2 p-4">
+          <label className="text-xs font-medium text-ink" htmlFor="speaking-custom-text">
+            Nhập câu tiếng Đức bạn muốn luyện:
+          </label>
+          <div className="flex flex-wrap gap-2">
             <input
+              id="speaking-custom-text"
               type="text"
               value={customText}
               onChange={(e) => setCustomText(e.target.value)}
-              placeholder="VD: Entschuldigung, wie spät ist es?..."
-              className="flex-1 px-3 py-2 rounded-xl bg-surface-container border border-outline-variant/40 text-xs text-on-surface focus:outline-none focus:border-secondary"
+              placeholder="VD: Entschuldigung, wie spät ist es?…"
+              className="studio-input min-w-0 flex-1 text-xs"
             />
             <button
               type="button"
               disabled={!customText.trim()}
               onClick={() => setSelectedSentenceIndex(0)}
-              className="px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-bold disabled:opacity-40 cursor-pointer"
+              className="studio-btn focus-ring"
             >
               Luyện câu này
             </button>
@@ -216,15 +222,15 @@ export default function SpeakingCoachTab({
         </div>
       )}
 
-      {/* Main Practice Card */}
+      {/* Main Practice */}
       {currentSentence && (
-        <div className="p-6 rounded-2xl bg-surface-container-low border border-outline-variant/40 shadow-md flex flex-col gap-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-secondary/15 text-secondary border border-secondary/30">
+        <div className="flex flex-col gap-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="rounded bg-paper-2 px-2.5 py-1 font-body text-xs font-medium tabular-nums text-ink-2">
               Câu {selectedSentenceIndex + 1} / {activeSentences.length}
             </span>
             {currentSentence.focus && (
-              <span className="text-xs text-tertiary font-medium bg-tertiary/10 px-2.5 py-1 rounded-md border border-tertiary/20">
+              <span className="rounded bg-paper-2 px-2.5 py-1 text-xs text-muted">
                 Trọng tâm: {currentSentence.focus}
               </span>
             )}
@@ -232,73 +238,74 @@ export default function SpeakingCoachTab({
 
           {/* Sentence Display & Translation */}
           <div className="flex flex-col gap-1.5">
-            <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-on-surface leading-snug">
+            <div className="font-display text-2xl leading-snug tracking-tight text-ink sm:text-3xl">
               {currentSentence.de}
             </div>
-            <p className="text-sm text-on-surface-variant italic font-medium">
+            <p className="font-body text-sm italic text-muted">
               „{currentSentence.vi}“
             </p>
           </div>
 
           {/* Audio Reference Buttons */}
-          <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-outline-variant/30">
+          <div className="flex flex-wrap items-center gap-2 border-t border-rule pt-4">
             <button
               type="button"
               onClick={() => handleSpeak(0.85)}
-              className="px-3.5 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 text-xs font-bold text-on-surface flex items-center gap-2 cursor-pointer transition-colors shadow-xs"
+              className="studio-btn focus-ring"
             >
-              <Volume2 className="w-4 h-4 text-secondary" />
+              <Volume2 className="h-4 w-4 text-muted" />
               <span>Nghe mẫu chuẩn (1.0x)</span>
             </button>
             <button
               type="button"
               onClick={() => handleSpeak(0.65)}
-              className="px-3.5 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 text-xs font-bold text-on-surface flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs"
+              className="studio-btn focus-ring"
             >
-              <span>🐢</span>
+              <Volume1 className="h-4 w-4 text-muted" />
               <span>Nghe chậm (0.75x)</span>
             </button>
           </div>
 
           {/* Interactive Recording Area */}
-          <div className="flex flex-col items-center justify-center p-6 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 gap-4">
+          <div className="flex flex-col items-center justify-center gap-4 border-t border-rule py-6">
             {!isRecording ? (
               <div className="flex flex-col items-center gap-3">
                 <button
                   type="button"
                   onClick={startRecording}
-                  className="w-16 h-16 rounded-full bg-gradient-to-tr from-primary to-secondary text-on-primary flex items-center justify-center shadow-lg shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer group"
+                  className="studio-btn-primary focus-ring h-16 w-16 rounded-full p-0"
                   title="Nhấn để bắt đầu ghi âm phát âm của bạn"
+                  aria-label="Bắt đầu ghi âm phát âm"
                 >
-                  <Mic className="w-7 h-7 group-hover:scale-110 transition-transform" />
+                  <Mic className="h-7 w-7" />
                 </button>
                 <div className="text-center">
-                  <span className="text-xs font-bold text-on-surface block">
+                  <span className="block text-xs font-medium text-ink">
                     Nhấn vào micro để đọc to câu trên
                   </span>
-                  <span className="text-[11px] text-outline">
+                  <span className="text-[11px] text-muted">
                     AI sẽ phân tích từng từ và chỉ ra âm sai
                   </span>
                 </div>
               </div>
             ) : (
-              <div className="flex flex-col items-center gap-3 w-full">
-                <div className="flex items-center gap-2 text-error animate-pulse">
-                  <div className="w-3 h-3 rounded-full bg-error animate-ping"></div>
-                  <span className="text-xs font-bold">Đang lắng nghe... ({recordSeconds}s)</span>
+              <div className="flex w-full flex-col items-center gap-3">
+                <div className="flex items-center gap-2 text-xs font-medium text-error">
+                  <span className="h-2.5 w-2.5 rounded-full bg-error motion-safe:animate-pulse" />
+                  <span className="tabular-nums">Đang lắng nghe… ({recordSeconds}s)</span>
                 </div>
                 {recognizedText && (
-                  <div className="w-full max-w-lg p-3 rounded-xl bg-surface-container text-xs text-center text-on-surface font-transcription border border-outline-variant/30">
-                    <span className="text-[10px] text-outline block mb-1">Văn bản nhận diện:</span>
-                    <span className="text-secondary font-bold">„{recognizedText}“</span>
+                  <div className="w-full max-w-lg rounded bg-paper-2 p-3 text-center text-xs text-ink">
+                    <span className="mb-1 block text-[11px] text-muted">Văn bản nhận diện:</span>
+                    <span className="font-medium text-ink">„{recognizedText}“</span>
                   </div>
                 )}
                 <button
                   type="button"
                   onClick={handleStopAndEvaluate}
-                  className="px-6 py-2.5 rounded-full bg-error text-on-error hover:bg-error/90 active:scale-95 text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md transition-all"
+                  className="studio-btn-primary focus-ring"
                 >
-                  <MicOff className="w-4 h-4" />
+                  <MicOff className="h-4 w-4" />
                   <span>Dừng & Chẩn đoán âm vị</span>
                 </button>
               </div>
@@ -309,10 +316,10 @@ export default function SpeakingCoachTab({
               <button
                 type="button"
                 onClick={handleSelfValidate}
-                className="text-[11px] text-outline hover:text-secondary flex items-center gap-1.5 transition-colors cursor-pointer mt-1"
+                className="focus-ring mt-1 flex items-center gap-1.5 rounded text-[11px] text-muted transition-colors hover:text-ink"
                 title="Bấm nếu trình duyệt không hỗ trợ Web Speech API để vẫn nhận thưởng điểm và XP"
               >
-                <CheckCircle2 className="w-3.5 h-3.5" />
+                <CheckCircle2 className="h-3.5 w-3.5" />
                 <span>Tôi đã tự đọc to chuẩn câu này (Nhận thưởng)</span>
               </button>
             )}

@@ -178,56 +178,56 @@ export function getGenderStyles(gender) {
       return {
         label: 'Maskulin (der)',
         article: 'der',
-        colorName: 'sky',
-        pillClass: 'bg-sky-500/15 text-sky-300 border-sky-500/40 hover:bg-sky-500/25',
-        badgeClass: 'bg-sky-500 text-slate-950 font-bold',
-        textClass: 'text-sky-300 font-semibold underline decoration-sky-400/50 decoration-2 underline-offset-4',
-        borderClass: 'border-sky-500/50',
-        bgClass: 'bg-sky-950/40'
+        colorName: 'der',
+        pillClass: 'bg-gender-der-bg text-gender-der border-gender-der-border hover:bg-paper-3',
+        badgeClass: 'bg-gender-der text-paper-hi font-medium',
+        textClass: 'text-gender-der font-medium underline decoration-gender-der-border decoration-2 underline-offset-4',
+        borderClass: 'border-gender-der-border',
+        bgClass: 'bg-gender-der-bg'
       };
     case 'die':
       return {
         label: 'Feminin (die)',
         article: 'die',
-        colorName: 'rose',
-        pillClass: 'bg-rose-500/15 text-rose-300 border-rose-500/40 hover:bg-rose-500/25',
-        badgeClass: 'bg-rose-500 text-slate-950 font-bold',
-        textClass: 'text-rose-300 font-semibold underline decoration-rose-400/50 decoration-2 underline-offset-4',
-        borderClass: 'border-rose-500/50',
-        bgClass: 'bg-rose-950/40'
+        colorName: 'die',
+        pillClass: 'bg-gender-die-bg text-gender-die border-gender-die-border hover:bg-paper-3',
+        badgeClass: 'bg-gender-die text-paper-hi font-medium',
+        textClass: 'text-gender-die font-medium underline decoration-gender-die-border decoration-2 underline-offset-4',
+        borderClass: 'border-gender-die-border',
+        bgClass: 'bg-gender-die-bg'
       };
     case 'das':
       return {
         label: 'Neutral (das)',
         article: 'das',
-        colorName: 'emerald',
-        pillClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25',
-        badgeClass: 'bg-emerald-500 text-slate-950 font-bold',
-        textClass: 'text-emerald-300 font-semibold underline decoration-emerald-400/50 decoration-2 underline-offset-4',
-        borderClass: 'border-emerald-500/50',
-        bgClass: 'bg-emerald-950/40'
+        colorName: 'das',
+        pillClass: 'bg-gender-das-bg text-gender-das border-gender-das-border hover:bg-paper-3',
+        badgeClass: 'bg-gender-das text-paper-hi font-medium',
+        textClass: 'text-gender-das font-medium underline decoration-gender-das-border decoration-2 underline-offset-4',
+        borderClass: 'border-gender-das-border',
+        bgClass: 'bg-gender-das-bg'
       };
     case 'die_pl':
       return {
         label: 'Plural (die Pl.)',
         article: 'die',
-        colorName: 'purple',
-        pillClass: 'bg-purple-500/15 text-purple-300 border-purple-500/40 hover:bg-purple-500/25',
-        badgeClass: 'bg-purple-500 text-white font-bold',
-        textClass: 'text-purple-300 font-semibold underline decoration-purple-400/50 decoration-2 underline-offset-4',
-        borderClass: 'border-purple-500/50',
-        bgClass: 'bg-purple-950/40'
+        colorName: 'plural',
+        pillClass: 'bg-gender-plural-bg text-gender-plural border-gender-plural-border hover:bg-paper-3',
+        badgeClass: 'bg-gender-plural text-paper-hi font-medium',
+        textClass: 'text-gender-plural font-medium underline decoration-gender-plural-border decoration-2 underline-offset-4',
+        borderClass: 'border-gender-plural-border',
+        bgClass: 'bg-gender-plural-bg'
       };
     default:
       return {
         label: 'Noun',
         article: '',
-        colorName: 'slate',
-        pillClass: 'bg-slate-700/50 text-slate-300 border-slate-600',
-        badgeClass: 'bg-slate-600 text-slate-200',
-        textClass: 'text-slate-200',
-        borderClass: 'border-slate-700',
-        bgClass: 'bg-slate-800'
+        colorName: 'neutral',
+        pillClass: 'bg-paper-2 text-ink-2 border-rule',
+        badgeClass: 'bg-paper-3 text-ink',
+        textClass: 'text-ink-2',
+        borderClass: 'border-rule',
+        bgClass: 'bg-paper-2'
       };
   }
 }

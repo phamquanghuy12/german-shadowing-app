@@ -1,5 +1,4 @@
 import React from 'react';
-import { Video, CheckCircle2 } from 'lucide-react';
 
 export default function HistoryStatsOverview({
   historyCount = 0,
@@ -7,35 +6,26 @@ export default function HistoryStatsOverview({
   avgCompletion = 0
 }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div className="p-4 rounded-xl bg-surface-container/60 border border-outline-variant/30 flex items-center gap-3 shadow-xs">
-        <div className="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-secondary">
-          <Video className="w-5 h-5 text-secondary" />
-        </div>
-        <div>
-          <span className="text-[11px] text-outline font-medium">Tổng số bài học</span>
-          <p className="text-base sm:text-lg font-headline font-bold text-on-surface">{historyCount} video</p>
-        </div>
+    <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-rule border-y border-rule">
+      <div className="py-4 sm:py-5 sm:pr-6">
+        <span className="block text-xs font-medium text-muted">Tổng số bài học</span>
+        <p className="mt-1 font-display font-normal tracking-tight text-ink text-2xl sm:text-3xl tabular-nums">
+          {historyCount} <span className="text-base text-muted">video</span>
+        </p>
       </div>
 
-      <div className="p-4 rounded-xl bg-surface-container/60 border border-outline-variant/30 flex items-center gap-3 shadow-xs">
-        <div className="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary">
-          <CheckCircle2 className="w-5 h-5 text-primary" />
-        </div>
-        <div>
-          <span className="text-[11px] text-outline font-medium">Số câu đã hoàn thành</span>
-          <p className="text-base sm:text-lg font-headline font-bold text-on-surface">{totalCompletedSentences} câu</p>
-        </div>
+      <div className="py-4 sm:py-5 sm:px-6">
+        <span className="block text-xs font-medium text-muted">Số câu đã hoàn thành</span>
+        <p className="mt-1 font-display font-normal tracking-tight text-ink text-2xl sm:text-3xl tabular-nums">
+          {totalCompletedSentences} <span className="text-base text-muted">câu</span>
+        </p>
       </div>
 
-      <div className="p-4 rounded-xl bg-surface-container/60 border border-outline-variant/30 flex items-center gap-3 shadow-xs">
-        <div className="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-tertiary">
-          <span className="font-headline font-bold text-sm text-tertiary">%</span>
-        </div>
-        <div>
-          <span className="text-[11px] text-outline font-medium">Tiến độ trung bình</span>
-          <p className="text-base sm:text-lg font-headline font-bold text-on-surface">{avgCompletion}%</p>
-        </div>
+      <div className="py-4 sm:py-5 sm:pl-6">
+        <span className="block text-xs font-medium text-muted">Tiến độ trung bình</span>
+        <p className="mt-1 font-display font-normal tracking-tight text-ink text-2xl sm:text-3xl tabular-nums">
+          {avgCompletion}%
+        </p>
       </div>
     </div>
   );

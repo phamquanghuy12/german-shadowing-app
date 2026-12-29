@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Play, CheckCircle2, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
 
 export default function NicosEpisodeCard({
   ep,
@@ -12,77 +12,71 @@ export default function NicosEpisodeCard({
     : 0;
 
   return (
-    <div
+    <button
+      type="button"
       onClick={() => onStartEpisode && onStartEpisode(ep)}
-      className={`group relative flex flex-col justify-between rounded-2xl p-3 border transition-all cursor-pointer hover:scale-[1.01] shadow-xs hover:shadow-lg ${
+      className={`group flex w-full flex-col justify-between rounded border bg-paper-hi p-3 text-left transition-colors focus-ring cursor-pointer ${
         isCompleted
-          ? 'bg-surface-container/80 border-emerald-500/30 hover:border-emerald-500/60'
-          : 'bg-surface-container-low hover:bg-surface-container border-outline-variant/30 hover:border-secondary/40'
+          ? 'border-success-border hover:border-ink'
+          : 'border-rule hover:border-ink'
       }`}
     >
-      <div className="space-y-2.5">
+      <div className="space-y-2.5 w-full">
         {/* Thumbnail & Badges */}
-        <div className="relative aspect-video rounded-xl overflow-hidden bg-surface-container-high">
+        <div className="relative aspect-video w-full rounded overflow-hidden bg-paper-2">
           <img
             src={ep.thumbnail}
             alt={ep.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            loading="lazy"
+            className="w-full h-full object-cover"
+            decoding="async"
             onError={(e) => {
               e.target.src = `https://img.youtube.com/vi/${ep.videoId}/0.jpg`;
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
           <div className="absolute top-2 left-2 flex items-center gap-1">
-            <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-black/75 backdrop-blur-md text-white border border-white/10">
+            <span className="rounded bg-paper-hi px-2 py-0.5 text-[11px] font-medium tabular-nums text-ink">
               {ep.episodeNumber > 0 ? `Tập ${ep.episodeNumber}` : 'Special'}
             </span>
             {ep.category !== 'Bài học A1' && (
-              <span className="px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-secondary/80 backdrop-blur-md text-white">
+              <span className="rounded bg-paper-2 px-1.5 py-0.5 text-[10px] font-medium text-ink-2">
                 {ep.category}
               </span>
             )}
           </div>
 
           {isCompleted && (
-            <div className="absolute top-2 right-2 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/90 text-white flex items-center gap-1 shadow-xs">
-              <CheckCircle2 className="w-3 h-3" />
+            <div className="absolute top-2 right-2 flex items-center gap-1 rounded border border-success-border bg-success-bg px-2 py-0.5 text-[10px] font-medium text-success">
+              <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
               <span>{studied?.practiceCount > 1 ? `Đã học (${studied.practiceCount} lần)` : 'Đã học'}</span>
             </div>
           )}
 
-          <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[11px] text-white/90">
-            <span className="flex items-center gap-1 font-medium">
-              <Sparkles className="w-3 h-3 text-secondary" />
-              {ep.sentenceCount} câu
-            </span>
-            <div className="w-6 h-6 rounded-full bg-white/20 group-hover:bg-secondary backdrop-blur-md flex items-center justify-center transition-all group-hover:scale-110">
-              <Play className="w-3 h-3 fill-current text-white" />
-            </div>
+          <div className="absolute bottom-2 left-2 rounded bg-paper-hi px-2 py-0.5 text-[11px] font-medium tabular-nums text-ink-2">
+            {ep.sentenceCount} câu
           </div>
         </div>
 
         {/* Titles */}
         <div>
-          <h3 className="text-xs sm:text-sm font-headline font-semibold text-on-surface group-hover:text-primary transition-colors line-clamp-1">
+          <h3 className="font-display font-normal tracking-tight text-ink text-base line-clamp-1">
             {ep.title}
           </h3>
-          <p className="text-[11px] text-outline mt-0.5 line-clamp-1">
-            DW Deutsch lernen • A1
+          <p className="mt-0.5 text-xs text-muted line-clamp-1">
+            DW Deutsch lernen, A1
           </p>
         </div>
 
         {/* Progress Bar if practiced */}
         {studied && (
           <div className="space-y-1">
-            <div className="flex items-center justify-between text-[10px] text-outline">
-              <span>Đã học {studied.completedCount || 0} / {ep.sentenceCount} câu</span>
-              <span className="font-bold text-on-surface">{progressPct}%</span>
+            <div className="flex items-center justify-between text-[11px] text-muted">
+              <span className="tabular-nums">Đã học {studied.completedCount || 0} / {ep.sentenceCount} câu</span>
+              <span className="font-medium tabular-nums text-ink">{progressPct}%</span>
             </div>
-            <div className="w-full h-1 bg-surface-container-lowest rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-paper-2 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-secondary to-primary rounded-full"
+                className="h-full bg-accent rounded-full"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -91,15 +85,18 @@ export default function NicosEpisodeCard({
       </div>
 
       {/* Bottom Footer */}
-      <div className="pt-2.5 mt-2 flex items-center justify-between text-[11px] border-t border-outline-variant/20">
-        <span className="text-outline">
+      <div className="mt-2 flex items-center justify-between border-t border-rule pt-2 text-xs">
+        <span className="text-muted tabular-nums">
           {ep.sentenceCount} câu đàm thoại
         </span>
-        <span className="font-semibold text-secondary group-hover:text-primary transition-colors flex items-center gap-1">
+        <span className="flex items-center gap-1 font-medium text-ink-2 transition-colors group-hover:text-ink">
           {studied ? 'Học tiếp' : 'Học ngay'}
-          <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+          <ArrowRight
+            className="w-3 h-3 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+            aria-hidden="true"
+          />
         </span>
       </div>
-    </div>
+    </button>
   );
 }

@@ -22,18 +22,17 @@ export default function DictationFeedbackView({
     <>
       {/* Live Word-by-Word Validation Stream */}
       {isLiveCheck && liveStream && liveStream.tokens.length > 0 && (
-        <div className="p-3 rounded-lg bg-surface-container-lowest/90 border border-outline-variant/30 flex flex-col gap-2 transition-all">
-          <div className="flex items-center justify-between text-xs text-outline">
-            <span className="flex items-center gap-1.5 font-semibold text-secondary">
-              <Zap className="w-3.5 h-3.5 text-secondary animate-pulse" />
+        <div className="flex flex-col gap-2 border-t border-rule pt-3">
+          <div className="flex items-center justify-between text-xs text-muted">
+            <span className="flex items-center gap-1.5 font-medium text-ink-2">
+              <Zap className="h-3.5 w-3.5 text-muted" />
               <span>Kiểm tra tức thì:</span>
             </span>
-            <div className="flex items-center gap-2 font-mono text-[11px]">
-              <span className={liveStream.matchedCount === liveStream.totalCount ? 'text-emerald-400 font-bold' : 'text-on-surface'}>
+            <div className="flex items-center gap-2 font-body text-[11px] tabular-nums">
+              <span className={liveStream.matchedCount === liveStream.totalCount ? 'font-medium text-success' : 'text-ink-2'}>
                 {liveStream.matchedCount} / {liveStream.totalCount} từ đúng
               </span>
-              <span className="text-outline-variant">•</span>
-              <span className="font-bold text-secondary">{liveStream.score}%</span>
+              <span className="font-medium text-ink">{liveStream.score}%</span>
             </div>
           </div>
 
@@ -44,10 +43,10 @@ export default function DictationFeedbackView({
                 return (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-950/40 text-emerald-300 border border-emerald-500/50 shadow-xs transition-all"
+                    className="inline-flex items-center gap-1 rounded bg-success-bg px-2.5 py-1 text-xs font-medium text-success"
                     title="Đúng"
                   >
-                    <Check className="w-3 h-3 text-emerald-400 shrink-0" />
+                    <Check className="h-3 w-3 shrink-0" />
                     <span>{token.typedWord}</span>
                   </span>
                 );
@@ -57,11 +56,11 @@ export default function DictationFeedbackView({
                 return (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-sky-950/40 text-sky-300 border border-sky-500/50 animate-pulse shadow-xs transition-all"
-                    title="Đang gõ..."
+                    className="inline-flex items-center gap-1 rounded bg-paper-3 px-2.5 py-1 text-xs font-medium text-ink-2"
+                    title="Đang gõ…"
                   >
                     <span>{token.typedWord}</span>
-                    <span className="text-[10px] text-sky-400 opacity-60">…</span>
+                    <span className="text-[10px] text-muted">…</span>
                   </span>
                 );
               }
@@ -70,10 +69,10 @@ export default function DictationFeedbackView({
                 return (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-950/40 text-rose-300 border border-rose-500/50 shadow-xs transition-all"
+                    className="inline-flex items-center gap-1 rounded bg-error-bg px-2.5 py-1 text-xs font-medium text-error"
                     title="Sai"
                   >
-                    <X className="w-3 h-3 text-rose-400 shrink-0" />
+                    <X className="h-3 w-3 shrink-0" />
                     <span>{token.typedWord}</span>
                   </span>
                 );
@@ -83,10 +82,10 @@ export default function DictationFeedbackView({
                 return (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-950/30 text-rose-400 border border-dashed border-rose-500/40"
+                    className="inline-flex items-center gap-1 rounded bg-error-bg px-2.5 py-1 text-xs font-medium text-error line-through"
                     title="Từ thừa"
                   >
-                    <X className="w-3 h-3 text-rose-400 shrink-0" />
+                    <X className="h-3 w-3 shrink-0" />
                     <span>{token.typedWord} (thừa)</span>
                   </span>
                 );
@@ -96,65 +95,72 @@ export default function DictationFeedbackView({
               return (
                 <span
                   key={idx}
-                  className="inline-flex items-center justify-center min-w-[32px] px-2 py-1 rounded-md text-xs text-outline/50 bg-surface-container/40 border border-dashed border-outline-variant/30 select-none"
+                  className="inline-flex min-w-[32px] items-center justify-center rounded bg-paper-2 px-2 py-1 text-xs text-muted select-none"
                   title="Từ tiếp theo"
                 >
-                  •••
+                  …
                 </span>
               );
             })}
           </div>
 
           {/* Quick mini-progress bar */}
-          <div className="w-full bg-surface-container h-1 rounded-full overflow-hidden mt-1">
+          <div className="mt-1 h-1 w-full overflow-hidden rounded bg-paper-2">
             <div
-              className={`h-full transition-all duration-300 ${
-                liveStream.isComplete ? 'bg-emerald-400' : 'bg-secondary'
-              }`}
+              className={`h-full ${liveStream.isComplete ? 'bg-success' : 'bg-ink-2'}`}
               style={{ width: `${Math.min(100, liveStream.score)}%` }}
             />
           </div>
         </div>
       )}
 
-      {/* Diff Result Breakdown Card */}
+      {/* Diff Result Breakdown */}
       {diffResult && (
-        <div className="p-4 rounded-xl bg-surface-container-high/90 border border-outline-variant/40 shadow-lg flex flex-col gap-3 animate-fade-in">
-          <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-3 border-t border-rule pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-3">
-              <div className={`w-9 h-9 rounded-full flex items-center justify-center font-headline font-bold text-xs shadow-xs ${
+              <div className={`flex h-10 w-10 items-center justify-center rounded-full font-display text-xs tabular-nums ${
                 diffResult.score >= 90
-                  ? 'bg-secondary/20 text-secondary border border-secondary/40'
+                  ? 'bg-success-bg text-success'
                   : diffResult.score >= 70
-                  ? 'bg-tertiary-container/30 text-tertiary border border-tertiary/40'
-                  : 'bg-error/20 text-error border border-error/40'
+                  ? 'bg-warning-bg text-warning'
+                  : 'bg-error-bg text-error'
               }`}>
                 {diffResult.score}%
               </div>
               <div>
-                <h4 className="font-headline font-bold text-xs sm:text-sm text-on-surface">
+                <h4 className="font-display text-sm text-ink">
                   {diffResult.isPerfect ? 'Hoàn hảo 100%!' : diffResult.score >= 80 ? 'Xuất sắc! Gần đúng tuyệt đối.' : 'Cần chú ý một số từ bên dưới!'}
                 </h4>
-                <p className="text-[11px] text-outline">
+                <p className="flex flex-wrap items-center gap-x-2 text-[11px] tabular-nums text-muted">
                   {diffResult.score >= 80 ? (
-                    `Đúng ${diffResult.correctCount} / ${diffResult.totalCount} từ • Đạt điểm chuẩn`
+                    <>
+                      <span>Đúng {diffResult.correctCount} / {diffResult.totalCount} từ</span>
+                      <span>Đạt điểm chuẩn</span>
+                    </>
                   ) : diffResult.typoCount > 0 ? (
-                    `${diffResult.correctCount} / ${diffResult.totalCount} từ đúng hoàn chỉnh • ${diffResult.typoCount} từ cần sửa chính tả`
+                    <>
+                      <span>{diffResult.correctCount} / {diffResult.totalCount} từ đúng hoàn chỉnh</span>
+                      <span>{diffResult.typoCount} từ cần sửa chính tả</span>
+                    </>
                   ) : (
-                    `Đúng ${diffResult.correctCount} / ${diffResult.totalCount} từ • Hãy nghe lại và thử lại`
+                    <>
+                      <span>Đúng {diffResult.correctCount} / {diffResult.totalCount} từ</span>
+                      <span>Hãy nghe lại và thử lại</span>
+                    </>
                   )}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={onOpenGrammar}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container text-primary border border-outline-variant/30 hover:bg-surface-bright transition-all cursor-pointer"
+                className="studio-btn focus-ring"
                 title="Xem phân tích ngữ pháp câu này"
               >
-                <BookOpen className="w-3.5 h-3.5 text-primary" />
+                <BookOpen className="h-3.5 w-3.5 text-muted" />
                 <span>Ngữ pháp</span>
               </button>
 
@@ -162,27 +168,27 @@ export default function DictationFeedbackView({
                 <button
                   type="button"
                   onClick={onAdvance}
-                  className="flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-headline font-bold text-xs shadow-xs hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+                  className="studio-btn focus-ring"
                   title="Nhấn phím Enter hoặc click để sang câu kế"
                 >
                   <span>Câu kế</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
+                  <ChevronRight className="h-3.5 w-3.5" />
                   {isStandardMet && (
-                    <kbd className="px-1.5 py-0.2 rounded bg-black/20 text-[10px] font-mono">Enter ↵</kbd>
+                    <kbd className="rounded border border-rule bg-paper-2 px-1 font-body text-[10px] text-ink-2">Enter</kbd>
                   )}
                 </button>
               )}
             </div>
           </div>
 
-          {/* Token-by-Token Match Visualizer (Color-Coded Feedback) */}
-          <div className="p-3 rounded-lg bg-surface-container-lowest flex flex-wrap items-center gap-1.5 font-transcription text-xs sm:text-sm border border-outline-variant/20">
+          {/* Token-by-Token Match Visualizer */}
+          <div className="flex flex-wrap items-center gap-1.5 border-t border-rule pt-3 font-body text-xs sm:text-sm">
             {diffResult.tokens.map((token, idx) => {
               if (token.status === 'correct') {
                 return (
                   <span
                     key={idx}
-                    className="px-2 py-0.5 rounded-md bg-secondary/15 text-secondary font-semibold border border-secondary/30"
+                    className="rounded bg-success-bg px-2 py-0.5 font-medium text-success"
                     title="Chính xác"
                   >
                     {token.word}
@@ -193,12 +199,12 @@ export default function DictationFeedbackView({
                 return (
                   <span
                     key={idx}
-                    className="relative group/tooltip px-2 py-0.5 rounded-md bg-tertiary-container/30 text-tertiary font-bold border border-tertiary/40 flex items-center gap-1 cursor-help"
+                    className="group/tooltip relative flex cursor-help items-center gap-1 rounded bg-warning-bg px-2 py-0.5 font-medium text-warning"
                   >
                     <span className="line-through opacity-70">{token.userInput}</span>
-                    <span>➔ {token.word}</span>
-                    <AlertTriangle className="w-3 h-3 text-tertiary" />
-                    <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover/tooltip:block px-2 py-1 rounded-md bg-surface-container-highest text-on-surface text-[11px] whitespace-nowrap shadow-xl border border-outline-variant/40 z-20">
+                    <span>→ {token.word}</span>
+                    <AlertTriangle className="h-3 w-3" />
+                    <span className="absolute inset-x-0 bottom-full z-20 mx-auto mb-1 hidden w-max whitespace-nowrap rounded bg-ink px-2 py-1 text-[11px] text-paper-hi group-hover/tooltip:block">
                       {token.note || 'Lưu ý chính tả hoặc quy tắc viết hoa danh từ!'}
                     </span>
                   </span>
@@ -208,7 +214,7 @@ export default function DictationFeedbackView({
                 return (
                   <span
                     key={idx}
-                    className="px-2 py-0.5 rounded-md bg-error/20 text-error font-medium border border-error/30"
+                    className="rounded bg-error-bg px-2 py-0.5 font-medium text-error"
                     title="Từ bị bỏ sót"
                   >
                     [{token.word}]
@@ -219,7 +225,7 @@ export default function DictationFeedbackView({
                 return (
                   <span
                     key={idx}
-                    className="px-2 py-0.5 rounded-md bg-surface-container text-outline line-through border border-outline-variant/30"
+                    className="rounded bg-paper-2 px-2 py-0.5 text-muted line-through"
                     title="Từ gõ thừa"
                   >
                     {token.userInput}

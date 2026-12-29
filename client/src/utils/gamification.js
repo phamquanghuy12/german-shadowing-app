@@ -2,6 +2,7 @@
  * Gamification & Habit Building Engine: Streaks, Goals, XP, Badges, Level Progression
  */
 import { getLocalDateString } from './timeFormat.js';
+import { reportShadowingGamification } from './hubBridge.js';
 
 const DEFAULT_STORAGE_KEY = 'polyglot_gamification';
 
@@ -175,6 +176,7 @@ export function saveGamificationData(data, username) {
       localStorage.setItem(key, JSON.stringify(data));
     }
   } catch (e) {}
+  reportShadowingGamification(data);
 }
 
 /**

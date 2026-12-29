@@ -5,7 +5,9 @@ import {
   Volume2,
   Volume1,
   Mic,
-  Check
+  Check,
+  Lightbulb,
+  ArrowRight
 } from 'lucide-react';
 import { getWordPronunciationGuide, speakWord } from '../../utils/pronunciationGuide';
 
@@ -26,20 +28,18 @@ export default function WordPronunciationDrawer({
   }
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-high/90 border border-secondary/40 shadow-xl flex flex-col gap-4 animate-fade-in">
+    <div className="flex flex-col gap-4 border-t border-rule pt-4">
       {/* Header of Pronunciation Correction Section */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/20 pb-3">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-secondary/20 text-secondary flex items-center justify-center">
-            <AlertTriangle className="w-4 h-4 text-secondary" />
-          </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3">
+        <div className="flex items-start gap-2">
+          <AlertTriangle className="mt-1 h-4 w-4 shrink-0 text-muted" />
           <div>
-            <h4 className="font-headline font-bold text-sm sm:text-base text-on-surface">
+            <h4 className="font-display text-base text-ink">
               {showAllWordsGuide
                 ? `Hướng dẫn cách đọc toàn bộ ${allSentenceWords.length} từ trong câu`
                 : `Sửa phát âm chi tiết (${mispronouncedTokens.length} từ phát âm chưa chuẩn)`}
             </h4>
-            <p className="text-[11px] text-outline">
+            <p className="text-[11px] text-muted">
               Xem phiên âm Việt hóa, phiên âm quốc tế IPA, quy tắc khẩu hình và bấm mic luyện lại từng từ
             </p>
           </div>
@@ -49,15 +49,15 @@ export default function WordPronunciationDrawer({
         <button
           type="button"
           onClick={() => setShowAllWordsGuide(!showAllWordsGuide)}
-          className="text-xs text-secondary hover:text-on-surface hover:underline flex items-center gap-1 cursor-pointer font-medium"
+          className="studio-btn-ghost focus-ring"
         >
-          <ListFilter className="w-3.5 h-3.5" />
+          <ListFilter className="h-3.5 w-3.5" />
           <span>{showAllWordsGuide ? 'Chỉ xem từ sai' : 'Xem cách đọc tất cả các từ trong câu'}</span>
         </button>
       </div>
 
       {/* Cards for each word */}
-      <div className="space-y-3">
+      <div className="flex flex-col">
         {wordsToDisplay.map((token, idx) => {
           const guide = getWordPronunciationGuide(token.word, language);
           const result = practiceResults[token.word];
@@ -66,59 +66,59 @@ export default function WordPronunciationDrawer({
           return (
             <div
               key={idx}
-              className="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/30 flex flex-col gap-3 shadow-xs transition-all hover:border-secondary/40"
+              className="flex flex-col gap-3 border-b border-rule py-3 first:pt-0 last:border-b-0 last:pb-0"
             >
               {/* Row 1: Word + Spoken comparison + Pronunciation approximation tags */}
-              <div className="flex flex-wrap items-start sm:items-center justify-between gap-3">
-                
+              <div className="flex flex-wrap items-start justify-between gap-3 sm:items-center">
+
                 {/* Word and status badge */}
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <span className="font-headline font-bold text-base sm:text-lg text-on-surface tracking-wide">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="font-display text-lg text-ink">
                     „{token.word}“
                   </span>
 
                   {/* Prominent Vietnamese Phonetic Approximation Tag */}
                   {guide?.vietnamesePhonetic && (
-                    <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-secondary/15 text-secondary border border-secondary/40 font-mono font-bold text-xs sm:text-sm shadow-xs">
-                      <span className="text-[10px] text-outline uppercase font-sans font-medium">Đọc là:</span>
-                      <span>[{guide.vietnamesePhonetic}]</span>
+                    <div className="flex items-center gap-1 rounded bg-accent-soft px-2.5 py-1 text-xs text-ink">
+                      <span className="text-[11px] font-medium text-muted">Đọc là:</span>
+                      <span className="font-body font-medium tabular-nums">[{guide.vietnamesePhonetic}]</span>
                     </div>
                   )}
 
                   {/* IPA Tag */}
                   {guide?.ipa && (
-                    <span className="text-xs font-mono text-outline px-2 py-0.5 rounded-md bg-surface-container border border-outline-variant/30">
+                    <span className="rounded bg-paper-2 px-2 py-0.5 font-body text-xs text-muted">
                       {guide.ipa}
                     </span>
                   )}
 
                   {/* Syllable breakdown */}
                   {guide?.syllables && (
-                    <span className="text-[11px] text-outline-variant hidden md:inline">
-                      (Âm tiết: <strong className="text-on-surface-variant">{guide.syllables}</strong>)
+                    <span className="hidden text-[11px] text-muted md:inline">
+                      (Âm tiết: <strong className="font-medium text-ink-2">{guide.syllables}</strong>)
                     </span>
                   )}
                 </div>
 
                 {/* Pronunciation audio and single-word mic practice buttons */}
-                <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                <div className="flex shrink-0 flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => speakWord(token.word, language, 0.85)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-bright text-secondary border border-outline-variant/30 text-xs font-semibold transition-all cursor-pointer shadow-xs active:scale-95"
+                    className="studio-btn focus-ring"
                     title="Nghe người bản ngữ phát âm từ này"
                   >
-                    <Volume2 className="w-3.5 h-3.5" />
+                    <Volume2 className="h-3.5 w-3.5 text-muted" />
                     <span>Nghe chuẩn</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => speakWord(token.word, language, 0.6)}
-                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-bright text-outline hover:text-on-surface border border-outline-variant/30 text-xs font-medium transition-all cursor-pointer shadow-xs"
+                    className="studio-btn focus-ring"
                     title="Nghe phát âm chậm 0.6x để bắt rõ khẩu hình"
                   >
-                    <Volume1 className="w-3.5 h-3.5 text-secondary" />
+                    <Volume1 className="h-3.5 w-3.5 text-muted" />
                     <span>0.6x</span>
                   </button>
 
@@ -126,56 +126,66 @@ export default function WordPronunciationDrawer({
                     type="button"
                     onClick={() => startPracticeWord && startPracticeWord(token.word)}
                     disabled={isPracticingMic}
-                    className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-95 ${
-                      isPracticingThis
-                        ? 'bg-error-container text-on-error-container animate-pulse'
-                        : 'bg-primary-container text-on-primary-container hover:brightness-110'
-                    }`}
+                    className={`studio-btn focus-ring ${isPracticingThis ? 'text-error' : ''}`}
                     title="Bấm và nói riêng từ này vào micro"
                   >
-                    <Mic className="w-3.5 h-3.5" />
-                    <span>{isPracticingThis ? 'Đang nghe từ...' : 'Luyện nói từ này'}</span>
+                    {isPracticingThis ? (
+                      <span className="h-2 w-2 rounded-full bg-error motion-safe:animate-pulse" />
+                    ) : (
+                      <Mic className="h-3.5 w-3.5 text-muted" />
+                    )}
+                    <span>{isPracticingThis ? 'Đang nghe từ…' : 'Luyện nói từ này'}</span>
                   </button>
                 </div>
               </div>
 
               {/* Comparison Note */}
               {token.status === 'typo' && token.userInput && (
-                <div className="p-2.5 rounded-lg bg-tertiary-container/15 border border-tertiary/30 text-xs flex items-center gap-2">
-                  <span className="text-tertiary font-bold">⚠️ Độ lệch âm:</span>
-                  <span>Bạn đã nói là <strong className="line-through text-tertiary font-bold">"{token.userInput}"</strong> ➔ Cần phát âm là <strong className="text-secondary font-bold">"{token.word}"</strong>.</span>
+                <div className="flex items-center gap-2 rounded bg-warning-bg px-2.5 py-2 text-xs text-warning">
+                  <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    <span className="font-medium">Độ lệch âm:</span>{' '}
+                    Bạn đã nói là <strong className="font-medium line-through">“{token.userInput}”</strong> → Cần phát âm là <strong className="font-medium">“{token.word}”</strong>.
+                  </span>
                 </div>
               )}
 
               {token.status === 'missing' && (
-                <div className="p-2.5 rounded-lg bg-error-container/15 border border-error/30 text-xs flex items-center gap-2">
-                  <span className="text-error font-bold">⚠️ Bị bỏ sót:</span>
-                  <span>Bạn đã quên không phát âm từ <strong className="text-on-surface font-bold">"{token.word}"</strong> này trong câu. Hãy nghe mẫu và luyện đọc lại.</span>
+                <div className="flex items-center gap-2 rounded bg-error-bg px-2.5 py-2 text-xs text-error">
+                  <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    <span className="font-medium">Bị bỏ sót:</span>{' '}
+                    Bạn đã quên không phát âm từ <strong className="font-medium">“{token.word}”</strong> này trong câu. Hãy nghe mẫu và luyện đọc lại.
+                  </span>
                 </div>
               )}
 
               {/* Concrete Phonetic Guidance & Tips */}
-              <div className="p-3 rounded-lg bg-surface-container/60 border border-outline-variant/20 text-xs space-y-1.5">
+              <div className="space-y-1.5 rounded bg-paper-2 p-3 text-xs">
                 {guide?.customTip && (
-                  <p className="text-on-surface leading-relaxed">
-                    <strong className="text-secondary">💡 Mẹo chuẩn từ điển: </strong>
-                    {guide.customTip}
+                  <p className="flex items-start gap-1.5 leading-relaxed text-ink-2">
+                    <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" />
+                    <span>
+                      <strong className="font-medium text-ink">Mẹo chuẩn từ điển: </strong>
+                      {guide.customTip}
+                    </span>
                   </p>
                 )}
 
                 {guide?.matchedRules && guide.matchedRules.length > 0 ? (
                   guide.matchedRules.map((rule, rIdx) => (
-                    <div key={rIdx} className="text-outline leading-relaxed flex items-start gap-1.5">
-                      <span className="text-secondary font-bold shrink-0">•</span>
+                    <div key={rIdx} className="flex items-start gap-1.5 leading-relaxed text-muted">
+                      <ArrowRight className="mt-0.5 h-3 w-3 shrink-0 text-muted" />
                       <div>
-                        <span className="font-semibold text-on-surface">{rule.pattern} ({rule.sound}): </span>
+                        <span className="font-medium text-ink-2">{rule.pattern} ({rule.sound}): </span>
                         <span>{rule.tip}</span>
                       </div>
                     </div>
                   ))
                 ) : (
-                  <p className="text-outline">
-                    💡 Chú ý phát âm tròn môi và dứt khoát các phụ âm cuối.
+                  <p className="flex items-start gap-1.5 text-muted">
+                    <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    <span>Chú ý phát âm tròn môi và dứt khoát các phụ âm cuối.</span>
                   </p>
                 )}
               </div>
@@ -184,22 +194,22 @@ export default function WordPronunciationDrawer({
               {result && (
                 <div className="pt-0.5">
                   {result.success ? (
-                    <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-secondary/15 text-secondary border border-secondary/30 text-xs font-semibold animate-fade-in">
-                      <Check className="w-4 h-4 text-secondary shrink-0" />
+                    <div className="flex items-center gap-2 rounded bg-success-bg px-3 py-2 text-xs font-medium text-success">
+                      <Check className="h-4 w-4 shrink-0" />
                       <span>Xuất sắc! AI đã ghi nhận bạn phát âm chuẩn xác từ „{token.word}“!</span>
                     </div>
                   ) : (
-                    <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-tertiary-container/20 text-tertiary border border-tertiary/40 text-xs animate-fade-in">
+                    <div className="flex items-center justify-between gap-2 rounded bg-warning-bg px-3 py-2 text-xs text-warning">
                       <div className="flex items-center gap-1.5">
-                        <AlertTriangle className="w-4 h-4 shrink-0" />
+                        <AlertTriangle className="h-4 w-4 shrink-0" />
                         <span>
-                          Chưa khớp: AI nghe là <strong>"{result.recognized}"</strong>. Hãy bấm nút <strong>Nghe chậm 0.6x</strong> và bấm mic thử lại nhé!
+                          Chưa khớp: AI nghe là <strong className="font-medium">“{result.recognized}”</strong>. Hãy bấm nút <strong className="font-medium">Nghe chậm 0.6x</strong> và bấm mic thử lại nhé!
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => startPracticeWord && startPracticeWord(token.word)}
-                        className="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-bright text-on-surface font-semibold text-[11px] shrink-0 border border-outline-variant/30 cursor-pointer"
+                        className="studio-btn focus-ring shrink-0"
                       >
                         Nói lại
                       </button>

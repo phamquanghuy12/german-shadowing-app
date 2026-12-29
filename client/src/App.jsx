@@ -13,6 +13,7 @@ import {
   getUserAlphabetReviewProgress, migrateLegacyDataIfApplicable
 } from './utils/userStorage';
 import { AlertCircle } from 'lucide-react';
+import { readDeepLinkParams, syncActiveVideoToHub } from './utils/hubBridge';
 
 // Lazy-load secondary tabs to minimize initial bundle size and speed up page load
 const StudyHistoryTab = lazy(() => import('./components/history/StudyHistoryTab'));
@@ -21,9 +22,9 @@ const AlphabetTab = lazy(() => import('./components/alphabet/AlphabetTab'));
 const SpeakingCoachTab = lazy(() => import('./components/speaking/SpeakingCoachTab'));
 
 const TabLoadingFallback = () => (
-  <div className="flex flex-col items-center justify-center py-24 gap-3 text-outline">
-    <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-    <span className="text-xs font-medium">Đang tải dữ liệu...</span>
+  <div className="flex flex-col items-center justify-center py-24 gap-3 text-muted">
+    <div className="w-8 h-8 border-2 border-rule border-t-accent rounded-full motion-safe:animate-spin" />
+    <span className="text-xs font-medium">Đang tải dữ liệu…</span>
   </div>
 );
 
@@ -132,12 +133,14 @@ export default function App() {
     updateStudyHistory(video, 0);
   };
 
-  // Auto-resume last studied video on initial mount if available
+  // Auto-resume from Hub deep-link query params or last studied video
   useEffect(() => {
-    if (!currentVideo && studyHistory && studyHistory.length > 0) {
-      handleLoadVideo(studyHistory[0].videoId, studyHistory[0].language, false, syncProgressOnLoad);
-    }
+    const { videoId, mode } = readDeepLinkParams();
+    if (mode) setStudyMode(mode);
+    if (videoId) { setMainTab('studio'); handleLoadVideo(videoId, userSettings.selectedLang || 'de', false, syncProgressOnLoad); return; }
+    if (!currentVideo && studyHistory?.length > 0) handleLoadVideo(studyHistory[0].videoId, studyHistory[0].language, false, syncProgressOnLoad);
   }, []);
+  useEffect(() => { syncActiveVideoToHub(currentVideo, studyMode, completedSentenceIds.size, gamificationData?.streak?.currentStreak); }, [currentVideo?.videoId, currentVideo?.title, currentVideo?.sentences?.length, studyMode, completedSentenceIds.size, gamificationData?.streak?.currentStreak]);
 
   const handleSelectUser = (user) => {
     if (!user || !user.username) return;
@@ -167,7 +170,7 @@ export default function App() {
     setAlphabetReviewProgress(getUserAlphabetReviewProgress(user.username));
     setIsUserModalOpen(false);
     setActiveReward({
-      icon: user.avatar || '🦊',
+      icon: user.avatar || '',
       title: `Xin chào, ${user.username}!`,
       message: `Đã khôi phục cài đặt riêng và tiến độ học của bạn.`,
       xpGained: 0
@@ -216,9 +219,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070b14] text-[#dfe2f0] font-sans flex flex-col relative selection:bg-primary selection:text-on-primary overflow-x-hidden">
-      <div className="pointer-events-none fixed inset-0 z-0 opacity-30 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(128,131,255,0.12),rgba(255,255,255,0))]"></div>
-      <div className="pointer-events-none fixed -top-32 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-[140px]"></div>
+    <div className="min-h-screen bg-paper text-ink font-body flex flex-col relative overflow-x-clip">
 
       {/* Persistent Left Sidebar Navigation */}
       <AppSidebar
@@ -231,7 +232,7 @@ export default function App() {
       />
 
       {/* Main Content Area (offset by Sidebar width on desktop) */}
-      <div className={`flex-1 flex flex-col min-w-0 transition-all duration-300 ${
+      <div className={`flex-1 flex flex-col min-w-0 transition-[padding] duration-300 ${
         isSidebarCollapsed ? 'lg:pl-20' : 'lg:pl-64'
       }`}>
         <Header
@@ -251,7 +252,7 @@ export default function App() {
 
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 relative z-10">
         {errorMessage && (
-          <div className="mb-4 p-3.5 rounded-xl bg-error-container/30 border border-error/50 flex flex-wrap items-center justify-between gap-3 text-error text-xs animate-shake">
+          <div className="mb-4 p-3.5 rounded-card bg-error-bg border border-error-border flex flex-wrap items-center justify-between gap-3 text-error text-xs">
             <div className="flex items-center gap-2 flex-1 min-w-0">
               <AlertCircle className="w-4 h-4 text-error shrink-0" />
               <span>{errorMessage}</span>
@@ -260,13 +261,14 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setIsCustomTranscriptOpen(true)}
-                className="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface hover:bg-surface-bright text-[11px] font-semibold border border-outline-variant/40 transition-all cursor-pointer"
+                className="studio-btn text-xs focus-ring"
               >
                 Nhập phụ đề thủ công
               </button>
               <button
+                type="button"
                 onClick={() => setErrorMessage(null)}
-                className="text-xs text-outline hover:text-on-surface cursor-pointer px-1"
+                className="studio-btn-ghost text-xs focus-ring"
               >
                 Đóng
               </button>

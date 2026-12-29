@@ -3,12 +3,12 @@ import {
   GraduationCap,
   Play,
   Search,
-  Sparkles,
   CheckCircle2,
   BookOpen,
   ArrowRight,
   ChevronRight,
-  Languages
+  Languages,
+  X
 } from 'lucide-react';
 import { NICOS_WEG_PLAYLIST } from '../../data/nicosWegPlaylist.js';
 import { EASY_GERMAN_PLAYLIST } from '../../data/easyGermanPlaylist.js';
@@ -54,7 +54,7 @@ export default function LessonsTab({
       id: 'A1',
       title: 'Trình độ A1',
       subtitle: 'Nicos Weg & Easy German',
-      lang: '🇩🇪 Đức',
+      lang: 'DE',
       desc: 'Người mới bắt đầu từ con số 0 (DW & Đường phố)',
       status: 'available',
       badge: '90 tập đầy đủ',
@@ -65,7 +65,7 @@ export default function LessonsTab({
       id: 'A2',
       title: 'Trình độ A2',
       subtitle: 'Sơ trung cấp',
-      lang: '🇩🇪 Đức',
+      lang: 'DE',
       desc: 'Giao tiếp hàng ngày & công sở',
       status: 'preview',
       badge: 'Sắp ra mắt',
@@ -76,7 +76,7 @@ export default function LessonsTab({
       id: 'B1',
       title: 'Trình độ B1',
       subtitle: 'Trung cấp B1',
-      lang: '🇩🇪 Đức',
+      lang: 'DE',
       desc: 'Luyện thi chứng chỉ & định cư',
       status: 'coming_soon',
       badge: 'Lộ trình 2025',
@@ -87,7 +87,7 @@ export default function LessonsTab({
       id: 'EN',
       title: 'Tiếng Anh',
       subtitle: 'English Daily',
-      lang: '🇬🇧 Anh',
+      lang: 'EN',
       desc: 'Shadowing & Dictation chuẩn',
       status: 'available',
       badge: 'Bổ trợ',
@@ -106,7 +106,7 @@ export default function LessonsTab({
   ];
 
   const a2PreviewLessons = [
-    { id: 'a2_1', title: 'A2 - Bài 1: Đặt bàn và gọi món tại quán ăn Đức', description: 'Luyện cấu trúc nhã nhặn "Ich möchte gern...", "Könnten Sie bitte...", thì quá khứ Perfekt.', sentencesCount: 28, author: 'PolyGlot Curriculum', videoId: 'dC6ZGLzdaTs' },
+    { id: 'a2_1', title: 'A2 - Bài 1: Đặt bàn và gọi món tại quán ăn Đức', description: 'Luyện cấu trúc nhã nhặn "Ich möchte gern…", "Könnten Sie bitte…", thì quá khứ Perfekt.', sentencesCount: 28, author: 'PolyGlot Curriculum', videoId: 'dC6ZGLzdaTs' },
     { id: 'a2_2', title: 'A2 - Bài 2: Hỏi đường và phương tiện công cộng tại Berlin', description: 'Làm chủ giới từ chỉ phương hướng (nach, zu, an, in) và cách hỏi đường tự nhiên.', sentencesCount: 32, author: 'PolyGlot Curriculum', videoId: 'SrcZ2ud4T3o' }
   ];
 
@@ -148,32 +148,31 @@ export default function LessonsTab({
   }, [selectedStage, searchQuery]);
 
   return (
-    <div className="w-full max-w-6xl mx-auto space-y-6 animate-fade-in">
-      {/* Top Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-surface-container via-surface-container/90 to-surface-container-high border border-outline-variant/30 p-6 sm:p-8 shadow-xl">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/20 text-secondary border border-secondary/30 text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5 text-secondary" />
+    <div className="w-full max-w-6xl mx-auto space-y-8">
+      {/* Editorial Header */}
+      <header className="studio-proof border-b border-rule px-4 sm:px-6 py-8">
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <p className="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
+              <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Thư viện giáo trình chuẩn Châu Âu (CEFR)</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-headline font-black text-on-surface tracking-tight">
+            </p>
+            <h1 className="font-display font-normal tracking-tight text-ink text-3xl sm:text-4xl leading-tight">
               Lộ trình bài học Tiếng Đức & Tiếng Anh
             </h1>
-            <p className="text-xs sm:text-sm text-outline leading-relaxed">
+            <p className="text-sm text-ink-2 leading-relaxed">
               Trọn bộ 76 tập giáo trình phim Nicos Weg (Deutsche Welle) từ vỡ lòng A1 đến nâng cao, đi kèm phụ đề đối soát từng câu.
             </p>
 
-            <div className="flex items-center gap-4 pt-2 text-xs text-outline">
-              <div className="flex items-center gap-1.5">
-                <GraduationCap className="w-4 h-4 text-secondary" />
-                <span><strong className="text-on-surface">80</strong> bài học có sẵn</span>
-              </div>
-              <span>•</span>
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                <span className="font-semibold text-on-surface">{completedVideoIds.length}</span> bài đã học
-              </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+                <span><strong className="font-medium text-ink tabular-nums">80</strong> bài học có sẵn</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-success" aria-hidden="true" />
+                <span><strong className="font-medium text-ink tabular-nums">{completedVideoIds.length}</strong> bài đã học</span>
+              </span>
             </div>
           </div>
 
@@ -181,14 +180,14 @@ export default function LessonsTab({
             <button
               type="button"
               onClick={onBackToStudio}
-              className="shrink-0 flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-headline font-semibold text-xs border border-outline-variant/40 transition-all cursor-pointer shadow-xs hover:scale-105"
+              className="studio-btn focus-ring shrink-0"
             >
               <span>Vào phòng luyện tập</span>
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>
           )}
         </div>
-      </div>
+      </header>
 
       {/* Level Selection Tabs */}
       <LessonLevelSelector
@@ -199,23 +198,21 @@ export default function LessonsTab({
 
       {/* Quick link to Alphabet & Pronunciation if available */}
       {onOpenAlphabet && (
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-secondary/15 via-surface-container-high/80 to-surface-container-low border border-secondary/30 shadow-xs">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-secondary/20 flex items-center justify-center text-secondary shrink-0">
-              <Languages className="w-4 h-4" />
-            </div>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-rule pb-5">
+          <div className="flex items-start gap-3">
+            <Languages className="w-4 h-4 text-ink-2 mt-0.5 shrink-0" aria-hidden="true" />
             <div>
-              <div className="text-xs font-bold text-on-surface">Khởi đầu từ con số 0: Bảng chữ cái & Âm khó (ABC)</div>
-              <div className="text-[11px] text-on-surface-variant">Học cách phát âm 41 âm vị, mẹo khẩu hình Ä, Ö, Ü, ß và bài ôn luyện mỗi ngày</div>
+              <div className="text-sm font-medium text-ink">Khởi đầu từ con số 0: Bảng chữ cái & Âm khó (ABC)</div>
+              <div className="text-xs text-muted">Học cách phát âm 41 âm vị, mẹo khẩu hình Ä, Ö, Ü, ß và bài ôn luyện mỗi ngày</div>
             </div>
           </div>
           <button
             type="button"
             onClick={onOpenAlphabet}
-            className="px-3.5 py-1.5 rounded-xl bg-secondary text-on-secondary text-xs font-bold hover:brightness-110 flex items-center gap-1.5 cursor-pointer shrink-0 shadow-xs"
+            className="studio-btn focus-ring shrink-0"
           >
             <span>Học Bảng chữ cái</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
       )}
@@ -243,17 +240,17 @@ export default function LessonsTab({
           ) : (
             <>
               {/* A1 Header info */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 rounded-2xl bg-surface-container/70 border border-outline-variant/30">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-secondary text-on-secondary">
-                      DEUTSCHE WELLE A1
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-b border-rule pb-5">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded bg-paper-2 px-2 py-0.5 text-[11px] font-medium text-ink-2">
+                      Deutsche Welle A1
                     </span>
-                    <h2 className="text-sm sm:text-base font-headline font-bold text-on-surface">
-                      Nicos Weg – Einfach Deutsch lernen (76 tập đầy đủ)
+                    <h2 className="font-display font-normal tracking-tight text-ink text-xl sm:text-2xl">
+                      Nicos Weg: Einfach Deutsch lernen (76 tập đầy đủ)
                     </h2>
                   </div>
-                  <p className="text-xs text-outline">
+                  <p className="text-sm text-muted">
                     Đã nạp sẵn 100% phụ đề tiếng Đức chuẩn. Bạn có thể bấm vào bất kỳ tập nào để học ngay lập tức.
                   </p>
                 </div>
@@ -264,9 +261,9 @@ export default function LessonsTab({
                     const ep1 = NICOS_WEG_PLAYLIST.episodes.find(e => e.episodeNumber === 1);
                     if (ep1) onSelectEpisode(ep1);
                   }}
-                  className="shrink-0 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-secondary to-primary text-on-primary font-bold text-xs shadow-md shadow-secondary/20 hover:scale-105 transition-all cursor-pointer"
+                  className="studio-btn-primary focus-ring shrink-0"
                 >
-                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
                   <span>Bắt đầu từ Tập 1: Hallo!</span>
                 </button>
               </div>
@@ -275,46 +272,50 @@ export default function LessonsTab({
               <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                   <div className="relative flex-1 max-w-md">
-                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-outline" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none" aria-hidden="true" />
                     <input
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Tìm theo số tập hoặc tên bài (VD: Hallo, Tập 5, Essen, Wohnung)..."
-                      className="w-full bg-surface-container-low border border-outline-variant/40 focus:border-secondary rounded-xl pl-10 pr-4 py-2 text-xs text-on-surface placeholder:text-outline focus:outline-none transition-all shadow-xs"
+                      placeholder="Tìm theo số tập hoặc tên bài (VD: Hallo, Tập 5, Essen, Wohnung)…"
+                      className="studio-input focus-ring w-full pl-9 pr-9 text-xs text-ink"
                     />
                     {searchQuery && (
                       <button
                         type="button"
                         onClick={() => setSearchQuery('')}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-outline hover:text-on-surface"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded text-muted hover:text-ink transition-colors focus-ring cursor-pointer"
+                        aria-label="Xóa tìm kiếm"
                       >
-                        ✕
+                        <X className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                     )}
                   </div>
 
-                  <div className="text-xs text-outline font-medium text-right">
-                    Hiển thị <span className="font-bold text-on-surface">{filteredA1Episodes.length}</span> / {NICOS_WEG_PLAYLIST.episodes.length} tập
+                  <div className="text-xs text-muted font-medium text-right tabular-nums">
+                    Hiển thị <span className="font-medium text-ink">{filteredA1Episodes.length}</span> / {NICOS_WEG_PLAYLIST.episodes.length} tập
                   </div>
                 </div>
 
-                {/* Stages pills */}
-                <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-                  {stageOptions.map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setSelectedStage(opt.id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                        selectedStage === opt.id
-                          ? 'bg-secondary-container text-on-secondary-container shadow-xs'
-                          : 'bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high border border-outline-variant/30'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
+                {/* Stages tabs */}
+                <div className="flex items-center gap-1 overflow-x-auto border-b border-rule">
+                  {stageOptions.map((opt) => {
+                    const isActive = selectedStage === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setSelectedStage(opt.id)}
+                        className={`-mb-px border-b-2 px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors focus-ring cursor-pointer ${
+                          isActive
+                            ? 'border-accent text-ink'
+                            : 'border-transparent text-muted hover:text-ink'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -333,16 +334,16 @@ export default function LessonsTab({
               </div>
 
               {filteredA1Episodes.length === 0 && (
-                <div className="p-12 text-center rounded-2xl bg-surface-container-low border border-outline-variant/30 space-y-3">
-                  <BookOpen className="w-8 h-8 text-outline mx-auto" />
-                  <h3 className="text-sm font-semibold text-on-surface">Không tìm thấy tập nào</h3>
-                  <p className="text-xs text-outline max-w-sm mx-auto">
+                <div className="space-y-3 border border-rule bg-paper-2 p-12 text-center">
+                  <BookOpen className="w-8 h-8 text-muted mx-auto" aria-hidden="true" />
+                  <h3 className="font-display font-normal tracking-tight text-ink text-lg">Không tìm thấy tập nào</h3>
+                  <p className="text-sm text-muted max-w-sm mx-auto">
                     Không có tập phim nào khớp với từ khóa "{searchQuery}". Bạn hãy thử tìm với từ khác hoặc xóa bộ lọc.
                   </p>
                   <button
                     type="button"
                     onClick={() => { setSearchQuery(''); setSelectedStage('all'); }}
-                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface-container-high text-secondary hover:bg-surface-bright"
+                    className="studio-btn focus-ring"
                   >
                     Xóa bộ lọc
                   </button>

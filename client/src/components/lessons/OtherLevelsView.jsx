@@ -11,16 +11,16 @@ export default function OtherLevelsView({
   if (activeLevel === 'A2') {
     return (
       <div className="space-y-6">
-        <div className="p-6 rounded-3xl bg-gradient-to-r from-secondary/15 via-surface-container-high to-surface-container border border-secondary/30 space-y-3">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-secondary text-on-secondary">
-              TRÌNH ĐỘ A2
+        <div className="space-y-2 border-b border-rule pb-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded bg-paper-2 px-2 py-0.5 text-[11px] font-medium text-ink-2">
+              Trình độ A2
             </span>
-            <h2 className="text-base sm:text-lg font-headline font-bold text-on-surface">
-              Nicos Weg A2 – Giao tiếp nâng cao & Công sở
+            <h2 className="font-display font-normal tracking-tight text-ink text-xl sm:text-2xl">
+              Nicos Weg A2: Giao tiếp nâng cao & Công sở
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-on-surface-variant max-w-3xl leading-relaxed">
+          <p className="text-sm text-ink-2 max-w-3xl leading-relaxed">
             Trình độ A2 giúp bạn làm chủ các thì quá khứ (Perfekt, Präteritum), mệnh đề phụ (weil, dass, wenn), so sánh tính từ và hội thoại thường nhật tại Đức. Dưới đây là các bài học mẫu bạn có thể trải nghiệm ngay:
           </p>
         </div>
@@ -28,31 +28,32 @@ export default function OtherLevelsView({
         {/* A2 Sample Lessons */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {a2PreviewLessons.map((lesson) => (
-            <div
+            <button
+              type="button"
               key={lesson.id}
               onClick={() => onSelectLesson && onSelectLesson({ videoId: lesson.videoId, language: 'de' })}
-              className="p-4 rounded-2xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 hover:border-secondary/40 transition-all cursor-pointer group shadow-xs hover:scale-[1.01]"
+              className="group flex flex-col justify-between gap-2 rounded border border-rule bg-paper-hi p-4 text-left transition-colors hover:border-ink focus-ring cursor-pointer"
             >
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-secondary/15 text-secondary border border-secondary/20">
-                  🇩🇪 A2 Chuẩn
+              <div className="flex w-full items-center justify-between gap-2">
+                <span className="rounded bg-paper-2 px-2 py-0.5 text-[11px] font-medium text-ink-2">
+                  DE, A2 chuẩn
                 </span>
-                <span className="text-xs text-outline font-medium">{lesson.sentencesCount} câu</span>
+                <span className="text-xs text-muted font-medium tabular-nums">{lesson.sentencesCount} câu</span>
               </div>
-              <h3 className="text-sm font-headline font-bold text-on-surface group-hover:text-primary transition-colors mb-1">
+              <h3 className="font-display font-normal tracking-tight text-ink text-lg leading-snug">
                 {lesson.title}
               </h3>
-              <p className="text-xs text-outline leading-relaxed mb-3">
+              <p className="text-xs text-muted leading-relaxed">
                 {lesson.description}
               </p>
-              <div className="flex items-center justify-between text-xs font-semibold text-secondary pt-2 border-t border-outline-variant/20">
+              <div className="flex w-full items-center justify-between border-t border-rule pt-2 text-xs font-medium text-ink-2">
                 <span>{lesson.author}</span>
-                <span className="flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                <span className="flex items-center gap-1 group-hover:text-ink transition-colors">
                   Luyện tập ngay
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
                 </span>
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </div>
@@ -62,32 +63,32 @@ export default function OtherLevelsView({
   if (activeLevel === 'B1') {
     return (
       <div className="space-y-6">
-        <div className="p-6 rounded-3xl bg-gradient-to-r from-primary/15 via-surface-container-high to-surface-container border border-primary/30 space-y-3">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary text-on-primary">
-              TRÌNH ĐỘ B1
+        <div className="space-y-2 border-b border-rule pb-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded bg-paper-2 px-2 py-0.5 text-[11px] font-medium text-ink-2">
+              Trình độ B1
             </span>
-            <h2 className="text-base sm:text-lg font-headline font-bold text-on-surface">
+            <h2 className="font-display font-normal tracking-tight text-ink text-xl sm:text-2xl">
               Nicos Weg B1 & Deutsch im Job
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-on-surface-variant max-w-3xl leading-relaxed">
+          <p className="text-sm text-ink-2 max-w-3xl leading-relaxed">
             Trình độ B1 chuẩn bị cho bạn chứng chỉ Goethe-Zertifikat B1 hoặc telc Deutsch B1 để xin việc, học nghề (Ausbildung) và định cư tại Đức.
           </p>
         </div>
 
-        <div className="p-8 rounded-2xl bg-surface-container-low border border-outline-variant/30 text-center space-y-3">
-          <Award className="w-10 h-10 text-primary mx-auto opacity-70" />
-          <h3 className="text-sm font-bold text-on-surface">Cấp độ B1 đang trong kế hoạch phát hành</h3>
-          <p className="text-xs text-outline max-w-md mx-auto">
+        <div className="space-y-3 rounded border border-rule bg-paper-2 p-8 text-center">
+          <Award className="w-8 h-8 text-muted mx-auto" aria-hidden="true" />
+          <h3 className="font-display font-normal tracking-tight text-ink text-lg">Cấp độ B1 đang trong kế hoạch phát hành</h3>
+          <p className="text-sm text-muted max-w-md mx-auto">
             Hãy hoàn thành thật tốt 76 tập cấp độ A1 để xây dựng nền tảng từ vựng và ngữ pháp vững chắc trước khi tiến lên B1 nhé!
           </p>
           <button
             type="button"
             onClick={() => setActiveLevel && setActiveLevel('A1')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-secondary text-on-secondary font-bold text-xs shadow-xs hover:scale-105 transition-all cursor-pointer"
+            className="studio-btn focus-ring"
           >
-            <GraduationCap className="w-4 h-4" />
+            <GraduationCap className="w-4 h-4" aria-hidden="true" />
             <span>Chuyển về học Trình độ A1</span>
           </button>
         </div>
@@ -98,47 +99,48 @@ export default function OtherLevelsView({
   if (activeLevel === 'EN') {
     return (
       <div className="space-y-6">
-        <div className="p-6 rounded-3xl bg-gradient-to-r from-primary/15 via-surface-container-high to-surface-container border border-primary/30 space-y-3">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary text-on-primary">
-              ENGLISH DAILY
+        <div className="space-y-2 border-b border-rule pb-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded bg-paper-2 px-2 py-0.5 text-[11px] font-medium text-ink-2">
+              English Daily
             </span>
-            <h2 className="text-base sm:text-lg font-headline font-bold text-on-surface">
+            <h2 className="font-display font-normal tracking-tight text-ink text-xl sm:text-2xl">
               Luyện nói đuổi & Nghe chép Tiếng Anh thực tế
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-on-surface-variant max-w-3xl leading-relaxed">
-            Các bài học đàm thoại tiếng Anh bản xứ với ngữ điệu chuẩn Anh - Mỹ, phù hợp luyện shadowing và dictation hàng ngày.
+          <p className="text-sm text-ink-2 max-w-3xl leading-relaxed">
+            Các bài học đàm thoại tiếng Anh bản xứ với ngữ điệu chuẩn Anh/Mỹ, phù hợp luyện shadowing và dictation hàng ngày.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {englishLessons.map((lesson) => (
-            <div
+            <button
+              type="button"
               key={lesson.id}
               onClick={() => onSelectLesson && onSelectLesson({ videoId: lesson.videoId, language: 'en' })}
-              className="p-4 rounded-2xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 hover:border-primary/40 transition-all cursor-pointer group shadow-xs hover:scale-[1.01]"
+              className="group flex flex-col justify-between gap-2 rounded border border-rule bg-paper-hi p-4 text-left transition-colors hover:border-ink focus-ring cursor-pointer"
             >
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-primary/15 text-primary border border-primary/20">
-                  🇬🇧 English Daily
+              <div className="flex w-full items-center justify-between gap-2">
+                <span className="rounded bg-paper-2 px-2 py-0.5 text-[11px] font-medium text-ink-2">
+                  EN, English Daily
                 </span>
-                <span className="text-xs text-outline font-medium">{lesson.sentencesCount} câu</span>
+                <span className="text-xs text-muted font-medium tabular-nums">{lesson.sentencesCount} câu</span>
               </div>
-              <h3 className="text-sm font-headline font-bold text-on-surface group-hover:text-primary transition-colors mb-1">
+              <h3 className="font-display font-normal tracking-tight text-ink text-lg leading-snug">
                 {lesson.title}
               </h3>
-              <p className="text-xs text-outline leading-relaxed mb-3">
+              <p className="text-xs text-muted leading-relaxed">
                 {lesson.description}
               </p>
-              <div className="flex items-center justify-between text-xs font-semibold text-primary pt-2 border-t border-outline-variant/20">
+              <div className="flex w-full items-center justify-between border-t border-rule pt-2 text-xs font-medium text-ink-2">
                 <span>{lesson.author}</span>
-                <span className="flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                <span className="flex items-center gap-1 group-hover:text-ink transition-colors">
                   Luyện tập ngay
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
                 </span>
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </div>

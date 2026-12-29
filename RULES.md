@@ -63,8 +63,8 @@ german_shadowing/
 - **Quy chuẩn màu sắc giống danh từ (Gender Color Scheme)**:
   - Giống đực (`der`): Màu Xanh lam (`blue`)
   - Giống cái (`die`): Màu Hồng/Đỏ hồng (`rose`/`pink`)
-  - Giống trung (`das`): Màu Vàng hổ phách (`amber`/`yellow`)
-  - Số nhiều: Màu Xanh ngọc lục bảo (`emerald`/`green`)
+  - Giống trung (`das`): Màu Xanh ngọc lục bảo (`emerald`/`green`)
+  - Số nhiều: Màu Tím (`purple`)
 
 ### 2.4. Điều khiển Player & Media
 - Thành phần `YouTubePlayer.jsx` sử dụng `forwardRef` và `useImperativeHandle` để expose các hàm gọi trực tiếp: `seekTo(seconds)`, `play()`, `pause()`, `replaySegment()`, `setSpeed(speed)`.

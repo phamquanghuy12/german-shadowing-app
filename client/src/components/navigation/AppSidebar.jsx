@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   Headphones, Home, Flame, Languages, Bookmark, ChevronLeft,
   ChevronRight, ChevronDown, Mic, PenTool, BookOpen, History,
-  Trophy, Settings, X, Sparkles, GraduationCap
+  Trophy, Settings, X, Sparkles, GraduationCap, User
 } from 'lucide-react';
 
 export default function AppSidebar({
@@ -43,41 +43,45 @@ export default function AppSidebar({
   const isSkillsActive = activeTab === 'speaking_coach' || activeTab === 'lessons' || activeTab === 'playlist' ||
     (activeTab === 'studio' && (studyMode === 'shadowing' || studyMode === 'dictation'));
 
+  const navClass = (active) => `w-full flex items-center gap-3 py-2.5 rounded-card text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-ring border-l-2 ${isCollapsed ? 'justify-center px-0' : 'px-3'} ${active ? 'border-accent bg-paper-hi text-ink' : 'border-transparent text-ink-2 hover:bg-paper-3 hover:text-ink'}`;
+  const subClass = (active) => `w-full flex items-center gap-2.5 py-2 rounded-card text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-ring border-l-2 ${isCollapsed ? 'justify-center px-0' : 'pl-3 pr-2'} ${active ? 'border-accent bg-paper-hi text-ink' : 'border-transparent text-ink-2 hover:bg-paper-3 hover:text-ink'}`;
+  const badgeClass = 'text-[10px] font-medium px-1.5 py-0.5 rounded-card bg-paper-3 text-ink-2 tabular-nums shrink-0';
+
   return (
     <>
       {/* Mobile Backdrop Overlay */}
       {isMobileOpen && (
         <div
           onClick={onCloseMobile}
-          className="fixed inset-0 z-40 bg-black/70 backdrop-blur-xs lg:hidden animate-in fade-in duration-200"
+          className="fixed inset-0 z-40 bg-scrim lg:hidden"
           aria-hidden="true"
         />
       )}
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-[#070b14]/95 backdrop-blur-2xl border-r border-outline-variant/30 transition-all duration-300 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-paper-2 border-r border-rule transition-transform motion-reduce:transition-none duration-200 ${
           isMobileOpen
-            ? 'translate-x-0 w-72 shadow-2xl'
+            ? 'translate-x-0 w-72'
             : '-translate-x-full lg:translate-x-0'
         } ${isCollapsed ? 'lg:w-20' : 'lg:w-64'}`}
       >
         {/* Header / Brand Logo */}
-        <div className="h-16 flex items-center justify-between px-3.5 border-b border-outline-variant/20 shrink-0">
+        <div className="h-16 flex items-center justify-between px-3.5 border-b border-rule shrink-0">
           <div
             onClick={() => handleNavClick('studio')}
-            className={`flex items-center gap-2.5 cursor-pointer group ${isCollapsed ? 'justify-center w-full' : ''}`}
+            className={`flex items-center gap-2.5 cursor-pointer ${isCollapsed ? 'justify-center w-full' : ''}`}
             title="PolyGlot Studio"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-inverse-primary to-secondary flex items-center justify-center shadow-md shadow-primary-container/20 group-hover:scale-105 transition-transform shrink-0">
-              <Headphones className="w-4 h-4 text-on-primary" />
+            <div className="w-9 h-9 rounded-card border border-rule bg-paper-hi flex items-center justify-center shrink-0">
+              <Headphones className="w-4 h-4 text-ink" />
             </div>
             {!isCollapsed && (
               <div className="flex flex-col min-w-0">
-                <span className="font-headline font-bold text-sm tracking-tight bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent truncate">
+                <span className="font-display font-normal tracking-tight text-[15px] text-ink truncate">
                   PolyGlot Studio
                 </span>
-                <span className="text-[10px] text-outline font-medium tracking-wide">
+                <span className="text-[10px] text-muted font-medium">
                   German Mastery AI
                 </span>
               </div>
@@ -88,7 +92,7 @@ export default function AppSidebar({
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="hidden lg:flex p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer"
+            className="hidden lg:inline-flex focus-ring p-1.5 rounded-card text-muted hover:text-ink hover:bg-paper-3 transition-colors cursor-pointer"
             title={isCollapsed ? 'Mở rộng menu' : 'Thu nhỏ menu'}
           >
             {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -98,7 +102,7 @@ export default function AppSidebar({
           <button
             type="button"
             onClick={onCloseMobile}
-            className="flex lg:hidden p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer"
+            className="inline-flex lg:hidden focus-ring p-1.5 rounded-card text-muted hover:text-ink hover:bg-paper-3 transition-colors cursor-pointer"
             title="Đóng menu"
           >
             <X className="w-5 h-5" />
@@ -111,14 +115,10 @@ export default function AppSidebar({
           <button
             type="button"
             onClick={() => handleNavClick('studio')}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'studio' && !studyMode
-                ? 'bg-secondary-container/25 text-on-surface border-l-4 border-secondary shadow-xs'
-                : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
-            } ${isCollapsed ? 'justify-center px-0' : ''}`}
+            className={navClass(activeTab === 'studio' && !studyMode)}
             title="Trang chủ / Studio"
           >
-            <Home className="w-4 h-4 text-secondary shrink-0" />
+            <Home className="w-4 h-4 shrink-0" />
             {!isCollapsed && <span>Trang chủ</span>}
           </button>
 
@@ -126,18 +126,14 @@ export default function AppSidebar({
           <button
             type="button"
             onClick={() => handleNavClick('today')}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high ${
-              isCollapsed ? 'justify-center px-0' : ''
-            }`}
+            className={navClass(false)}
             title="Hôm nay: 5 âm tiêu điểm & Nhiệm vụ ngày"
           >
-            <Flame className="w-4 h-4 text-tertiary shrink-0" />
+            <Flame className="w-4 h-4 shrink-0" />
             {!isCollapsed && (
               <div className="flex items-center justify-between flex-1 min-w-0">
                 <span>Hôm nay</span>
-                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-tertiary/20 text-tertiary">
-                  5 âm
-                </span>
+                <span className={badgeClass}>5 âm</span>
               </div>
             )}
           </button>
@@ -146,20 +142,14 @@ export default function AppSidebar({
           <button
             type="button"
             onClick={() => handleNavClick('alphabet')}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'alphabet'
-                ? 'bg-secondary-container/25 text-on-surface border-l-4 border-secondary shadow-xs'
-                : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
-            } ${isCollapsed ? 'justify-center px-0' : ''}`}
+            className={navClass(activeTab === 'alphabet')}
             title="Bắt đầu từ 0: Bảng chữ cái ABC & Umlaute"
           >
-            <Languages className="w-4 h-4 text-secondary shrink-0" />
+            <Languages className="w-4 h-4 shrink-0" />
             {!isCollapsed && (
               <div className="flex items-center justify-between flex-1 min-w-0">
                 <span>Bắt đầu từ 0</span>
-                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-secondary/15 text-secondary">
-                  ABC
-                </span>
+                <span className={badgeClass}>ABC</span>
               </div>
             )}
           </button>
@@ -168,19 +158,15 @@ export default function AppSidebar({
           <button
             type="button"
             onClick={() => handleNavClick('vocab')}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high ${
-              isCollapsed ? 'justify-center px-0' : ''
-            }`}
+            className={navClass(false)}
             title="Sổ từ vựng cá nhân"
           >
-            <Bookmark className="w-4 h-4 text-tertiary shrink-0" />
+            <Bookmark className="w-4 h-4 shrink-0" />
             {!isCollapsed && (
               <div className="flex items-center justify-between flex-1 min-w-0">
                 <span>Từ vựng</span>
                 {savedVocabCount > 0 && (
-                  <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-tertiary-container text-on-tertiary-container shadow-xs">
-                    {savedVocabCount}
-                  </span>
+                  <span className={badgeClass}>{savedVocabCount}</span>
                 )}
               </div>
             )}
@@ -192,18 +178,18 @@ export default function AppSidebar({
               <button
                 type="button"
                 onClick={() => setIsSkillsExpanded(!isSkillsExpanded)}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  isSkillsActive ? 'text-secondary bg-surface-container-low' : 'text-outline hover:text-on-surface'
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-card text-xs font-medium transition-colors cursor-pointer focus-ring ${
+                  isSkillsActive ? 'text-ink bg-paper-hi' : 'text-muted hover:text-ink hover:bg-paper-3'
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-secondary" />
-                  <span className="uppercase tracking-wider text-[11px]">Kỹ năng</span>
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Kỹ năng</span>
                 </div>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isSkillsExpanded ? 'rotate-180' : ''}`} />
               </button>
             ) : (
-              <div className="my-1 border-t border-outline-variant/30" />
+              <div className="my-1 border-t border-rule" />
             )}
 
             {/* Sub-items under Kỹ năng */}
@@ -213,14 +199,10 @@ export default function AppSidebar({
                 <button
                   type="button"
                   onClick={() => handleNavClick('studio', 'shadowing')}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    activeTab === 'studio' && studyMode === 'shadowing'
-                      ? 'bg-secondary-container/25 text-secondary border-l-3 border-secondary font-bold'
-                      : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
-                  } ${isCollapsed ? 'justify-center px-0' : ''}`}
+                  className={subClass(activeTab === 'studio' && studyMode === 'shadowing')}
                   title="Nghe & Nhại giọng (Shadowing)"
                 >
-                  <Headphones className="w-3.5 h-3.5 text-secondary shrink-0" />
+                  <Headphones className="w-3.5 h-3.5 shrink-0" />
                   {!isCollapsed && <span>Nghe (Shadowing)</span>}
                 </button>
 
@@ -228,20 +210,14 @@ export default function AppSidebar({
                 <button
                   type="button"
                   onClick={() => handleNavClick('speaking_coach')}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    activeTab === 'speaking_coach'
-                      ? 'bg-secondary-container/25 text-secondary border-l-3 border-secondary font-bold'
-                      : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
-                  } ${isCollapsed ? 'justify-center px-0' : ''}`}
+                  className={subClass(activeTab === 'speaking_coach')}
                   title="Luyện phát âm AI (Speaking Coach)"
                 >
-                  <Mic className="w-3.5 h-3.5 text-secondary shrink-0" />
+                  <Mic className="w-3.5 h-3.5 shrink-0" />
                   {!isCollapsed && (
                     <div className="flex items-center justify-between flex-1 min-w-0">
                       <span>Nói (Speaking Coach)</span>
-                      <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-md bg-secondary/20 text-secondary">
-                        AI
-                      </span>
+                      <span className={badgeClass}>AI</span>
                     </div>
                   )}
                 </button>
@@ -250,14 +226,10 @@ export default function AppSidebar({
                 <button
                   type="button"
                   onClick={() => handleNavClick('studio', 'dictation')}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    activeTab === 'studio' && studyMode === 'dictation'
-                      ? 'bg-secondary-container/25 text-secondary border-l-3 border-secondary font-bold'
-                      : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
-                  } ${isCollapsed ? 'justify-center px-0' : ''}`}
+                  className={subClass(activeTab === 'studio' && studyMode === 'dictation')}
                   title="Viết (Chép chính tả / Dictation)"
                 >
-                  <PenTool className="w-3.5 h-3.5 text-secondary shrink-0" />
+                  <PenTool className="w-3.5 h-3.5 shrink-0" />
                   {!isCollapsed && <span>Viết (Chép chính tả)</span>}
                 </button>
 
@@ -265,20 +237,14 @@ export default function AppSidebar({
                 <button
                   type="button"
                   onClick={() => handleNavClick('lessons', 'nicos_weg')}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    (activeTab === 'lessons' || activeTab === 'playlist') && activeCurriculum !== 'easy_german'
-                      ? 'bg-secondary-container/25 text-secondary border-l-3 border-secondary font-bold'
-                      : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
-                  } ${isCollapsed ? 'justify-center px-0' : ''}`}
+                  className={subClass((activeTab === 'lessons' || activeTab === 'playlist') && activeCurriculum !== 'easy_german')}
                   title="Nicos Weg (DW) - 80 tập cốt truyện"
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-secondary shrink-0" />
+                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
                   {!isCollapsed && (
                     <div className="flex items-center justify-between flex-1 min-w-0">
                       <span>Nicos Weg (DW)</span>
-                      <span className="text-[9px] font-bold px-1 py-0.2 rounded bg-surface-container text-outline">
-                        80 tập
-                      </span>
+                      <span className={badgeClass}>80 tập</span>
                     </div>
                   )}
                 </button>
@@ -287,20 +253,14 @@ export default function AppSidebar({
                 <button
                   type="button"
                   onClick={() => handleNavClick('lessons', 'easy_german')}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    (activeTab === 'lessons' || activeTab === 'playlist') && activeCurriculum === 'easy_german'
-                      ? 'bg-secondary-container/25 text-secondary border-l-3 border-secondary font-bold'
-                      : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
-                  } ${isCollapsed ? 'justify-center px-0' : ''}`}
+                  className={subClass((activeTab === 'lessons' || activeTab === 'playlist') && activeCurriculum === 'easy_german')}
                   title="Easy German (A1) - 10 tập giao tiếp"
                 >
-                  <GraduationCap className="w-3.5 h-3.5 text-secondary shrink-0" />
+                  <GraduationCap className="w-3.5 h-3.5 shrink-0" />
                   {!isCollapsed && (
                     <div className="flex items-center justify-between flex-1 min-w-0">
                       <span>Easy German (A1)</span>
-                      <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-secondary/15 text-secondary">
-                        10 tập
-                      </span>
+                      <span className={badgeClass}>10 tập</span>
                     </div>
                   )}
                 </button>
@@ -308,27 +268,21 @@ export default function AppSidebar({
             )}
           </div>
 
-          <div className="my-2 border-t border-outline-variant/20" />
+          <div className="my-2 border-t border-rule" />
 
           {/* 6. Lịch sử học tập */}
           <button
             type="button"
             onClick={() => handleNavClick('history')}
-            className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'history'
-                ? 'bg-secondary-container/25 text-on-surface border-l-4 border-secondary shadow-xs'
-                : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
-            } ${isCollapsed ? 'justify-center px-0' : ''}`}
+            className={navClass(activeTab === 'history')}
             title="Lịch sử bài học đã luyện"
           >
-            <History className="w-4 h-4 text-outline shrink-0" />
+            <History className="w-4 h-4 shrink-0" />
             {!isCollapsed && (
               <div className="flex items-center justify-between flex-1 min-w-0">
                 <span>Lịch sử bài học</span>
                 {historyCount > 0 && (
-                  <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-surface-container text-outline">
-                    {historyCount}
-                  </span>
+                  <span className={badgeClass}>{historyCount}</span>
                 )}
               </div>
             )}
@@ -338,40 +292,38 @@ export default function AppSidebar({
           <button
             type="button"
             onClick={() => handleNavClick('gamification')}
-            className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high ${
-              isCollapsed ? 'justify-center px-0' : ''
-            }`}
+            className={navClass(false)}
             title="Thành tích, Cấp độ Level & Huy hiệu"
           >
-            <Trophy className="w-4 h-4 text-tertiary shrink-0" />
+            <Trophy className="w-4 h-4 shrink-0" />
             {!isCollapsed && <span>Thành tích & Level</span>}
           </button>
         </div>
 
         {/* Footer User Profile Pill */}
-        <div className="p-3 border-t border-outline-variant/20 shrink-0 bg-surface-container-lowest/50">
+        <div className="p-3 border-t border-rule shrink-0">
           <button
             type="button"
             onClick={() => handleNavClick('profile')}
-            className={`w-full flex items-center gap-2.5 p-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 transition-all cursor-pointer text-left ${
-              isCollapsed ? 'justify-center p-2' : ''
+            className={`w-full flex items-center gap-2.5 p-2 rounded-card bg-paper-hi hover:bg-paper-3 border border-rule transition-colors cursor-pointer text-left focus-ring ${
+              isCollapsed ? 'justify-center' : ''
             }`}
             title={`Người dùng: ${currentUser?.username || 'Khách'}`}
           >
-            <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-xs shadow-inner shrink-0">
-              {currentUser?.avatar || '👤'}
+            <div className="w-7 h-7 rounded-full bg-paper-3 border border-rule flex items-center justify-center text-xs text-ink-2 shrink-0">
+              {currentUser?.avatar || <User className="w-3.5 h-3.5" />}
             </div>
             {!isCollapsed && (
               <div className="flex-1 min-w-0">
-                <span className="text-xs font-bold text-on-surface block truncate">
+                <span className="text-xs font-medium text-ink block truncate">
                   {currentUser?.username || 'Đăng nhập'}
                 </span>
-                <span className="text-[10px] text-outline block">
+                <span className="text-[10px] text-muted block">
                   Cài đặt tài khoản
                 </span>
               </div>
             )}
-            {!isCollapsed && <Settings className="w-3.5 h-3.5 text-outline shrink-0" />}
+            {!isCollapsed && <Settings className="w-3.5 h-3.5 text-muted shrink-0" />}
           </button>
         </div>
       </aside>

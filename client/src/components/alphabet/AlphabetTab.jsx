@@ -221,7 +221,7 @@ export default function AlphabetTab({
       {/* Daily Review Drill Modal / Overlay */}
       {isReviewModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim overflow-y-auto"
           onClick={() => {
             stopCurrentAudio();
             setIsReviewModalOpen(false);
@@ -249,7 +249,7 @@ export default function AlphabetTab({
       {/* Daily 5 Targeted Quiz Drill Modal */}
       {isDaily5QuizOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim overflow-y-auto"
           onClick={() => {
             stopCurrentAudio();
             setIsDaily5QuizOpen(false);
@@ -260,7 +260,7 @@ export default function AlphabetTab({
               userStarredIds={safeHardLetters}
               currentUser={username}
               targetFeaturedSounds={featured5Sounds}
-              drillTitle="🎯 Luyện tập 5 Âm Vị Tiêu Điểm Hôm Nay"
+              drillTitle="Luyện tập 5 âm vị tiêu điểm hôm nay"
               rewardXp={25}
               onClose={() => {
                 stopCurrentAudio();
@@ -331,15 +331,15 @@ export default function AlphabetTab({
 
       {/* Empty State */}
       {filteredLetters.length === 0 && (
-        <div className="p-12 text-center bg-surface-container-low rounded-2xl border border-outline-variant/30 my-6">
-          <BookOpen className="w-10 h-10 text-outline mx-auto mb-3" />
-          <h4 className="text-base font-bold text-on-surface mb-1">
+        <div className="p-12 text-center bg-paper-2 rounded-card my-6">
+          <BookOpen className="w-10 h-10 text-muted mx-auto mb-3" />
+          <h4 className="font-display font-normal tracking-tight text-ink text-base mb-1">
             Không tìm thấy chữ cái phù hợp
           </h4>
-          <p className="text-xs text-on-surface-variant">
+          <p className="text-xs text-ink-2">
             {activeFilter === 'starred'
-              ? 'Bạn chưa gắn sao chữ cái nào. Hãy bấm biểu tượng ngôi sao ⭐ trên các chữ bạn muốn ôn tập!'
-              : 'Hãy thử tìm kiếm với từ khóa khác hoặc chuyển bộ lọc sang "Tất cả".'}
+              ? 'Bạn chưa gắn sao chữ cái nào. Hãy bấm biểu tượng ngôi sao trên các chữ bạn muốn ôn tập!'
+              : 'Hãy thử tìm kiếm với từ khóa khác hoặc chuyển bộ lọc sang “Tất cả”.'}
           </p>
         </div>
       )}

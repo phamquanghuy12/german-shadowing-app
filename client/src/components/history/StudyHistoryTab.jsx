@@ -5,9 +5,9 @@ import {
   ArrowLeft,
   Search,
   GraduationCap,
-  Sparkles,
   Layers,
-  ArrowRight
+  ArrowRight,
+  X
 } from 'lucide-react';
 import { NICOS_WEG_PLAYLIST } from '../../data/nicosWegPlaylist.js';
 import HistoryStatsOverview from './HistoryStatsOverview';
@@ -109,75 +109,62 @@ export default function StudyHistoryTab({
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-6 animate-fade-in">
-      {/* Top Banner / Breadcrumb */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-surface-container/70 backdrop-blur-xl border border-outline-variant/30 shadow-lg">
-        <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shadow-md">
-            <History className="w-6 h-6" />
-          </div>
-          <div>
-            <h1 className="font-headline font-bold text-lg sm:text-xl text-on-surface">
-              Trung tâm học tập & Lịch sử
-            </h1>
-            <p className="text-xs text-outline">
-              Theo dõi tiến độ học tập hoặc chọn học trọn bộ 76 tập giáo trình Nicos Weg A1
-            </p>
-          </div>
+    <div className="w-full max-w-5xl mx-auto space-y-8">
+      {/* Editorial Header */}
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-6">
+        <div className="space-y-2">
+          <p className="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
+            <History className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Trung tâm học tập</span>
+          </p>
+          <h1 className="font-display font-normal tracking-tight text-ink text-3xl sm:text-4xl leading-tight">
+            Trung tâm học tập & Lịch sử
+          </h1>
+          <p className="text-sm text-muted max-w-xl">
+            Theo dõi tiến độ học tập hoặc chọn học trọn bộ 76 tập giáo trình Nicos Weg A1
+          </p>
         </div>
 
         {hasActiveVideo && (
           <button
             type="button"
             onClick={onBackToStudio}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary-container text-on-secondary-container font-headline font-semibold text-xs shadow-xs hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+            className="studio-btn focus-ring shrink-0"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Quay lại bài đang học</span>
           </button>
         )}
-      </div>
+      </header>
 
       {/* Sub-tab Navigation Switcher */}
-      <div className="flex items-center p-1 bg-surface-container-low rounded-2xl border border-outline-variant/30 w-full sm:w-fit shadow-xs">
+      <div className="flex items-center gap-1 overflow-x-auto border-b border-rule">
         <button
           type="button"
           onClick={() => setActiveSubTab('history')}
-          className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-headline font-semibold transition-all cursor-pointer ${
+          className={`-mb-px inline-flex items-center gap-2 border-b-2 px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors focus-ring cursor-pointer ${
             activeSubTab === 'history'
-              ? 'bg-primary-container text-on-primary-container shadow-xs'
-              : 'text-on-surface-variant hover:text-on-surface'
+              ? 'border-accent text-ink'
+              : 'border-transparent text-muted hover:text-ink'
           }`}
         >
-          <History className="w-4 h-4" />
+          <History className="w-4 h-4" aria-hidden="true" />
           <span>Bài đã học gần đây</span>
-          <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ${
-            activeSubTab === 'history'
-              ? 'bg-on-primary-container/20 text-on-primary-container'
-              : 'bg-surface-container-high text-outline'
-          }`}>
-            {history.length}
-          </span>
+          <span className="text-xs font-medium tabular-nums text-muted">{history.length}</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveSubTab('nicos')}
-          className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-headline font-semibold transition-all cursor-pointer ${
+          className={`-mb-px inline-flex items-center gap-2 border-b-2 px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors focus-ring cursor-pointer ${
             activeSubTab === 'nicos'
-              ? 'bg-secondary-container text-on-secondary-container shadow-xs'
-              : 'text-on-surface-variant hover:text-on-surface'
+              ? 'border-accent text-ink'
+              : 'border-transparent text-muted hover:text-ink'
           }`}
         >
-          <GraduationCap className="w-4 h-4 text-secondary" />
+          <GraduationCap className="w-4 h-4" aria-hidden="true" />
           <span>Trọn bộ Nicos Weg (76 tập A1)</span>
-          <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ${
-            activeSubTab === 'nicos'
-              ? 'bg-on-secondary-container/20 text-on-secondary-container'
-              : 'bg-secondary/15 text-secondary'
-          }`}>
-            76 tập
-          </span>
+          <span className="text-xs font-medium tabular-nums text-muted">76 tập</span>
         </button>
       </div>
 
@@ -191,15 +178,15 @@ export default function StudyHistoryTab({
           />
 
           {/* Filter and Clear Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="relative flex-1 sm:max-w-xs">
-              <Search className="absolute left-3 top-2.5 w-3.5 h-3.5 text-outline pointer-events-none" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted pointer-events-none" aria-hidden="true" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Tìm theo tên bài học hoặc kênh..."
-                className="w-full pl-8 pr-3 py-1.5 bg-surface-container-low text-on-surface text-xs rounded-full border border-outline-variant/30 focus:border-secondary focus:outline-none transition-all placeholder:text-outline"
+                placeholder="Tìm theo tên bài học hoặc kênh…"
+                className="studio-input focus-ring w-full pl-8 pr-3 text-xs text-ink"
               />
             </div>
 
@@ -211,7 +198,7 @@ export default function StudyHistoryTab({
                     onClearHistory();
                   }
                 }}
-                className="text-xs text-outline hover:text-error transition-colors cursor-pointer px-3 py-1.5 rounded-full hover:bg-error-container/10 border border-transparent hover:border-error/20"
+                className="studio-btn-ghost focus-ring text-xs text-muted hover:text-error"
               >
                 Xoá toàn bộ lịch sử
               </button>
@@ -221,26 +208,26 @@ export default function StudyHistoryTab({
           {/* History Lessons List */}
           <div className="space-y-3">
             {history.length === 0 ? (
-              <div className="p-10 text-center rounded-2xl bg-surface-container/60 border border-outline-variant/30 space-y-4">
-                <BookOpen className="w-12 h-12 mx-auto text-secondary/60 animate-bounce" />
+              <div className="space-y-4 rounded border border-rule bg-paper-2 p-10 text-center">
+                <BookOpen className="w-10 h-10 mx-auto text-muted" aria-hidden="true" />
                 <div className="space-y-1">
-                  <h3 className="text-base font-headline font-semibold text-on-surface">Chưa có bài học nào trong lịch sử</h3>
-                  <p className="text-xs text-outline max-w-md mx-auto">
+                  <h3 className="font-display font-normal tracking-tight text-ink text-xl">Chưa có bài học nào trong lịch sử</h3>
+                  <p className="text-sm text-muted max-w-md mx-auto">
                     Bạn có thể chọn một bài học chuẩn trong giáo trình 76 tập Nicos Weg A1 để bắt đầu ngay bây giờ!
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveSubTab('nicos')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-secondary to-primary text-on-primary font-headline font-bold text-xs shadow-md shadow-secondary/20 hover:scale-105 transition-all cursor-pointer"
+                  className="studio-btn-primary focus-ring"
                 >
-                  <GraduationCap className="w-4 h-4" />
+                  <GraduationCap className="w-4 h-4" aria-hidden="true" />
                   <span>Xem trọn bộ 76 tập Nicos Weg</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
             ) : filteredHistory.length === 0 ? (
-              <div className="p-8 text-center rounded-2xl bg-surface-container/60 border border-outline-variant/30 text-xs text-outline">
+              <div className="rounded border border-rule bg-paper-2 p-8 text-center text-sm text-muted">
                 Không tìm thấy bài học nào khớp với từ khóa "{searchQuery}".
               </div>
             ) : (
@@ -261,35 +248,30 @@ export default function StudyHistoryTab({
       {/* SUB-TAB 2: TRỌN BỘ 76 TẬP NICOS WEG A1 */}
       {activeSubTab === 'nicos' && (
         <div className="space-y-6">
-          {/* Header Banner */}
-          <div className="p-5 rounded-2xl bg-gradient-to-r from-secondary/15 via-primary/10 to-surface-container/80 border border-secondary/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
-            <div className="space-y-1">
+          {/* Header Info */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-rule pb-5">
+            <div className="space-y-1.5">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-secondary text-on-secondary shadow-xs">
-                  A1 Tự Học
+                <span className="rounded bg-paper-2 px-2 py-0.5 text-[11px] font-medium text-ink-2">
+                  A1 tự học
                 </span>
-                <span className="text-xs font-semibold text-secondary">
+                <span className="text-xs font-medium text-muted">
                   Deutsche Welle (DW)
                 </span>
               </div>
-              <h2 className="text-base sm:text-lg font-headline font-bold text-on-surface">
-                Nicos Weg – Toàn bộ 76 tập có sẵn phụ đề chuẩn
+              <h2 className="font-display font-normal tracking-tight text-ink text-xl sm:text-2xl">
+                Nicos Weg: Toàn bộ 76 tập có sẵn phụ đề chuẩn
               </h2>
-              <p className="text-xs text-outline max-w-xl">
+              <p className="text-sm text-muted max-w-xl">
                 Giáo trình phim học tiếng Đức hàng đầu thế giới của Đài DW. Hệ thống đã đồng bộ toàn bộ 2,428 câu đàm thoại.
               </p>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
-              <div className="text-right">
-                <span className="text-[10px] text-outline uppercase font-medium">Quy mô</span>
-                <p className="text-sm font-headline font-bold text-on-surface">
-                  {NICOS_WEG_PLAYLIST.totalSentences} câu thoại
-                </p>
-              </div>
-              <div className="w-10 h-10 rounded-xl bg-secondary/20 text-secondary flex items-center justify-center">
-                <Layers className="w-5 h-5" />
-              </div>
+            <div className="shrink-0 sm:text-right">
+              <span className="block text-xs font-medium text-muted">Quy mô</span>
+              <p className="font-display font-normal tracking-tight text-ink text-xl tabular-nums">
+                {NICOS_WEG_PLAYLIST.totalSentences} câu thoại
+              </p>
             </div>
           </div>
 
@@ -297,46 +279,50 @@ export default function StudyHistoryTab({
           <div className="space-y-3">
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <div className="relative flex-1 sm:max-w-md">
-                <Search className="absolute left-3 top-2.5 w-4 h-4 text-outline pointer-events-none" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none" aria-hidden="true" />
                 <input
                   type="text"
                   value={nicosSearch}
                   onChange={(e) => setNicosSearch(e.target.value)}
-                  placeholder="Tìm tập (VD: Hallo, tập 1, Nico, Flughafen...)"
-                  className="w-full pl-9 pr-3 py-2 bg-surface-container-low text-on-surface text-xs rounded-xl border border-outline-variant/30 focus:border-secondary focus:outline-none transition-all placeholder:text-outline"
+                  placeholder="Tìm tập (VD: Hallo, tập 1, Nico, Flughafen)…"
+                  className="studio-input focus-ring w-full pl-9 pr-9 text-xs text-ink"
                 />
                 {nicosSearch && (
                   <button
                     type="button"
                     onClick={() => setNicosSearch('')}
-                    className="absolute right-3 top-2.5 text-xs text-outline hover:text-on-surface"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded text-muted hover:text-ink transition-colors focus-ring cursor-pointer"
+                    aria-label="Xóa tìm kiếm"
                   >
-                    ×
+                    <X className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 )}
               </div>
 
-              <div className="text-xs text-outline font-medium text-right">
-                Hiển thị <span className="font-bold text-on-surface">{filteredNicosEpisodes.length}</span> / {NICOS_WEG_PLAYLIST.episodes.length} tập
+              <div className="text-xs text-muted font-medium text-right tabular-nums">
+                Hiển thị <span className="font-medium text-ink">{filteredNicosEpisodes.length}</span> / {NICOS_WEG_PLAYLIST.episodes.length} tập
               </div>
             </div>
 
-            {/* Stage filter pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-              {nicosFilterOptions.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setNicosFilter(opt.id)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                    nicosFilter === opt.id
-                      ? 'bg-secondary-container text-on-secondary-container shadow-xs'
-                      : 'bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high border border-outline-variant/30'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
+            {/* Stage filter tabs */}
+            <div className="flex items-center gap-1 overflow-x-auto border-b border-rule">
+              {nicosFilterOptions.map((opt) => {
+                const isActive = nicosFilter === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setNicosFilter(opt.id)}
+                    className={`-mb-px border-b-2 px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors focus-ring cursor-pointer ${
+                      isActive
+                        ? 'border-accent text-ink'
+                        : 'border-transparent text-muted hover:text-ink'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -353,12 +339,12 @@ export default function StudyHistoryTab({
           </div>
 
           {filteredNicosEpisodes.length === 0 && (
-            <div className="p-8 text-center rounded-2xl bg-surface-container-low border border-outline-variant/30 space-y-2">
-              <p className="text-xs text-outline">Không tìm thấy tập nào khớp với từ khóa "{nicosSearch}".</p>
+            <div className="space-y-3 rounded border border-rule bg-paper-2 p-8 text-center">
+              <p className="text-sm text-muted">Không tìm thấy tập nào khớp với từ khóa "{nicosSearch}".</p>
               <button
                 type="button"
                 onClick={() => { setNicosSearch(''); setNicosFilter('all'); }}
-                className="px-3 py-1 rounded-lg text-xs font-semibold bg-surface-container-high text-secondary"
+                className="studio-btn focus-ring"
               >
                 Xóa tìm kiếm
               </button>

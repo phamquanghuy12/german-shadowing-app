@@ -9,13 +9,13 @@ export default function LessonCompletionModal({
   onReplayLesson,
   onOpenLessons
 }) {
-  if (!isOpen || !lessonData) return null;
-
-  const { video, nextEpisode } = lessonData;
+  const video = lessonData?.video;
+  const nextEpisode = lessonData?.nextEpisode;
   const sentenceCount = video?.sentences?.length || 0;
 
   // Global keydown: Enter to advance to next episode
   useEffect(() => {
+    if (!isOpen || !lessonData) return;
     const handleKeyDown = (e) => {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
@@ -30,58 +30,58 @@ export default function LessonCompletionModal({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [nextEpisode, onNextLesson, onClose]);
+  }, [isOpen, lessonData, nextEpisode, onNextLesson, onClose]);
+
+  if (!isOpen || !lessonData) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-surface-container-lowest/80 backdrop-blur-2xl animate-fade-in font-sans overflow-y-auto">
-      <div className="relative w-full max-w-lg rounded-3xl bg-surface-container-low/95 border border-outline-variant/40 shadow-2xl p-6 sm:p-7 space-y-5 my-auto text-center transition-all animate-scale-up">
-        
+    <div onClick={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim font-body overflow-y-auto">
+      <div onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" className="relative w-full max-w-lg studio-sheet p-6 sm:p-7 space-y-5 my-auto text-center">
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-surface-container-high hover:bg-surface-bright text-outline hover:text-on-surface flex items-center justify-center transition-all cursor-pointer border border-outline-variant/30"
+          className="focus-ring absolute top-4 right-4 w-8 h-8 rounded-card border border-rule bg-paper-hi hover:bg-paper-2 text-muted hover:text-ink flex items-center justify-center transition-colors cursor-pointer"
           title="Đóng"
         >
           <X className="w-4 h-4" />
         </button>
 
-        {/* Celebration Header Icon */}
-        <div className="relative mx-auto w-16 h-16 rounded-3xl bg-gradient-to-tr from-amber-500/20 via-primary/20 to-secondary/30 flex items-center justify-center border border-amber-400/40 shadow-lg shadow-amber-500/10">
-          <Trophy className="w-8 h-8 text-amber-400 animate-bounce" />
-          <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-secondary flex items-center justify-center text-on-secondary shadow-xs">
+        {/* Completion Mark */}
+        <div className="relative mx-auto w-16 h-16 rounded-card bg-accent-soft border border-rule flex items-center justify-center">
+          <Trophy className="w-8 h-8 text-ink" />
+          <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-accent text-accent-ink border border-ink flex items-center justify-center">
             <Sparkles className="w-3 h-3" />
           </div>
         </div>
 
         {/* Title and Congratulations */}
         <div>
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 inline-flex items-center gap-1.5 shadow-xs mb-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+          <span className="px-3 py-1 rounded-card text-xs font-medium bg-success-bg text-success border border-success-border inline-flex items-center gap-1.5 mb-2">
+            <CheckCircle2 className="w-3.5 h-3.5 text-success" />
             <span>Hoàn thành 100% bài học</span>
           </span>
-          <h2 className="text-xl sm:text-2xl font-headline font-bold text-on-surface">
+          <h2 className="font-display font-normal tracking-tight text-xl sm:text-2xl text-ink mx-auto">
             Xuất sắc! Bạn đã chinh phục bài học!
           </h2>
-          <p className="text-xs text-outline mt-1 line-clamp-2 max-w-sm mx-auto">
+          <p className="text-xs text-muted mt-1 line-clamp-2 max-w-sm mx-auto">
             {video?.title || 'Bài học tiếng Đức'}
           </p>
         </div>
 
         {/* Stats Grid */}
         <div className="grid grid-cols-2 gap-3 max-w-xs mx-auto text-left">
-          <div className="p-3 rounded-2xl bg-surface-container/70 border border-outline-variant/30">
-            <span className="text-[10px] text-outline uppercase font-bold tracking-wider block">Tiến độ câu</span>
-            <span className="text-base font-bold text-secondary font-headline">
+          <div className="p-3 rounded-card bg-paper-2 border border-rule">
+            <span className="text-[11px] text-muted block">Tiến độ câu</span>
+            <span className="text-base font-display text-ink tabular-nums">
               {sentenceCount} / {sentenceCount} câu
             </span>
           </div>
 
-          <div className="p-3 rounded-2xl bg-surface-container/70 border border-outline-variant/30">
-            <span className="text-[10px] text-outline uppercase font-bold tracking-wider block">Phần thưởng XP</span>
-            <span className="text-base font-bold text-amber-400 font-headline flex items-center gap-1">
-              <span>+50 XP</span>
-              <span className="text-xs">⚡</span>
+          <div className="p-3 rounded-card bg-paper-2 border border-rule">
+            <span className="text-[11px] text-muted block">Phần thưởng XP</span>
+            <span className="text-base font-display text-ink tabular-nums flex items-center gap-1">
+              <span>{typeof lessonData?.stats?.xpGained === 'number' ? `+${lessonData.stats.xpGained} XP` : '+25 XP'}</span>
             </span>
           </div>
         </div>
@@ -92,19 +92,19 @@ export default function LessonCompletionModal({
             <button
               type="button"
               onClick={onNextLesson}
-              className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-2xl bg-gradient-to-r from-secondary to-primary hover:brightness-110 active:scale-95 text-on-primary font-headline font-bold text-sm shadow-lg shadow-secondary/25 transition-all cursor-pointer focus-ring"
+              className="studio-btn-primary w-full focus-ring"
             >
               <span>Tập tiếp theo: {nextEpisode.title}</span>
-              <ArrowRight className="w-4 h-4" />
-              <kbd className="hidden sm:inline px-1.5 py-0.2 rounded bg-black/20 text-[10px] font-mono">Enter ↵</kbd>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+              <kbd className="hidden sm:inline px-1.5 py-0.5 rounded-card bg-paper-hi border border-rule text-[10px] text-ink-2">Enter</kbd>
             </button>
           ) : (
             <button
               type="button"
               onClick={onOpenLessons}
-              className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-2xl bg-gradient-to-r from-secondary to-primary hover:brightness-110 active:scale-95 text-on-primary font-headline font-bold text-sm shadow-lg shadow-secondary/25 transition-all cursor-pointer focus-ring"
+              className="studio-btn-primary w-full focus-ring"
             >
-              <BookOpen className="w-4 h-4" />
+              <BookOpen className="w-4 h-4 shrink-0" />
               <span>Mở Kho bài học</span>
             </button>
           )}
@@ -113,23 +113,22 @@ export default function LessonCompletionModal({
             <button
               type="button"
               onClick={onReplayLesson}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-bright text-on-surface-variant hover:text-on-surface text-xs font-semibold border border-outline-variant/30 transition-all cursor-pointer focus-ring"
+              className="studio-btn focus-ring"
             >
-              <RotateCcw className="w-3.5 h-3.5 text-outline" />
+              <RotateCcw className="w-3.5 h-3.5 text-muted" />
               <span>Học lại bài này</span>
             </button>
 
             <button
               type="button"
               onClick={onOpenLessons}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-bright text-secondary hover:text-on-surface text-xs font-semibold border border-outline-variant/30 transition-all cursor-pointer focus-ring"
+              className="studio-btn-ghost focus-ring"
             >
               <BookOpen className="w-3.5 h-3.5" />
               <span>Kho bài học</span>
             </button>
           </div>
         </div>
-
       </div>
     </div>
   );

@@ -1,6 +1,14 @@
+const alphaVar = (cssVar) => ({ opacityValue }) => {
+  if (opacityValue === undefined) return `var(${cssVar})`;
+  const num = Number(opacityValue);
+  const pct = Number.isFinite(num)
+    ? `${Math.round(num * 10000) / 100}%`
+    : `calc(${opacityValue} * 100%)`;
+  return `color-mix(in oklab, var(${cssVar}) ${pct}, transparent)`;
+};
+
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: "class",
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -8,68 +16,111 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Stitch Cyber-Clean Surface Tokens
-        surface: '#0f131d',
-        'surface-dim': '#0f131d',
-        'surface-bright': '#353944',
-        'surface-container-lowest': '#0a0e17',
-        'surface-container-low': '#171c25',
-        'surface-container': '#1b2029',
-        'surface-container-high': '#262a34',
-        'surface-container-highest': '#31353f',
-        'on-surface': '#dfe2f0',
-        'on-surface-variant': '#c7c4d7',
-        outline: '#a2a0b4',
-        'outline-variant': '#464554',
+        // Hallmark Studio Semantic Tokens
+        paper: alphaVar('--color-paper'),
+        'paper-hi': alphaVar('--color-paper-hi'),
+        'paper-2': alphaVar('--color-paper-2'),
+        'paper-3': alphaVar('--color-paper-3'),
+        ink: alphaVar('--color-ink'),
+        'ink-2': alphaVar('--color-ink-2'),
+        muted: alphaVar('--color-muted'),
+        rule: alphaVar('--color-rule'),
+        accent: alphaVar('--color-accent'),
+        'accent-ink': alphaVar('--color-accent-ink'),
+        'accent-soft': alphaVar('--color-accent-soft'),
+        focus: alphaVar('--color-focus'),
+        scrim: alphaVar('--color-scrim'),
 
-        // Stitch Brand Accents
-        primary: '#c0c1ff',
-        'primary-container': '#8083ff',
-        'on-primary': '#1000a9',
-        'on-primary-container': '#0d0096',
-        'inverse-primary': '#494bd6',
-        'primary-fixed': '#e1e0ff',
-        'primary-fixed-dim': '#c0c1ff',
+        // Status Feedback Tokens
+        success: alphaVar('--color-success'),
+        'success-bg': alphaVar('--color-success-bg'),
+        'success-border': alphaVar('--color-success-border'),
+        warning: alphaVar('--color-warning'),
+        'warning-bg': alphaVar('--color-warning-bg'),
+        'warning-border': alphaVar('--color-warning-border'),
+        error: alphaVar('--color-error'),
+        'error-bg': alphaVar('--color-error-bg'),
+        'error-border': alphaVar('--color-error-border'),
+        'error-container': alphaVar('--color-error-bg'),
 
-        secondary: '#4cd7f6',
-        'secondary-container': '#03b5d3',
-        'on-secondary': '#003640',
-        'on-secondary-container': '#00424e',
-        'secondary-fixed': '#acedff',
-        'secondary-fixed-dim': '#4cd7f6',
+        // Backwards-Compatible Surface Aliases
+        surface: alphaVar('--color-paper'),
+        'surface-dim': alphaVar('--color-paper-2'),
+        'surface-bright': alphaVar('--color-paper-3'),
+        'surface-container-lowest': alphaVar('--color-paper-2'),
+        'surface-container-low': alphaVar('--color-paper-2'),
+        'surface-container': alphaVar('--color-paper-hi'),
+        'surface-container-high': alphaVar('--color-paper-3'),
+        'surface-container-highest': alphaVar('--color-paper-3'),
+        'on-surface': alphaVar('--color-ink'),
+        'on-surface-variant': alphaVar('--color-ink-2'),
+        outline: alphaVar('--color-muted'),
+        'outline-variant': alphaVar('--color-rule'),
 
-        tertiary: '#ffb690',
-        'tertiary-container': '#ec6a06',
-        'tertiary-fixed': '#ffdbca',
-        'tertiary-fixed-dim': '#ffb690',
+        // Backwards-Compatible Brand Aliases
+        primary: alphaVar('--color-ink'),
+        'primary-container': alphaVar('--color-accent'),
+        'on-primary': alphaVar('--color-paper-hi'),
+        'on-primary-container': alphaVar('--color-accent-ink'),
+        'inverse-primary': alphaVar('--color-ink'),
+        'primary-fixed': alphaVar('--color-accent-soft'),
+        'primary-fixed-dim': alphaVar('--color-accent'),
 
-        error: '#ffb4ab',
-        'error-container': '#93000a',
+        secondary: alphaVar('--color-ink'),
+        'secondary-container': alphaVar('--color-paper-3'),
+        'on-secondary': alphaVar('--color-paper-hi'),
+        'on-secondary-container': alphaVar('--color-ink'),
+        'secondary-fixed': alphaVar('--color-paper-2'),
+        'secondary-fixed-dim': alphaVar('--color-paper-3'),
 
-        // German Noun Genders
-        'gender-der': '#38bdf8',
-        'gender-die': '#fb7185',
-        'gender-das': '#34d399',
-        'gender-plural': '#c084fc',
+        tertiary: alphaVar('--color-warning'),
+        'tertiary-container': alphaVar('--color-warning-bg'),
+        'tertiary-fixed': alphaVar('--color-warning'),
+        'tertiary-fixed-dim': alphaVar('--color-warning'),
+        'on-tertiary-container': alphaVar('--color-warning'),
+
+        // German Noun Genders (RULES.md)
+        'gender-der': alphaVar('--color-gender-der'),
+        'gender-der-bg': alphaVar('--color-gender-der-bg'),
+        'gender-der-border': alphaVar('--color-gender-der-border'),
+        'gender-die': alphaVar('--color-gender-die'),
+        'gender-die-bg': alphaVar('--color-gender-die-bg'),
+        'gender-die-border': alphaVar('--color-gender-die-border'),
+        'gender-das': alphaVar('--color-gender-das'),
+        'gender-das-bg': alphaVar('--color-gender-das-bg'),
+        'gender-das-border': alphaVar('--color-gender-das-border'),
+        'gender-plural': alphaVar('--color-gender-plural'),
+        'gender-plural-bg': alphaVar('--color-gender-plural-bg'),
+        'gender-plural-border': alphaVar('--color-gender-plural-border'),
 
         // Diff Feedback
-        'diff-match': '#22c55e',
-        'diff-warn': '#eab308',
-        'diff-error': '#ef4444',
+        'diff-match': alphaVar('--color-success'),
+        'diff-warn': alphaVar('--color-warning'),
+        'diff-error': alphaVar('--color-error'),
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-        headline: ['Plus Jakarta Sans', 'sans-serif'],
-        body: ['Inter', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
-        transcription: ['Inter', 'sans-serif'],
+        display: ['var(--font-display)'],
+        headline: ['var(--font-display)'],
+        sans: ['var(--font-body)'],
+        body: ['var(--font-body)'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+        transcription: ['var(--font-body)'],
       },
       borderRadius: {
-        DEFAULT: '1rem',
-        '2xl': '1.25rem',
-        '3xl': '1.75rem',
-      }
+        DEFAULT: 'var(--radius-card)',
+        card: 'var(--radius-card)',
+        pill: 'var(--radius-pill)',
+        sm: '2px',
+        md: '3px',
+        lg: '3px',
+        xl: '3px',
+        '2xl': '3px',
+        '3xl': '3px',
+      },
+      boxShadow: {
+        sheet: 'var(--shadow-sheet)',
+      },
     },
   },
   plugins: [],
-}
+};

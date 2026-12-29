@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { Play, RotateCcw, CheckCircle2, ChevronRight, HelpCircle, Eye, Sparkles } from 'lucide-react';
+import { Play, RotateCcw, CheckCircle2, ChevronRight, HelpCircle, Eye, Sparkles, Lightbulb, BookOpen } from 'lucide-react';
 import { insertCharToInput } from '../../utils/germanUtils';
 import { compareSentence, computeLiveStream } from '../../utils/textDiff';
 import { extractProperNouns } from '../../utils/properNouns';
@@ -181,10 +181,10 @@ export default function DictationWorkspace({
 
   if (!activeSegment) {
     return (
-      <div className="flex flex-col items-center justify-center p-10 bg-surface-container/70 border border-outline-variant/30 rounded-2xl text-center text-outline">
-        <Sparkles className="w-8 h-8 text-secondary mb-2 animate-pulse" />
-        <h3 className="text-base font-headline font-semibold text-on-surface">Chưa chọn câu học</h3>
-        <p className="text-xs mt-1">Chọn một câu từ danh sách phụ đề hoặc phát video để bắt đầu nghe chép chính tả.</p>
+      <div className="studio-proof flex flex-col items-center justify-center gap-2 rounded border border-rule p-10 text-center">
+        <Sparkles className="mb-1 h-8 w-8 text-muted" />
+        <h3 className="font-display text-lg text-ink">Chưa chọn câu học</h3>
+        <p className="text-sm text-muted">Chọn một câu từ danh sách phụ đề hoặc phát video để bắt đầu nghe chép chính tả.</p>
       </div>
     );
   }
@@ -200,60 +200,59 @@ export default function DictationWorkspace({
   };
 
   return (
-    <div className="flex flex-col rounded-2xl bg-surface-container/80 backdrop-blur-xl border border-outline-variant/30 p-4 sm:p-5 shadow-xl transition-all gap-3.5">
-      
+    <div className="flex flex-col gap-4 rounded border border-rule bg-paper-hi p-4 sm:p-5">
       {/* Top Header: Progress & Audio Replay Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-outline-variant/30 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-rule pb-3">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-headline font-bold text-xs shadow-xs">
+          <span className="rounded bg-paper-2 px-2.5 py-1 font-body text-xs font-medium text-ink">
             Câu {segmentIndex + 1} / {totalSegments}
           </span>
-          <span className="text-xs text-outline font-mono">
+          <span className="font-body text-xs tabular-nums text-muted">
             {activeSegment.start.toFixed(1)}s - {activeSegment.end.toFixed(1)}s
           </span>
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={onReplaySegment}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container hover:brightness-110 active:scale-95 text-xs font-bold transition-all shadow-xs cursor-pointer focus-ring"
+            className="studio-btn focus-ring"
             title="Nhấn phím Tab hoặc click để nghe lại câu"
           >
-            <Play className="w-3.5 h-3.5 fill-current" />
+            <Play className="h-3.5 w-3.5 fill-current" />
             <span>Nghe lại</span>
-            <kbd className="px-1.5 py-0.2 rounded bg-black/20 text-[10px] font-mono">Tab</kbd>
+            <kbd className="rounded border border-rule bg-paper-2 px-1 font-body text-[10px] text-ink-2">Tab</kbd>
           </button>
 
           <button
             type="button"
             onClick={onReplaySlow}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-bright text-xs font-semibold transition-all cursor-pointer border border-outline-variant/30 focus-ring"
+            className="studio-btn focus-ring"
             title="Nghe chậm 0.75x (Phím Shift + Tab)"
           >
-            <RotateCcw className="w-3 h-3 text-secondary" />
+            <RotateCcw className="h-3.5 w-3.5 text-muted" />
             <span>0.75x</span>
-            <kbd className="hidden sm:inline px-1 py-0.2 rounded bg-black/20 text-[9px] font-mono text-outline">Shift+Tab</kbd>
+            <kbd className="hidden rounded border border-rule bg-paper-2 px-1 font-body text-[10px] text-ink-2 sm:inline">Shift+Tab</kbd>
           </button>
 
           <button
             type="button"
             onClick={() => setShowHint(!showHint)}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-bright text-xs font-medium transition-all cursor-pointer border border-outline-variant/30 focus-ring"
+            className="studio-btn-ghost focus-ring"
             title="Gợi ý chữ cái đầu"
           >
-            <HelpCircle className="w-3 h-3 text-secondary" />
+            <HelpCircle className="h-3.5 w-3.5 text-muted" />
             <span>{showHint ? 'Ẩn gợi ý' : 'Gợi ý'}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setShowSolution(!showSolution)}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-surface-container text-outline hover:text-on-surface hover:bg-surface-bright text-xs font-medium transition-all cursor-pointer border border-outline-variant/30 focus-ring"
+            className="studio-btn-ghost focus-ring"
             title="Xem đáp án câu gốc"
           >
-            <Eye className="w-3 h-3 text-tertiary" />
+            <Eye className="h-3.5 w-3.5 text-muted" />
             <span>{showSolution ? 'Ẩn đáp án' : 'Đáp án'}</span>
           </button>
         </div>
@@ -261,15 +260,17 @@ export default function DictationWorkspace({
 
       {/* Hint Banner if toggled */}
       {showHint && (
-        <div className="p-3 bg-secondary-container/15 border border-secondary/30 rounded-xl text-secondary text-xs font-mono tracking-wider shadow-xs">
-          💡 Gợi ý chữ cái đầu: {getHintText()}
+        <div className="flex items-start gap-2 rounded bg-warning-bg px-3 py-2 text-xs text-warning">
+          <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <span>Gợi ý chữ cái đầu: {getHintText()}</span>
         </div>
       )}
 
       {/* Solution Banner if toggled */}
       {showSolution && (
-        <div className="p-3 bg-tertiary-container/20 border border-tertiary/40 rounded-xl text-tertiary-fixed text-xs font-medium shadow-xs">
-          📖 Đáp án gốc: <strong className="text-on-surface font-semibold">{activeSegment.text}</strong>
+        <div className="flex items-start gap-2 rounded bg-paper-2 px-3 py-2 text-xs text-ink-2">
+          <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" />
+          <span>Đáp án gốc: <strong className="font-medium text-ink">{activeSegment.text}</strong></span>
         </div>
       )}
 
@@ -285,13 +286,13 @@ export default function DictationWorkspace({
         onToggleStrict={handleToggleStrict}
       />
 
-      {/* Transcription Textarea Card */}
-      <div className="rounded-xl bg-surface-container p-3.5 shadow-sm border border-outline-variant/40 focus-within:border-secondary transition-all flex flex-col gap-2.5">
-        <div className="flex items-center justify-between text-outline text-xs">
-          <span className="text-secondary font-medium">
+      {/* Transcription Textarea */}
+      <div className="flex flex-col gap-2.5">
+        <div className="flex items-center justify-between text-xs text-muted">
+          <span className="font-medium text-ink-2">
             Khung chép chính tả (Nghe và gõ tiếng {language === 'de' ? 'Đức' : 'Anh'})
           </span>
-          <span className="font-mono">{userInput.length} ký tự</span>
+          <span className="font-body tabular-nums">{userInput.length} ký tự</span>
         </div>
 
         <textarea
@@ -305,27 +306,36 @@ export default function DictationWorkspace({
           onKeyDown={handleKeyDown}
           placeholder={
             language === 'de'
-              ? "Nghe và gõ lại câu bạn nghe được... (Tab: nghe lại, Shift+Tab: nghe chậm, Enter: nộp bài)"
-              : "Type the exact English sentence you heard... (Tab: replay, Shift+Tab: slow, Enter: submit)"
+              ? 'Nghe và gõ lại câu bạn nghe được… (Tab: nghe lại, Shift+Tab: nghe chậm, Enter: nộp bài)'
+              : 'Type the exact English sentence you heard… (Tab: replay, Shift+Tab: slow, Enter: submit)'
           }
-          className="w-full min-h-[85px] bg-surface-container-lowest/80 rounded-lg p-3 text-on-surface font-transcription text-sm sm:text-base leading-relaxed outline-none border border-outline-variant/20 focus-ring transition-all resize-none shadow-inner"
+          className="studio-input w-full min-h-[110px] resize-none py-3 font-body text-base leading-relaxed"
         />
 
         {/* Input Bar Control Actions */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
           <div className="text-xs">
             {isStandardMet ? (
-              <span className="text-secondary font-bold flex items-center gap-1.5 animate-pulse">
-                <CheckCircle2 className="w-4 h-4 text-secondary shrink-0" />
+              <span className="flex items-center gap-1.5 font-medium text-success">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>
-                  {liveStream?.isComplete || diffResult?.score === 100 || diffResult?.isPerfect
-                    ? 'Đạt chuẩn 100%! Nhấn Enter để sang câu kế tiếp ↵'
-                    : `Đạt chuẩn (${diffResult?.score || liveStream?.score}%)! Nhấn Enter để sang câu kế tiếp ↵`}
+                  {liveStream?.isComplete || diffResult?.score === 100 || diffResult?.isPerfect ? 'Đạt chuẩn 100%! Nhấn Enter để sang câu kế tiếp' : `Đạt chuẩn (${diffResult?.score || liveStream?.score}%)! Nhấn Enter để sang câu kế tiếp`}
                 </span>
               </span>
             ) : (
-              <span className="text-outline text-[11px]">
-                <kbd className="px-1 py-0.2 rounded bg-surface-container-high text-on-surface font-mono text-[10px]">Tab</kbd> nghe lại • <kbd className="px-1 py-0.2 rounded bg-surface-container-high text-on-surface font-mono text-[10px]">Shift+Tab</kbd> 0.75x • <kbd className="px-1 py-0.2 rounded bg-surface-container-high text-on-surface font-mono text-[10px]">Enter</kbd> nộp bài
+              <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-muted">
+                <span className="inline-flex items-center gap-1">
+                  <kbd className="rounded border border-rule bg-paper-2 px-1 font-body text-[10px] text-ink-2">Tab</kbd>
+                  nghe lại
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <kbd className="rounded border border-rule bg-paper-2 px-1 font-body text-[10px] text-ink-2">Shift+Tab</kbd>
+                  0.75x
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <kbd className="rounded border border-rule bg-paper-2 px-1 font-body text-[10px] text-ink-2">Enter</kbd>
+                  nộp bài
+                </span>
               </span>
             )}
           </div>
@@ -334,29 +344,29 @@ export default function DictationWorkspace({
             <button
               type="button"
               onClick={handleAdvance}
-              className="px-5 py-2 rounded-full bg-primary-container text-on-primary-container hover:brightness-110 active:scale-95 font-headline font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer ring-2 ring-primary/40 focus-ring animate-pulse"
+              className="studio-btn-primary focus-ring whitespace-nowrap"
               title="Nhấn phím Enter hoặc click để chuyển sang câu kế tiếp"
             >
               <span>{segmentIndex < totalSegments - 1 ? 'Câu tiếp theo' : 'Hoàn thành bài'}</span>
-              <ChevronRight className="w-4 h-4" />
-              <kbd className="px-1.5 py-0.2 rounded bg-black/20 text-[10px] font-mono">Enter ↵</kbd>
+              <ChevronRight className="h-4 w-4" />
+              <kbd className="rounded border border-rule bg-paper-2 px-1 font-body text-[10px] text-ink-2">Enter</kbd>
             </button>
           ) : (
             <button
               type="button"
               onClick={handleCheckAnswer}
               disabled={!userInput.trim()}
-              className="px-4 py-2 rounded-full bg-gradient-to-r from-inverse-primary to-secondary-container text-on-primary font-headline font-bold text-xs shadow-xs hover:brightness-110 active:scale-95 disabled:opacity-40 transition-all flex items-center gap-1.5 cursor-pointer focus-ring"
+              className="studio-btn-primary focus-ring whitespace-nowrap"
             >
-              <CheckCircle2 className="w-4 h-4" />
+              <CheckCircle2 className="h-4 w-4" />
               <span>{diffResult ? 'Kiểm tra lại' : 'Nộp bài kiểm tra'}</span>
-              <kbd className="px-1.5 py-0.2 rounded bg-black/20 text-[10px] font-mono">Enter ↵</kbd>
+              <kbd className="rounded border border-rule bg-paper-2 px-1 font-body text-[10px] text-ink-2">Enter</kbd>
             </button>
           )}
         </div>
       </div>
 
-      {/* Diff Result Breakdown Card and Live Stream Badges */}
+      {/* Diff Result Breakdown and Live Stream Badges */}
       <DictationFeedbackView
         isLiveCheck={isLiveCheck}
         liveStream={liveStream}
@@ -384,7 +394,6 @@ export default function DictationWorkspace({
           onClose={() => setShowGrammarModal(false)}
         />
       )}
-
     </div>
   );
 }

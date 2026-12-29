@@ -99,7 +99,7 @@ export default function DailyReviewDrill({
 
     recognition.onresult = (e) => {
       const transcript = e.results[0][0].transcript.trim();
-      setVoiceResultText(`Bạn vừa nói: "${transcript}"`);
+      setVoiceResultText(`Bạn vừa nói: “${transcript}”`);
 
       const cleanWord = currentQ.targetWord.toLowerCase().replace(/[^a-zäöüß]/g, '');
       const cleanTranscript = transcript.toLowerCase().replace(/[^a-zäöüß]/g, '');
@@ -125,7 +125,7 @@ export default function DailyReviewDrill({
 
     recognitionRef.current = recognition;
     setIsRecording(true);
-    setVoiceResultText('Đang lắng nghe bạn nói...');
+    setVoiceResultText('Đang lắng nghe bạn nói…');
     setVoiceStatus(null);
     try {
       recognition.start();
@@ -192,14 +192,14 @@ export default function DailyReviewDrill({
   const progressPercent = Math.round(((currentIndex + 1) / questions.length) * 100);
 
   return (
-    <div className="bg-[#0b1120] text-on-surface rounded-2xl border border-outline-variant/30 p-5 md:p-7 shadow-2xl max-w-xl mx-auto my-6 animate-in fade-in zoom-in-95 duration-200">
+    <div className="studio-sheet max-w-xl mx-auto my-6 p-5 md:p-7">
       {/* Top Header: Progress & Close Button */}
-      <div className="flex items-center justify-between mb-4 pb-3 border-b border-outline-variant/20">
+      <div className="flex items-center justify-between mb-4 pb-3 border-b border-rule">
         <div className="flex items-center gap-2">
-          <span className="px-2.5 py-1 rounded-lg bg-surface-container-high text-secondary text-xs font-bold font-headline">
+          <span className="px-2.5 py-1 rounded-card bg-paper-2 text-ink-2 text-xs font-medium">
             {currentQ?.categoryTag || 'Ôn tập'}
           </span>
-          <span className="text-xs text-outline font-medium">
+          <span className="text-xs text-muted font-medium tabular-nums">
             Câu {currentIndex + 1} / {questions.length}
           </span>
         </div>
@@ -207,26 +207,27 @@ export default function DailyReviewDrill({
         <button
           type="button"
           onClick={onClose}
-          className="p-1.5 rounded-lg hover:bg-surface-container-high text-outline hover:text-on-surface transition-all cursor-pointer"
+          className="focus-ring p-1.5 rounded-card hover:bg-paper-2 text-muted hover:text-ink transition-colors cursor-pointer"
+          title="Đóng bài ôn tập"
         >
           <X className="w-5 h-5" />
         </button>
       </div>
 
       {/* Progress Bar */}
-      <div className="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden mb-6">
+      <div className="w-full bg-paper-3 h-1.5 rounded-pill overflow-hidden mb-6">
         <div
-          className="bg-gradient-to-r from-primary to-secondary h-full transition-all duration-300"
+          className="bg-accent h-full"
           style={{ width: `${progressPercent}%` }}
         />
       </div>
 
       {/* Question Title & Instruction */}
       <div className="text-center mb-6">
-        <h4 className="text-lg md:text-xl font-bold font-headline text-on-surface mb-2">
+        <h4 className="font-display font-normal tracking-tight text-ink text-lg md:text-xl mb-2">
           {currentQ?.title}
         </h4>
-        <p className="text-xs md:text-sm text-on-surface-variant max-w-md mx-auto">
+        <p className="text-xs md:text-sm text-ink-2 max-w-md mx-auto">
           {currentQ?.instruction}
         </p>
       </div>
@@ -237,15 +238,16 @@ export default function DailyReviewDrill({
           <button
             type="button"
             onClick={() => playCurrentAudio(0.85)}
-            className={`w-16 h-16 rounded-2xl flex items-center justify-center transition-all cursor-pointer shadow-lg ${
+            className={`focus-ring w-16 h-16 rounded-card flex items-center justify-center transition-colors cursor-pointer ${
               isPlayingAudio
-                ? 'bg-secondary text-on-secondary ring-4 ring-secondary/30 scale-105'
-                : 'bg-surface-container-high hover:bg-secondary/20 hover:text-secondary text-on-surface'
+                ? 'bg-accent text-accent-ink'
+                : 'bg-paper-2 hover:bg-paper-3 text-ink'
             }`}
+            title="Nghe phát âm"
           >
             <Volume2 className="w-8 h-8" />
           </button>
-          <span className="text-[11px] text-outline mt-2 font-medium">
+          <span className="text-[11px] text-muted mt-2 font-medium">
             Bấm vào loa để nghe lại (hoặc nghe chậm hơn)
           </span>
 
@@ -253,14 +255,14 @@ export default function DailyReviewDrill({
             <button
               type="button"
               onClick={() => playCurrentAudio(0.65)}
-              className="px-2 py-0.5 rounded text-[10px] font-semibold bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant transition-all cursor-pointer"
+              className="focus-ring px-2 py-1 rounded-card text-[10px] font-medium tabular-nums bg-paper-2 hover:bg-paper-3 text-ink-2 transition-colors whitespace-nowrap cursor-pointer"
             >
               Tốc độ 0.65x
             </button>
             <button
               type="button"
               onClick={() => playCurrentAudio(0.85)}
-              className="px-2 py-0.5 rounded text-[10px] font-semibold bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant transition-all cursor-pointer"
+              className="focus-ring px-2 py-1 rounded-card text-[10px] font-medium tabular-nums bg-paper-2 hover:bg-paper-3 text-ink-2 transition-colors whitespace-nowrap cursor-pointer"
             >
               Chuẩn 0.85x
             </button>
